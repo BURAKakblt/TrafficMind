@@ -4,9 +4,10 @@ TrafficMind, araç yoğunluğuna ek olarak araçlardaki kişi sayısını ve ins
 toplam bekleme süresini dikkate alan, SUMO ve pekiştirmeli öğrenme (RL) tabanlı
 bir akıllı trafik yönetimi projesidir.
 
-Bu depo şu anda **B01 – Proje Altyapısı** aşamasındadır. Bu aşama proje yapısını,
-tekrarlanabilir Python ortamını ve temel doğrulamaları sağlar; trafik senaryosu,
-simülasyon mantığı veya RL/DQN algoritması içermez.
+Bu depo **B02 – SUMO Trafik Simülasyonu** aşamasının temel senaryosunu içerir.
+B01'de kurulan paket yapısı korunmuş; B02'de dört kollu kavşak, dönüş rotaları,
+trafik ışığı fazları ve yeniden üretilebilir bir SUMO çalıştırıcısı eklenmiştir.
+RL/DQN algoritmaları ve adaptif kontrol B03 ve sonraki aşamalara bırakılmıştır.
 
 ## Sorumluluklar
 
@@ -53,33 +54,57 @@ python3.12 -m venv .venv
 .venv/bin/python -m pip check
 ```
 
-Kurulumdan sonra temel ortam kontrollerini çalıştırın:
+Kurulumdan sonra temel altyapı ve B02 XML kontrollerini çalıştırın:
 
 ```bash
-.venv/bin/python -m unittest discover -s tests -v
+.venv/bin/python -m unittest discover -s tests -p 'test_b02_simulation.py' -v
 ```
 
-## SUMO doğrulaması
+## B02 SUMO senaryosu
 
-`eclipse-sumo` paketi SUMO çalıştırılabilirlerini sanal ortama yerleştirir:
+Senaryo dosyaları aşağıdaki konumlardadır:
 
 ```bash
-.venv/bin/sumo --version
-.venv/bin/sumo-gui
-.venv/bin/netedit
+simulation/networks/basic_intersection.net.xml   # sürüm kontrollü ağ
+simulation/routes/basic_intersection.rou.xml     # araç tipleri, rotalar, akışlar
+simulation/scenarios/basic_intersection.sumocfg  # çalışma yapılandırması
+simulation/scenarios/basic_intersection.tll.xml  # güvenli TLS programı
 ```
 
-macOS'ta `sumo-gui` ve `netedit`, X11 desteği için **XQuartz** gerektirir.
-XQuartz'ı resmi dağıtımından veya aşağıdaki Homebrew komutuyla kurun; yükleyici
-macOS yönetici parolasını isteyebilir:
+Kavşakta kuzey, güney, doğu ve batı girişleri bulunur. Her giriş için düz, sağ
+ve sol dönüş rotaları tanımlıdır. Trafik ışığı programı 30 saniye yeşil, 4 saniye
+sarı ve 2 saniye all-red güvenlik aralıklarını doğu-batı ve kuzey-güney yönleri
+için sırayla uygular. Otomobil, otobüs ve ambulans vType'ları renk, boyut, hız
+ve varsayılan kişi sayılarıyla tanımlanmıştır (sırasıyla 1, 40, 2).
+
+Headless çalıştırma (önerilen):
 
 ```bash
-brew install --cask xquartz
+.venv/bin/python -m simulation.run_simulation --duration 300 --seed 42
 ```
 
-Kurulumdan sonra XQuartz'ı açın ve gerekirse oturumu kapatıp yeniden açın. Grafik
-araçları bir pencere açtığı için testler, yalnızca XQuartz bulunduğunda onların
-`--version` çağrısını çalıştırır. Headless `sumo` doğrulaması her ortamda çalışır.
+Süre, seed ve kişi varsayımları değiştirilebilir:
+
+```bash
+.venv/bin/python -m simulation.run_simulation \
+  --duration 600 --seed 7 \
+  --car-passengers 1 --bus-passengers 40 --ambulance-passengers 2
+```
+
+Grafik arayüz yalnızca yerel bir display zaten mevcutsa isteğe bağlıdır; bu proje
+XQuartz kurulumu gerektirmez:
+
+```bash
+.venv/bin/python -m simulation.run_simulation --duration 300 --seed 42 --gui
+```
+
+`simulation/networks/basic_intersection.nod.xml`, `.edg.xml` ve `.con.xml`
+dosyaları kavşağın kaynak tasarım girdileridir; `basic_intersection.net.xml`
+çalıştırmayı tekrarlanabilir kılmak için depoya alınmış SUMO ağıdır.
+
+`run_simulation` her adımda araç bekleme süresini vType kişi sayısıyla çarpar ve
+`total_waiting_person_seconds` değerini JSON olarak yazdırır. `--seed` aynı
+tohumla aynı araç akışlarının yeniden üretilmesini sağlar.
 
 ## Mimari ilkeleri
 
@@ -92,5 +117,6 @@ araçları bir pencere açtığı için testler, yalnızca XQuartz bulunduğunda
 
 ## Geliştirme sınırı
 
-B01, altyapı aşamasıdır. B02 başlamadan ağ, rota veya trafik senaryosu; Sude'nin
-alanı olan RL ajanı, ödül fonksiyonu veya DQN eğitimi eklenmemelidir.
+B02 yalnızca temel SUMO trafik senaryosunu ve çalıştırıcıyı kapsar. Sude'nin
+sorumluluğundaki RL ortamı, ödül fonksiyonu ve DQN eğitimi bu aşamada
+uygulanmamıştır.

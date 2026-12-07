@@ -28,10 +28,14 @@ EXPECTED_DEPENDENCIES = {
 
 
 def sumo_binary(name: str) -> Path:
-    """eclipse-sumo paketindeki çalıştırılabilir dosyanın yolunu döndürür."""
-    import sumo
+    """Resolve binaries without importing the cloud-backed SUMO Python shim."""
+    from simulation.run_simulation import _sumo_binary
 
-    return Path(sumo.__file__).resolve().parent / "bin" / name
+    if name == "sumo":
+        return Path(_sumo_binary(gui=False))
+    if name == "sumo-gui":
+        return Path(_sumo_binary(gui=True))
+    return Path(_sumo_binary(gui=False)).with_name(name)
 
 
 class EnvironmentTests(unittest.TestCase):

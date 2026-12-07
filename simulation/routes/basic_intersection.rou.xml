@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<routes>
+    <!--
+        defaultPassengers is a TrafficMind assumption, not SUMO's physical
+        capacity. The runner reads it for human-centred metrics and permits
+        command-line overrides for experiments.
+    -->
+    <vType id="car" vClass="passenger" guiShape="passenger" color="0.15,0.45,0.95" length="4.5" minGap="2.5" maxSpeed="13.89" accel="2.6" decel="4.5" personCapacity="5">
+        <param key="defaultPassengers" value="1"/>
+    </vType>
+    <vType id="bus" vClass="bus" guiShape="bus" color="0.95,0.65,0.10" length="12.0" minGap="3.0" maxSpeed="11.11" accel="1.2" decel="4.0" personCapacity="60">
+        <param key="defaultPassengers" value="40"/>
+    </vType>
+    <vType id="ambulance" vClass="emergency" guiShape="emergency" color="0.95,0.10,0.10" length="5.5" minGap="2.5" maxSpeed="16.67" accel="3.0" decel="5.0" personCapacity="5" speedFactor="1.10">
+        <param key="defaultPassengers" value="2"/>
+    </vType>
+
+    <route id="north-straight" edges="north_in south_out"/>
+    <route id="north-right" edges="north_in west_out"/>
+    <route id="north-left" edges="north_in east_out"/>
+    <route id="south-straight" edges="south_in north_out"/>
+    <route id="south-right" edges="south_in east_out"/>
+    <route id="south-left" edges="south_in west_out"/>
+    <route id="east-straight" edges="east_in west_out"/>
+    <route id="east-right" edges="east_in south_out"/>
+    <route id="east-left" edges="east_in north_out"/>
+    <route id="west-straight" edges="west_in east_out"/>
+    <route id="west-right" edges="west_in north_out"/>
+    <route id="west-left" edges="west_in south_out"/>
+
+    <!-- Base flow: every approach receives all three manoeuvres. -->
+    <!-- Flows are sorted by begin time so SUMO can schedule them directly. -->
+    <flow id="north-cars" type="car" route="north-straight" begin="0" end="3600" period="12" departLane="best" departSpeed="max"/>
+    <flow id="south-cars" type="car" route="south-straight" begin="2" end="3600" period="12" departLane="best" departSpeed="max"/>
+    <flow id="east-cars" type="car" route="east-straight" begin="4" end="3600" period="12" departLane="best" departSpeed="max"/>
+    <flow id="north-buses" type="bus" route="north-right" begin="5" end="3600" period="90" departLane="best" departSpeed="max"/>
+    <flow id="west-cars" type="car" route="west-straight" begin="6" end="3600" period="12" departLane="best" departSpeed="max"/>
+    <flow id="east-buses" type="bus" route="east-right" begin="15" end="3600" period="90" departLane="best" departSpeed="max"/>
+    <flow id="north-ambulances" type="ambulance" route="north-left" begin="20" end="3600" period="180" departLane="best" departSpeed="max"/>
+    <flow id="west-buses" type="bus" route="west-right" begin="25" end="3600" period="90" departLane="best" departSpeed="max"/>
+    <flow id="south-buses" type="bus" route="south-right" begin="35" end="3600" period="90" departLane="best" departSpeed="max"/>
+    <flow id="east-ambulances" type="ambulance" route="east-left" begin="50" end="3600" period="180" departLane="best" departSpeed="max"/>
+    <flow id="south-ambulances" type="ambulance" route="south-left" begin="80" end="3600" period="180" departLane="best" departSpeed="max"/>
+    <flow id="west-ambulances" type="ambulance" route="west-left" begin="110" end="3600" period="180" departLane="best" departSpeed="max"/>
+</routes>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<connections>
+    <!-- North: straight south, right west, left east. -->
+    <connection from="north_in" to="south_out" fromLane="0" toLane="0"/>
+    <connection from="north_in" to="west_out" fromLane="0" toLane="0"/>
+    <connection from="north_in" to="east_out" fromLane="0" toLane="0"/>
+
+    <!-- South: straight north, right east, left west. -->
+    <connection from="south_in" to="north_out" fromLane="0" toLane="0"/>
+    <connection from="south_in" to="east_out" fromLane="0" toLane="0"/>
+    <connection from="south_in" to="west_out" fromLane="0" toLane="0"/>
+
+    <!-- East: straight west, right north, left south. -->
+    <connection from="east_in" to="west_out" fromLane="0" toLane="0"/>
+    <connection from="east_in" to="north_out" fromLane="0" toLane="0"/>
+    <connection from="east_in" to="south_out" fromLane="0" toLane="0"/>
+
+    <!-- West: straight east, right south, left north. -->
+    <connection from="west_in" to="east_out" fromLane="0" toLane="0"/>
+    <connection from="west_in" to="south_out" fromLane="0" toLane="0"/>
+    <connection from="west_in" to="north_out" fromLane="0" toLane="0"/>
+</connections>

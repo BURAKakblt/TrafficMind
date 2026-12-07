@@ -1,4 +1,4 @@
-# Runtime and development dependencies for TrafficMind B01.
+# Runtime and development dependencies for TrafficMind B01/B02.
 # Install with: .venv/bin/python -m pip install -r requirements.txt
 eclipse-sumo==1.29.0
 traci==1.29.0

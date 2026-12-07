@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<edges>
+    <!-- Four incoming approaches. Each is a single-lane, 13.89 m/s road. -->
+    <edge id="north_in" from="north" to="center" priority="1" numLanes="1" speed="13.89"/>
+    <edge id="south_in" from="south" to="center" priority="1" numLanes="1" speed="13.89"/>
+    <edge id="east_in" from="east" to="center" priority="1" numLanes="1" speed="13.89"/>
+    <edge id="west_in" from="west" to="center" priority="1" numLanes="1" speed="13.89"/>
+
+    <!-- Four outgoing approaches. -->
+    <edge id="north_out" from="center" to="north" priority="1" numLanes="1" speed="13.89"/>
+    <edge id="south_out" from="center" to="south" priority="1" numLanes="1" speed="13.89"/>
+    <edge id="east_out" from="center" to="east" priority="1" numLanes="1" speed="13.89"/>
+    <edge id="west_out" from="center" to="west" priority="1" numLanes="1" speed="13.89"/>
+</edges>
