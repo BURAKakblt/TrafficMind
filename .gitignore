@@ -1,0 +1,68 @@
+# Python virtual environments and build products
+.venv/
+venv/
+ENV/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+build/
+dist/
+*.egg-info/
+
+# Test, type-checking, and coverage caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+
+# Jupyter and local environment files
+.ipynb_checkpoints/
+.env
+.env.*
+!.env.example
+
+# Node.js and frontend tooling
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Generated SUMO outputs (source networks/routes remain versioned)
+simulation/outputs/
+simulation/results/
+*.sumo.log
+*.tripinfo.xml
+*.fcd.xml
+*.edgedata.xml
+*.queue.xml
+*.emission.xml
+
+# Experiments, datasets, and trained model artifacts
+experiments/runs/
+experiments/outputs/
+data/
+models/checkpoints/
+models/*.pt
+models/*.pth
+models/*.ckpt
+models/*.h5
+models/*.keras
+models/*.onnx
+
+# Editor and operating system files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
