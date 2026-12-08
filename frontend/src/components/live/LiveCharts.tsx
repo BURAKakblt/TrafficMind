@@ -78,7 +78,7 @@ export const LiveCharts = memo(function LiveCharts({ series, means, frame }: Pro
             <LineChart data={means} margin={MARGIN}>
               <CartesianGrid {...gridProps} />
               <XAxis {...timeAxis} />
-              <YAxis {...axisProps} width={52} tickFormatter={(v) => num(v, 0)} label={axisLabel("saniye")} />
+              <YAxis {...axisProps} width={52} tickFormatter={(v) => num(v, 1)} label={axisLabel("saniye")} />
               <Tooltip {...tooltipProps} labelFormatter={labelTime} formatter={withUnit(2, "s")} />
               <Legend {...legendProps} />
               <Line type="monotone" dataKey="meanPersonWaiting" name="İnsan (s/kişi)" stroke={COLORS.person} dot={false} strokeWidth={2.5} isAnimationActive={false} connectNulls={false} />

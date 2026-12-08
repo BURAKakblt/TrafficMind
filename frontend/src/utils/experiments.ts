@@ -30,7 +30,33 @@ export function groupLabel(row: Pick<SummaryGroupRow, "controller_id" | "ambulan
   return `${names(row.controller_id)} · öncelik ${row.ambulance_priority ? "açık" : "kapalı"}`;
 }
 
+/**
+ * Category label for a summary group.  The backend groups by scenario,
+ * controller, priority *and duration*, so the duration is added whenever
+ * the shown rows mix durations; otherwise two bars would share one label.
+ */
+export function comparisonLabel(
+  row: Pick<SummaryGroupRow, "controller_id" | "ambulance_priority" | "duration_s">,
+  names: (id: string) => string,
+  mixedDurations: boolean,
+): string {
+  const priority = `öncelik ${row.ambulance_priority ? "açık" : "kapalı"}`;
+  return `${names(row.controller_id)}|${mixedDurations ? `${priority} · ${row.duration_s} s` : priority}`;
+}
+
+export function hasMixedDurations(rows: Pick<SummaryGroupRow, "duration_s">[]): boolean {
+  return new Set(rows.map((r) => r.duration_s)).size > 1;
+}
+
+/** Controllers with at least one successful run (only those are compared). */
+export function comparedControllers(rows: Pick<SummaryGroupRow, "controller_id" | "n_success">[]): string[] {
+  return [...new Set(rows.filter((r) => r.n_success > 0).map((r) => r.controller_id))].sort();
+}
+
 export const RUN_COMMAND =
   ".venv/bin/python -m experiments.run_experiments \\\n" +
   "    --scenarios balanced_traffic unbalanced_traffic public_transport_heavy \\\n" +
   "    --controllers fixed_time density_based --seeds 42 43 44 45 46 --duration 300";
+
+/** RUN_COMMAND without shell line continuations (for the copy button). */
+export const RUN_COMMAND_ONE_LINE = RUN_COMMAND.replace(/\\\n\s*/g, "");

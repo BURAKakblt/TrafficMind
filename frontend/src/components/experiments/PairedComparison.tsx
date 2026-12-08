@@ -74,7 +74,7 @@ export function PairedComparison({ rows, reference, controllerName }: Props) {
                     <tr>
                       <th>Metrik</th>
                       <th className="num">Ortalama iyileşme</th>
-                      <th className="num">Std</th>
+                      <th className="num" title="İyileşme yüzdelerinin seed'ler arası standart sapması (yüzde puanı)">Std (puan)</th>
                       <th className="num">Daha iyi / kötü / eşit</th>
                       {seeds.map((s) => <th key={s} className="num">seed {s}</th>)}
                     </tr>

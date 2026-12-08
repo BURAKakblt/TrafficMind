@@ -4,13 +4,14 @@ TrafficMind, araç yoğunluğuna ek olarak araçlardaki kişi sayısını ve ins
 toplam bekleme süresini dikkate alan, SUMO ve pekiştirmeli öğrenme (RL) tabanlı
 bir akıllı trafik yönetimi projesidir.
 
-Bu depo B01–B10 aşamalarını içerir: paket yapısı (B01), dört kollu SUMO
+Bu depo B01–B12 aşamalarını içerir: paket yapısı (B01), dört kollu SUMO
 kavşağı ve çalıştırıcı (B02), TraCI adaptörü ile güvenli sinyal kontrol katmanı
 (B03), yeniden üretilebilir trafik senaryoları (B04), klasik kontrol
 algoritmaları (B05), ambulans öncelik mekanizması (B06), metrik/deney
 kayıt sistemi (B07), yapay zekâ entegrasyon altyapısı (B08), FastAPI
-backend'i (B09) ve React kontrol merkezi (B10). RL/DQN algoritmaları ve
-nihai deney altyapısı sonraki aşamalara bırakılmıştır.
+backend'i (B09), React kontrol merkezi (B10), son testler (B11) ve teslim
+belgeleri (B12). DQN modelleri Sude tarafından geliştirilecektir;
+başlangıç belgesi [docs/handoff.md](docs/handoff.md).
 
 ## Sorumluluklar
 
@@ -49,13 +50,28 @@ docs/                       Mimari ve süreç belgeleri
 
 ## Kurulum
 
-Bu komutlar proje kök dizininde çalıştırılmalıdır.
+Bu komutlar proje kök dizininde çalıştırılmalıdır. Projeyi iCloud, OneDrive
+veya Dropbox ile eşitlenen bir klasöre koymayın. SUMO 1.29 ayrıca kurulmaz,
+`eclipse-sumo` pip paketiyle gelir.
+
+macOS / Linux:
 
 ```bash
 python3.12 -m venv .venv
 .venv/bin/python -m pip install --upgrade pip
 .venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python -m pip check
+```
+
+Windows (PowerShell; README'deki `.venv/bin/python` yerine, ortam
+etkinken `python` kullanın):
+
+```powershell
+py -3.12 -m venv .venv
+.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+python -m pip check
 ```
 
 Kurulumdan sonra temel altyapı ve B02 XML kontrollerini çalıştırın:
@@ -495,8 +511,47 @@ API adresi `frontend/.env` içinde `VITE_API_BASE_URL` (varsayılan
 `package-lock.json` sürüm kontrolündedir. Ayrıntılar:
 [docs/frontend.md](docs/frontend.md).
 
+## B11 son testler
+
+```bash
+.venv/bin/python -m pytest -q        # 92 passed, 1 skipped (XQuartz gerektiren GUI testi)
+cd frontend && npm test              # 23 frontend birim testi
+cd frontend && npm run build         # TypeScript kontrolü + derleme
+```
+
+B11'de eklenen testler şunları doğrular:
+
+- gerçek Uvicorn sunucusunda WebSocket bağlantısı,
+- Windows'ta SUMO dosya adlarının bulunması,
+- web formundan gelen algoritma parametrelerinin backend'de doğrulanması,
+- betikli bir sahte DQN kaydıyla model entegrasyon yolunun tamamı
+  (API → canlı koşu → deney alt süreçleri).
+
+Bu sırada düzeltilen hatalar:
+
+- Model dosyası yokken dönen düz 500 cevabı artık tek tip 409 hata
+  gövdesi.
+- Windows'ta SUMO ve `netconvert` bulunamıyordu.
+- Deney ekranında yanlış "karşılaştırılan algoritma" sayısı ve aynı
+  görünen grafik etiketleri.
+- Tam ekran ve kopyalama hata yönetimi; grafik penceresinde klavye odağı.
+
+Ayrıntılar: [docs/testing.md](docs/testing.md).
+
+## B12 teslim belgeleri
+
+| Belge | İçerik |
+|---|---|
+| [docs/handoff.md](docs/handoff.md) | Sude için kurulumdan DQN entegrasyonuna ve nihai karşılaştırmaya kadar adım adım rehber (S01–S11) |
+| [docs/architecture.md](docs/architecture.md) | Katmanlar, veri akışı, ilkeler, sahiplik |
+| [docs/simulation_interface.md](docs/simulation_interface.md) | RL ortamı, gözlem profilleri, aksiyonlar |
+| [docs/ai_integration.md](docs/ai_integration.md) | Model kartı, yükleyici, controller kaydı, hata davranışı |
+| [docs/metrics.md](docs/metrics.md) | Metrik formülleri ve istatistik |
+| [docs/backend.md](docs/backend.md), [docs/frontend.md](docs/frontend.md) | Web uygulaması |
+| [docs/testing.md](docs/testing.md) | Test kapsamı ve doğrulanan akışlar |
+
 ## Geliştirme sınırı
 
-B10 React frontend'ini kapsar. DQN algoritmaları, ödül fonksiyonu, eğitim
-ve model yükleyici (Sude), nihai akademik karşılaştırma ve kapsamlı son
-testler (B11) bu aşamada uygulanmamıştır.
+Burak'ın kapsamı (B01–B12) tamamlanmıştır. DQN algoritmaları, ödül
+fonksiyonları, eğitim, model yükleyici ve kayıt modülü (S01–S11), nihai dört
+algoritmalı karşılaştırma ve akademik raporlama Sude'nin aşamasıdır.

@@ -15,7 +15,7 @@ import tempfile
 from pathlib import Path
 from typing import Sequence
 
-from simulation.run_simulation import PROJECT_ROOT, _sumo_binary
+from simulation.run_simulation import PROJECT_ROOT, _sumo_binary, sumo_executable_name
 
 
 NETWORK_DIR = PROJECT_ROOT / "simulation" / "networks"
@@ -30,7 +30,7 @@ _HEADER = re.compile(r"<!-- generated on .*?-->\s*", re.DOTALL)
 
 def _netconvert() -> Path:
     binary = Path(_sumo_binary(False)).resolve()
-    netconvert = binary.parent / "netconvert"
+    netconvert = binary.parent / sumo_executable_name("netconvert")
     if not netconvert.is_file():
         raise FileNotFoundError(f"netconvert not found next to {binary}")
     return netconvert

@@ -88,11 +88,17 @@ export function IntersectionView({ network, current, previous, running }: Props)
   const [fullscreenError, setFullscreenError] = useState(false);
   const toggleFullscreen = useCallback(() => {
     setFullscreenError(false);
-    const request = document.fullscreenElement
-      ? document.exitFullscreen()
-      : rootRef.current?.requestFullscreen?.();
-    // Browsers may refuse (e.g. permissions, embedded frames): say so instead of failing silently.
-    request?.catch(() => setFullscreenError(true));
+    let request: Promise<void> | undefined;
+    try {
+      request = document.fullscreenElement
+        ? document.exitFullscreen()
+        : rootRef.current?.requestFullscreen?.();
+    } catch {
+      request = undefined;
+    }
+    // Unsupported or refused (permissions, embedded frames): say so instead of failing silently.
+    if (!request) setFullscreenError(true);
+    else request.catch(() => setFullscreenError(true));
   }, []);
 
   const fontPx = fullscreen ? 14 : 12;

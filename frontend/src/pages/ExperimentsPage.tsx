@@ -16,7 +16,7 @@ import type { Catalog } from "../hooks/useCatalog";
 import { api } from "../services/api";
 import type { ExperimentFilters as ApiFilters } from "../types/api";
 import { controllerName as nameOf } from "../utils/controllers";
-import { RUN_COMMAND } from "../utils/experiments";
+import { RUN_COMMAND, RUN_COMMAND_ONE_LINE } from "../utils/experiments";
 
 const DEFAULT_REFERENCE = "fixed_time";
 
@@ -76,7 +76,7 @@ export function ExperimentsPage({ catalog }: { catalog: Catalog }) {
             <p>Deneyleri proje kök dizininde çalıştırın, ardından listeyi yenileyin:</p>
             <div className="code-block">
               <pre className="code">{RUN_COMMAND}</pre>
-              <CopyButton text={RUN_COMMAND.replace(/\\\n\s*/g, "")} label="Komutu kopyala" />
+              <CopyButton text={RUN_COMMAND_ONE_LINE} label="Komutu kopyala" />
             </div>
             <p className="muted small">
               Ambulans önceliği karşılaştırması için <code>--scenarios ambulance_emergency --ambulance-priority both</code> ekleyin.

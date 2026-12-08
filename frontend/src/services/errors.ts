@@ -55,6 +55,12 @@ export function fromErrorBody(status: number, body: ApiErrorBody | null): ApiErr
         raw,
       );
     case "invalid_request": {
+      if (raw?.startsWith("invalid controller parameters")) {
+        return new ApiError(status, code, "Algoritma parametresi geçersiz; değeri düzeltin veya varsayılanlara dönün.", raw);
+      }
+      if (raw?.startsWith("invalid scenario parameters")) {
+        return new ApiError(status, code, "Senaryo parametresi geçersiz (seed, süre veya yoğunluk).", raw);
+      }
       const fields = describeValidation(body?.error?.details);
       return new ApiError(status, code, `Geçersiz istek${fields ? ` (${fields})` : ""}.`, raw);
     }

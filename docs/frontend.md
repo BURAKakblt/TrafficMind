@@ -11,6 +11,7 @@ npm run dev            # http://127.0.0.1:5173 (geliştirme)
 npm run build          # tsc -b + vite build -> frontend/dist/
 npm run preview        # build çıktısını 5173'te sunar
 npm run typecheck      # yalnızca TypeScript kontrolü
+npm test               # birim testleri (node --test, ek bağımlılık yok)
 ```
 
 Backend aynı anda çalışmalıdır (proje kökünde):
@@ -39,7 +40,8 @@ frontend/src/
     useLiveSimulation.ts   canlı durum (reducer): status, kareler, seriler, B07 raporu
     useSimulationSocket.ts socket'in bileşen ömrüne bağlanması
     useInterpolatedVehicles.ts  iki gerçek kare arasında görsel yumuşatma
-    useSimulationForm.ts   başlatma formu, doğrulama, senaryo varsayılanları
+    useSimulationForm.ts   başlatma formu durumu ve senaryo varsayılanları
+                           (saf doğrulama ve istek üretimi: utils/startRequest.ts)
     useCatalog.ts, useApiResource.ts, useBackendHealth.ts, useHashRoute.ts
   components/
     common/                Card, Stat, Badge, Segmented, ChartFrame, boş/hata durumları, grafik teması
@@ -325,5 +327,7 @@ Frontend'de DQN durumu sabit yazılmamıştır:
   bölünmesi yapılmamıştır.
 - **Ekran boyutu:** Masaüstü odaklıdır. Dar ekranlarda tek sütuna geçer;
   telefon kullanımı hedeflenmemiştir.
-- **Test kapsamı:** Otomatik frontend testi yoktur (kapsamlı testler B11'de
-  yapılacaktır).
+- **Test kapsamı:** `npm test` saf yardımcıları test eder: biçimlendirme,
+  seri sınırı, koordinat dönüşümü, deney matematiği ve başlatma isteği
+  (`frontend/tests/`). React bileşenleri otomatik testle değil, gerçek
+  backend'e karşı tarayıcıda doğrulanmıştır ([testing.md](testing.md)).

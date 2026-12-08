@@ -13,6 +13,7 @@ from backend.core.errors import ControllerUnavailableApiError, InvalidRequestErr
 from backend.schemas.catalog import ControllerInfo, ScenarioDetail, ScenarioSummary
 from backend.schemas.simulation import SimulationStartRequest
 from simulation.config import PassengerAssumptions
+from simulation.controllers.learned import ModelLoaderUnavailableError, ModelNotFoundError
 from simulation.controllers.registry import (
     ControllerNotFoundError,
     ControllerUnavailableError,
@@ -88,6 +89,9 @@ def build_plan(request: SimulationStartRequest) -> RunPlan:
         raise InvalidRequestError(exc.args[0]) from None
     except ControllerUnavailableError as exc:
         raise ControllerUnavailableApiError(str(exc)) from None
+    except (ModelNotFoundError, ModelLoaderUnavailableError) as exc:
+        # A registered learned controller whose model files or loader are missing.
+        raise ControllerUnavailableApiError(f"controller {request.controller_id!r} cannot load its model: {exc}") from None
     except (TypeError, ValueError) as exc:
         raise InvalidRequestError(f"invalid controller parameters: {exc}") from None
     return RunPlan(scenario, request.controller_id, params, request.ambulance_priority, request.speed)

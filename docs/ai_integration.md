@@ -145,9 +145,17 @@ register_controller(ControllerSpec(
 ), replace=True)
 ```
 
+> **Önemli:** Bu kısa örnekte `model_dir` varsayılanı boştur. Böyle
+> kaydedilen bir DQN arayüzde aktif görünür ama "Başlat" 422 hatası verir.
+> Varsayılan bir model klasörü tanımlayan config sınıfı, göreli yolların
+> proje köküne göre çözülmesi ve `models/` dışının reddedilmesi için
+> [handoff.md](handoff.md#8-s08--controller-kaydına-entegrasyon)
+> içindeki tam örneği kullanın. Bu örnek çalıştırılarak doğrulanmıştır.
+
 Bu modül `TRAFFICMIND_CONTROLLER_MODULES` ortam değişkenine (virgülle
 ayrılmış) ya da deney CLI'ındaki `--controller-module` seçeneğine
-verilmelidir. Bu sayede kayıt, deneylerin çalıştığı alt süreçlerde de
+verilmelidir. Windows PowerShell'de:
+`$env:TRAFFICMIND_CONTROLLER_MODULES = "reinforcement_learning.agents.registration"`. Bu sayede kayıt, deneylerin çalıştığı alt süreçlerde de
 geçerli olur:
 
 ```bash
@@ -208,15 +216,29 @@ TRAFFICMIND_CONTROLLER_MODULES=reinforcement_learning.agents.registration \
 | Model 0–2 dışında aksiyon döndürüyor | `InvalidActionError` |
 | Kullanılamayan controller seçildi | `ControllerUnavailableError`; deneyde koşu `failed` kaydedilir ve istatistiklere girmez |
 
+Web API bu hataları tek tip hata gövdesiyle döndürür:
+
+| Hata | API cevabı |
+|---|---|
+| `ModelNotFoundError`, `ModelLoaderUnavailableError` | 409 `controller_unavailable` |
+| `ModelCompatibilityError` ve diğer `ValueError`'lar | 422 `invalid_request` |
+| `InvalidActionError` (koşu sırasında) | Koşu `error` durumuna geçer |
+
+**Güvenlik:** `model_dir` HTTP isteğinden gelebilir. Yükleyici yalnızca
+`models/` altındaki, kendi eğittiğiniz dosyaları yüklemelidir. PyTorch
+için `torch.load(..., weights_only=True)` kullanın; SB3 `.zip` dosyaları
+pickle içerir.
+
 ## Mevcut sınırlamalar
 
 - **Bağımlılıklar:** PyTorch, Gymnasium ve Stable-Baselines3 kurulu değildir;
   gerçek bir model yükleyici yoktur.
-- **numpy importu:** Bu sanal ortam iCloud ile eşitlenen Masaüstündedir.
-  Daha önce paket dosyalarının yer tutucu (indirilmemiş) olması yüzünden
-  import'ların takıldığı görülmüştü; TraCI import'u bu yüzden numpy'yi
-  devre dışı bırakır. Eğitim ortamı kurulurken projenin iCloud dışında
-  tutulması veya dosyaların tamamen indirilmiş olması önerilir.
+- **numpy importu:** TraCI importu sırasında SUMO'nun isteğe bağlı numpy
+  kullanımı kapatılır (`simulation/run_simulation._import_traci`). Bu
+  önlem, proje eskiden iCloud ile eşitlenen bir klasördeyken yer tutucu
+  dosyalar yüzünden oluşan takılmalar için eklenmişti. Kendi kodunuzda
+  numpy normal kullanılabilir. Projeyi bulutla eşitlenen klasörlerin
+  dışında tutun.
 - **Kapsam:** Aksiyon alanı yalnızca bu iki faz gruplu kavşak içindir
   (`two_phase_v1`). Farklı bir kavşak yeni bir aksiyon alanı ve gözlem
   profili sürümü gerektirir.

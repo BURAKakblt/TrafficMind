@@ -64,8 +64,9 @@ export function PriorityComparison({ records, controllerName }: Props) {
           </p>
           <div className="priority-charts">
             {CHART_METRICS.map((m) => {
+              const mixed = new Set(blocks.map((b) => b.off[0]?.duration_s)).size > 1;
               const data = blocks.map((b) => ({
-                name: b.title.split(" · ")[0],
+                name: mixed ? `${b.title.split(" · ")[0]} · ${b.off[0]?.duration_s} s` : b.title.split(" · ")[0],
                 off: recordMean(b.off, m.path).mean,
                 on: recordMean(b.on, m.path).mean,
               }));

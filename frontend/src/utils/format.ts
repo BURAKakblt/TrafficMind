@@ -43,7 +43,7 @@ export function fmtClock(seconds: number | null | undefined): string {
 
 /** Mass in grams, switching to kg above 10 kg. */
 export function fmtMass(grams: number | null | undefined): string {
-  if (grams === null || grams === undefined) return MISSING;
+  if (grams === null || grams === undefined || Number.isNaN(grams)) return MISSING;
   return grams >= 10_000 ? `${fmtNumber(grams / 1000, 1)} kg` : `${fmtNumber(grams, 0)} g`;
 }
 

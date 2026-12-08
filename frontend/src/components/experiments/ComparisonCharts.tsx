@@ -1,6 +1,7 @@
 import { Bar, BarChart, CartesianGrid, ErrorBar, Legend, Tooltip, XAxis, YAxis } from "recharts";
 import type { SummaryGroupRow } from "../../types/api";
 import { fmtMeanStd, fmtNumber } from "../../utils/format";
+import { comparisonLabel, hasMixedDurations } from "../../utils/experiments";
 import { metricDigits } from "../../utils/labels";
 import { ChartCard } from "../common/ChartCard";
 import { COLORS, axisLabel, axisProps, gridProps, legendProps, tooltipProps } from "../common/chartTheme";
@@ -17,9 +18,6 @@ interface Props {
   controllerName: (id: string) => string;
 }
 
-function shortLabel(row: SummaryGroupRow, names: (id: string) => string): string {
-  return `${names(row.controller_id)}|öncelik ${row.ambulance_priority ? "açık" : "kapalı"}`;
-}
 
 /** Two-line category tick: algorithm on the first line, priority setting below. */
 function GroupTick({ x, y, payload }: { x?: number; y?: number; payload?: { value: string } }) {
@@ -37,8 +35,9 @@ function GroupTick({ x, y, payload }: { x?: number; y?: number; payload?: { valu
  * A missing std (single run) draws no error bar; the tooltip shows "—".
  */
 function MetricBars({ rows, names, bars, units }: { rows: SummaryGroupRow[]; names: (id: string) => string; bars: BarSpec[]; units: [string, string?] }) {
+  const mixed = hasMixedDurations(rows);
   const data = rows.map((row) => {
-    const point: Record<string, string | number | null> = { name: shortLabel(row, names) };
+    const point: Record<string, string | number | null> = { name: comparisonLabel(row, names, mixed) };
     bars.forEach((b, i) => {
       const d = row.metrics[b.metric];
       point[`m${i}`] = d?.mean ?? null;
@@ -52,8 +51,8 @@ function MetricBars({ rows, names, bars, units }: { rows: SummaryGroupRow[]; nam
     <BarChart data={data} margin={{ top: 8, right: 8, bottom: 0, left: 4 }}>
       <CartesianGrid {...gridProps} />
       <XAxis {...axisProps} dataKey="name" interval={0} tick={<GroupTick />} height={40} />
-      <YAxis {...axisProps} yAxisId="left" width={56} tickFormatter={(v) => fmtNumber(v, 0)} label={axisLabel(units[0])} />
-      {hasRight && <YAxis {...axisProps} yAxisId="right" orientation="right" width={56} tickFormatter={(v) => fmtNumber(v, 0)} label={axisLabel(units[1] ?? "", "right")} />}
+      <YAxis {...axisProps} yAxisId="left" width={56} tickFormatter={(v) => fmtNumber(v, 1)} label={axisLabel(units[0])} />
+      {hasRight && <YAxis {...axisProps} yAxisId="right" orientation="right" width={56} tickFormatter={(v) => fmtNumber(v, 1)} label={axisLabel(units[1] ?? "", "right")} />}
       <Tooltip
         {...tooltipProps}
         cursor={{ fill: "rgba(59,130,246,0.08)" }}

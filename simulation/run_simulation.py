@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import contextlib
 import importlib.abc
+import importlib.util
 import io
 import json
 import os
@@ -41,14 +42,34 @@ class SimulationResult:
     metrics: dict[str, Any] | None = None
 
 
+def sumo_executable_name(name: str) -> str:
+    """SUMO tool file name on this platform ("sumo" -> "sumo.exe" on Windows)."""
+
+    return f"{name}.exe" if platform.system() == "Windows" else name
+
+
+def _eclipse_sumo_dir() -> Path | None:
+    """Directory of the installed ``sumo`` package, found without importing it."""
+
+    spec = importlib.util.find_spec("sumo")
+    if spec is None or not spec.submodule_search_locations:
+        return None
+    return Path(next(iter(spec.submodule_search_locations)))
+
+
 def _sumo_binary(gui: bool) -> str:
     """Resolve the SUMO binary from the active eclipse-sumo installation."""
 
-    binary_name = "sumo-gui" if gui else "sumo"
+    binary_name = sumo_executable_name("sumo-gui" if gui else "sumo")
     python_version = f"python{sys.version_info.major}.{sys.version_info.minor}"
     candidates: list[Path] = []
     if os.environ.get("SUMO_HOME"):
         candidates.append(Path(os.environ["SUMO_HOME"]) / "bin" / binary_name)
+    # The installed eclipse-sumo package, wherever the platform puts it
+    # (Windows venvs use Lib\site-packages and .exe binaries).
+    package_dir = _eclipse_sumo_dir()
+    if package_dir is not None:
+        candidates.append(package_dir / "bin" / binary_name)
     candidates.extend(
         [
             Path(sys.prefix) / "lib" / python_version / "site-packages" / "sumo" / "bin" / binary_name,
