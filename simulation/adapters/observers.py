@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
+import math
 from typing import Any, Iterable, Mapping
 
 from simulation.adapters.layout import IntersectionLayout
 from simulation.adapters.models import (
+    AmbulanceStage,
     AmbulanceState,
     ApproachState,
     IntersectionState,
@@ -147,6 +149,7 @@ class IntersectionObserver:
         self.layout = layout
         self._lane_length: dict[str, float] = {}
         self._type_length: dict[str, float] = {}
+        self._junction_xy: tuple[float, float] | None = None
 
     def observe(
         self,
@@ -189,9 +192,27 @@ class IntersectionObserver:
         )
 
     def _ambulance(self, vehicle: VehicleState) -> AmbulanceState:
+        layout = self.layout
         distance = None
         if vehicle.approach is not None:
             distance = round(self._distance_to_stop_line(vehicle, include_length=False), 2)
+            stage = AmbulanceStage.APPROACHING
+        elif layout.is_internal(vehicle.road_id):
+            stage = AmbulanceStage.IN_JUNCTION
+        elif layout.exit_of(vehicle.road_id) is not None:
+            stage = AmbulanceStage.EXITING
+        else:
+            stage = AmbulanceStage.ELSEWHERE
+
+        # Ambulances are rare, so the extra route lookup is cheap.
+        exit_approach = next(
+            (name for edge in self.conn.vehicle.getRoute(vehicle.vehicle_id)
+             if (name := layout.exit_of(edge)) is not None),
+            None,
+        )
+        if self._junction_xy is None:
+            self._junction_xy = self.conn.junction.getPosition(layout.junction_id)
+        jx, jy = self._junction_xy
         return AmbulanceState(
             vehicle_id=vehicle.vehicle_id,
             approach=vehicle.approach,
@@ -199,6 +220,10 @@ class IntersectionObserver:
             distance_to_stop_line_m=distance,
             speed_mps=vehicle.speed_mps,
             waiting_time_s=vehicle.waiting_time_s,
+            stage=stage,
+            exit_approach=exit_approach,
+            distance_to_junction_m=round(math.hypot(vehicle.x - jx, vehicle.y - jy), 2),
+            lane_position_m=vehicle.lane_position_m,
         )
 
     def _distance_to_stop_line(self, vehicle: VehicleState, include_length: bool) -> float:

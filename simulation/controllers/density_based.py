@@ -98,11 +98,17 @@ class DensityBasedController(TrafficController):
             total += self.config.queue_weight * state.queue_vehicles + self.config.moving_weight * moving
         return total
 
+    def observe(self, observation: IntersectionState, now: float) -> None:
+        # Keeps red-time bookkeeping correct while another layer is in charge.
+        active = self.active_group(observation)
+        if active is not None:
+            self._last_green[active] = now
+
     def decide(self, observation: IntersectionState, now: float) -> ControlDecision:
+        self.observe(observation, now)
         active = self.active_group(observation)
         if active is None:
             return ControlDecision.keep("transition in progress")
-        self._last_green[active] = now
 
         cfg = self.config
         if self._last_decision is not None and now - self._last_decision < cfg.decision_interval_s:

@@ -2,6 +2,7 @@
 
 from simulation.adapters.layout import BASIC_INTERSECTION, IntersectionLayout
 from simulation.adapters.models import (
+    AmbulanceStage,
     AmbulanceState,
     ApproachState,
     ControlMode,
@@ -27,6 +28,7 @@ def __getattr__(name: str):
 
 
 __all__ = [
+    "AmbulanceStage",
     "AmbulanceState",
     "ApproachState",
     "BASIC_INTERSECTION",

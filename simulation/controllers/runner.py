@@ -1,7 +1,7 @@
 """Run a SUMO simulation under a traffic controller and collect metrics.
 
-These are preliminary comparison metrics for B05; the full experiment and
-metric framework is planned for B07.
+These are preliminary comparison metrics (B05) plus the ambulance metrics
+needed for B06; the full experiment and metric framework is planned for B07.
 """
 
 from __future__ import annotations
@@ -12,7 +12,8 @@ from dataclasses import dataclass, field
 from simulation.adapters.models import PhaseKind, SerializableMixin
 from simulation.adapters.observers import HALTING_SPEED_MPS
 from simulation.adapters.traci_adapter import SimulationSettings, SumoSimulation
-from simulation.controllers.base import TrafficController
+from simulation.controllers.base import ControlContext, TrafficController
+from simulation.controllers.emergency import EmergencyPriority, EmergencyPriorityConfig, PriorityAwareController
 
 # Label used when SUMO's static program drives the lights (B02 behaviour).
 SUMO_PROGRAM = "sumo_program"
@@ -45,6 +46,13 @@ class RunMetrics(SerializableMixin):
     max_queue_length_m: float
     green_switches: int
     request_statuses: dict[str, int] = field(default_factory=dict)
+    # Waiting of everyone except emergency vehicles, to show how ambulance
+    # priority affects other traffic.
+    non_emergency_waiting_person_seconds: float = 0.0
+    non_emergency_waiting_vehicle_seconds: float = 0.0
+    ambulance_priority: bool = False
+    # Ambulance tracking (always recorded, also with priority off).
+    emergency: dict | None = None
 
 
 def run_controlled(
@@ -52,12 +60,26 @@ def run_controlled(
     duration_s: float,
     controller: TrafficController | None = None,
     planned_vehicles: int | None = None,
+    emergency: EmergencyPriorityConfig | None = None,
 ) -> RunMetrics:
-    """``controller=None`` leaves SUMO's own signal program in charge."""
+    """``controller=None`` leaves SUMO's own signal program in charge.
+
+    ``emergency`` enables the ambulance priority layer on top of
+    ``controller``; without it ambulances are still tracked for metrics.
+    """
 
     if duration_s <= 0:
         raise ValueError("duration_s must be greater than zero")
+    priority_on = emergency is not None and emergency.enabled
+    if priority_on and controller is None:
+        raise ValueError("ambulance priority needs a controller")
+    tracker = EmergencyPriority(emergency or EmergencyPriorityConfig(enabled=False))
+    if controller is not None:
+        controller = PriorityAwareController(controller, tracker)
+
     waiting_person_s = 0.0
+    other_person_s = 0.0
+    other_vehicle_s = 0.0
     queue_sum = 0
     max_queue = 0
     max_queue_m = 0.0
@@ -68,8 +90,11 @@ def run_controlled(
 
     with SumoSimulation(settings) as sim:
         snapshot = sim.start()
+        context = ControlContext.from_signals(sim.signals, settings.layout)
+        tracker.attach(context)
         if controller is not None:
             controller.reset()
+            controller.attach(context)
             # The controller owns the lights from t=0 on, always through the
             # safety layer.
             sim.signals.take_control(snapshot.time_s)
@@ -81,15 +106,19 @@ def run_controlled(
                 decision = controller.decide(snapshot.intersection, snapshot.time_s)
                 if decision.phase is not None:
                     statuses[sim.request_phase(decision.phase).status.value] += 1
+            else:
+                tracker.update(snapshot.intersection, snapshot.time_s)
             previous_time = snapshot.time_s
             snapshot = sim.step()
             step_s = snapshot.time_s - previous_time
 
             # Same definition as the B02 runner: every vehicle below SUMO's
             # halting speed counts its passengers for the whole step.
-            waiting_person_s += step_s * sum(
-                v.passengers for v in snapshot.vehicles if v.speed_mps < HALTING_SPEED_MPS
-            )
+            halted = [v for v in snapshot.vehicles if v.speed_mps < HALTING_SPEED_MPS]
+            waiting_person_s += step_s * sum(v.passengers for v in halted)
+            others = [v for v in halted if v.vehicle_class != "emergency"]
+            other_person_s += step_s * sum(v.passengers for v in others)
+            other_vehicle_s += step_s * len(others)
             intersection = snapshot.intersection
             queued = sum(a.queue_vehicles for a in intersection.approaches.values())
             queue_sum += queued
@@ -126,4 +155,8 @@ def run_controlled(
         max_queue_length_m=round(max_queue_m, 2),
         green_switches=switches,
         request_statuses=dict(statuses),
+        non_emergency_waiting_person_seconds=round(other_person_s, 3),
+        non_emergency_waiting_vehicle_seconds=round(other_vehicle_s, 3),
+        ambulance_priority=priority_on,
+        emergency=tracker.metrics(),
     )

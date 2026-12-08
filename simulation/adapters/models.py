@@ -67,6 +67,13 @@ class ApproachState(SerializableMixin):
     waiting_person_seconds: float
 
 
+class AmbulanceStage(StrEnum):
+    APPROACHING = "approaching"  # on an incoming edge
+    IN_JUNCTION = "in_junction"  # on a junction-internal lane
+    EXITING = "exiting"  # on an outgoing edge, junction already crossed
+    ELSEWHERE = "elsewhere"  # any other edge (e.g. feeders)
+
+
 @dataclass(frozen=True)
 class AmbulanceState(SerializableMixin):
     vehicle_id: str
@@ -75,6 +82,12 @@ class AmbulanceState(SerializableMixin):
     distance_to_stop_line_m: float | None
     speed_mps: float
     waiting_time_s: float
+    stage: AmbulanceStage = AmbulanceStage.ELSEWHERE
+    # Exit direction taken from the vehicle's route (e.g. "south").
+    exit_approach: str | None = None
+    # Straight-line distance from the vehicle front to the junction centre.
+    distance_to_junction_m: float | None = None
+    lane_position_m: float = 0.0
 
 
 @dataclass(frozen=True)

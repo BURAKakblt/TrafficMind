@@ -4,11 +4,11 @@ TrafficMind, araç yoğunluğuna ek olarak araçlardaki kişi sayısını ve ins
 toplam bekleme süresini dikkate alan, SUMO ve pekiştirmeli öğrenme (RL) tabanlı
 bir akıllı trafik yönetimi projesidir.
 
-Bu depo B01–B05 aşamalarını içerir: paket yapısı (B01), dört kollu SUMO
+Bu depo B01–B06 aşamalarını içerir: paket yapısı (B01), dört kollu SUMO
 kavşağı ve çalıştırıcı (B02), TraCI adaptörü ile güvenli sinyal kontrol katmanı
-(B03), yeniden üretilebilir trafik senaryoları (B04) ve klasik kontrol
-algoritmaları (B05). RL/DQN algoritmaları,
-adaptif kontrol ve ambulans önceliği sonraki aşamalara bırakılmıştır.
+(B03), yeniden üretilebilir trafik senaryoları (B04), klasik kontrol
+algoritmaları (B05) ve ambulans öncelik mekanizması (B06). RL/DQN algoritmaları,
+nihai deney altyapısı ve arayüzler sonraki aşamalara bırakılmıştır.
 
 ## Sorumluluklar
 
@@ -268,12 +268,69 @@ metrik altyapısı B07'de geliştirilecektir.
 Testler:
 
 ```bash
-.venv/bin/python -m unittest tests.test_b02_simulation tests.test_b03_traci tests.test_b04_scenarios tests.test_b05_controllers -v
+.venv/bin/python -m unittest tests.test_b02_simulation tests.test_b03_traci tests.test_b04_scenarios tests.test_b05_controllers tests.test_b06_emergency -v
 ```
+
+## B06 ambulans öncelik mekanizması
+
+`simulation.controllers.emergency` algoritmalardan bağımsız bir katmandır.
+`PriorityAwareController` herhangi bir controller'ı (fixed_time,
+density_based, ileride DQN) sarar: normalde seçili algoritma karar verir;
+öncelik aktifken ambulansın fazını katman ister ve algoritma yalnızca
+zamanlayıcılarını günceller (`observe`). Her iki durumda da tüm talepler
+`SafeSignalController` üzerinden gider; minimum yeşil, sarı ve all-red asla
+atlanmaz. Bu nedenle kırmızı yöndeki ambulans, mevcut yeşil minimum süresini
+doldurup 4 s sarı + 2 s all-red geçtikten sonra yeşil alır.
+
+Bir ambulansın yaşam döngüsü:
+
+1. **Algılama:** Giriş yolunda, durma çizgisine `detection_distance_m` kadar
+   yaklaşınca algılanır. Rotasından çıkış yönü bulunur; hareketin (giriş →
+   çıkış) tüm sinyal bağlantılarını yeşil yapan faz seçilir. Böyle bir faz
+   yoksa (ör. U dönüşü) öncelik verilmez (`unsupported`).
+2. **Öncelik:** Fazı her adımda talep edilir. Faz yeşilse korunur ve
+   algoritmanın kuyruğa aldığı başka bir geçiş iptal olur; kırmızıysa güvenli
+   geçiş başlatılır veya süren geçiş yönlendirilir.
+3. **Bırakma:** Ambulans çıkış yolunda `clearance_distance_m` ilerleyince
+   (`cleared`), simülasyondan kaybolunca (`lost`) ya da `max_priority_s`
+   dolunca (`timed_out`) öncelik biter ve normal algoritma devam eder. Geçmiş
+   ambulans yeniden öncelik oluşturmaz.
+4. **Birden fazla ambulans:** Öncelik, alan ambulans geçene kadar ondadır
+   (yapışkan). Sonraki ambulans politika ile seçilir: `nearest` (durma
+   çizgisine en yakın, eşitlikte araç kimliği) ya da `first_detected` (ilk
+   algılanan, eşitlikte mesafe ve kimlik).
+
+| Parametre | Varsayılan | CLI |
+|---|---|---|
+| `enabled` | kapalı (CLI) / açık (sınıf) | `--ambulance-priority` |
+| `detection_distance_m` | 150 m | `--priority-detection-distance` |
+| `max_priority_s` | 120 s | `--priority-max-time` |
+| `policy` | `nearest` | `--priority-policy` |
+| `clearance_distance_m` | 10 m (5,5 m'lik ambulansın arkası kavşaktan çıkar) | `--priority-clearance-distance` |
+
+Varsayımlar: Ambulans vClass `emergency` olan araçtır. Bu programdaki tüm
+yeşiller izinli (`g`) olduğundan dönüş yapan ambulans SUMO'nun geçiş hakkı
+kurallarına göre çakışan akışa yol verir (`protected_movement: false`).
+Ambulansa özel SUMO ayrıcalıkları (bluelight cihazı) kullanılmaz.
+
+```bash
+.venv/bin/python -m simulation.run_simulation --scenario ambulance_emergency --controller fixed_time --duration 300 --seed 42 --ambulance-priority
+.venv/bin/python -m simulation.run_simulation --scenario ambulance_emergency --controller density_based --duration 300 --seed 42 --ambulance-priority
+# Öncelik kapalı karşılaştırma için aynı komut --ambulance-priority olmadan:
+.venv/bin/python -m simulation.run_simulation --scenario ambulance_emergency --controller fixed_time --duration 300 --seed 42
+# Dört deney (iki algoritma × öncelik kapalı/açık), aynı trafik talebiyle:
+.venv/bin/python -m simulation.compare_ambulance_priority --duration 300 --seed 42
+.venv/bin/python -m simulation.compare_ambulance_priority --duration 300 --seed 42 --ambulance-approach north --ambulance-time 40
+```
+
+Çıktıdaki `metrics.emergency` her ambulans için algılanma, öncelik talebi,
+yeşil, kavşağa giriş ve geçiş zamanlarını; öncelik süresini; toplam bekleme
+süresini ve sonucu içerir. `non_emergency_waiting_person_seconds` ambulans
+dışındaki herkesin beklemesini gösterir. Ambulanslar öncelik kapalıyken de
+izlenir. Bunlar tek seed'li ön sonuçlardır; nihai değerlendirme B07'dedir.
 
 ## Geliştirme sınırı
 
-B05 klasik kontrol algoritmalarını (sabit zamanlı ve araç yoğunluğu tabanlı)
-kapsar. Ambulans önceliği (B06), nihai deney altyapısı (B07), Sude'nin
-sorumluluğundaki RL ortamı, ödül fonksiyonu ve DQN eğitimi ile backend/frontend
-bu aşamada uygulanmamıştır.
+B06 ambulans öncelik katmanını ve buna özel metrikleri kapsar. Nihai deney ve
+metrik altyapısı (B07), Sude'nin sorumluluğundaki RL ortamı, ödül fonksiyonu
+ve DQN eğitimi ile backend/frontend bu aşamada uygulanmamıştır.

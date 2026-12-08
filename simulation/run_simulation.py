@@ -251,6 +251,17 @@ def build_parser() -> argparse.ArgumentParser:
     control.add_argument("--controller-param", type=_controller_param, action="append", default=[],
                          metavar="KEY=VALUE", help="controller parameter, e.g. green_s=30,25 or max_green_s=50")
     control.add_argument("--list-controllers", action="store_true", help="print the controllers and exit")
+
+    emergency = parser.add_argument_group("ambulance priority (B06, requires --controller)")
+    emergency.add_argument("--ambulance-priority", action="store_true", help="enable the ambulance priority layer")
+    emergency.add_argument("--priority-detection-distance", type=float, metavar="M",
+                           help="request priority within this distance to the stop line (default 150)")
+    emergency.add_argument("--priority-max-time", type=float, metavar="S",
+                           help="maximum priority duration per ambulance (default 120)")
+    emergency.add_argument("--priority-policy", choices=("nearest", "first_detected"),
+                           help="order for several ambulances (default nearest)")
+    emergency.add_argument("--priority-clearance-distance", type=float, metavar="M",
+                           help="distance along the exit edge that completes the crossing (default 10)")
     return parser
 
 
@@ -297,6 +308,20 @@ def _controller_param(text: str) -> tuple[str, str]:
     return key.strip(), value.strip()
 
 
+def _emergency_config(args: argparse.Namespace):
+    from simulation.controllers.emergency import EmergencyPriorityConfig
+
+    options = {
+        "detection_distance_m": args.priority_detection_distance,
+        "max_priority_s": args.priority_max_time,
+        "policy": args.priority_policy,
+        "clearance_distance_m": args.priority_clearance_distance,
+    }
+    if not args.ambulance_priority:
+        return None
+    return EmergencyPriorityConfig(**{key: value for key, value in options.items() if value is not None})
+
+
 def _run_with_controller(args: argparse.Namespace, duration: float, seed: int, config_path: Path,
                          passengers: PassengerAssumptions, planned: int | None) -> SimulationResult:
     from simulation.adapters import SimulationSettings
@@ -307,7 +332,7 @@ def _run_with_controller(args: argparse.Namespace, duration: float, seed: int, c
     settings = SimulationSettings(
         config_path=config_path, seed=seed, gui=args.gui, end_time_s=duration, passengers=passengers
     )
-    metrics = run_controlled(settings, duration, controller, planned_vehicles=planned)
+    metrics = run_controlled(settings, duration, controller, planned_vehicles=planned, emergency=_emergency_config(args))
     return SimulationResult(
         duration_seconds=float(duration),
         seed=seed,
@@ -341,6 +366,12 @@ def main(argv: Sequence[str] | None = None) -> int:
         return 0
     if args.controller_param and args.controller is None:
         parser.error("--controller-param requires --controller")
+    priority_options = [args.priority_detection_distance, args.priority_max_time,
+                        args.priority_policy, args.priority_clearance_distance]
+    if args.ambulance_priority and args.controller is None:
+        parser.error("--ambulance-priority requires --controller")
+    if any(v is not None for v in priority_options) and not args.ambulance_priority:
+        parser.error("priority options require --ambulance-priority")
 
     overrides = [args.density, args.bus_share, args.turn_ratios, args.arrival_rate,
                  args.ambulance_approach, args.ambulance_time, args.ambulance_turn]
