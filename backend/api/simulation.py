@@ -1,0 +1,76 @@
+from __future__ import annotations
+
+from fastapi import APIRouter, Body, Depends
+
+from backend.api.deps import get_manager
+from backend.core.errors import NotFoundError
+from backend.schemas.simulation import (
+    MetricsResponse,
+    ResetRequest,
+    SimulationFrame,
+    SimulationStartRequest,
+    SimulationStatus,
+    SpeedRequest,
+)
+from backend.services.catalog import build_plan
+from backend.services.simulation_manager import SimulationManager
+
+router = APIRouter(prefix="/api/simulation", tags=["simulation"])
+
+CONFLICT = {409: {"description": "not allowed in the current state, or controller unavailable"}}
+
+
+@router.post("/start", response_model=SimulationStatus, responses={**CONFLICT, 422: {"description": "invalid parameters"}})
+async def start(request: SimulationStartRequest, manager: SimulationManager = Depends(get_manager)) -> SimulationStatus:
+    """Start a new run; refused (409) while another run is running or paused."""
+    plan = build_plan(request)
+    return await manager.call("start", plan=plan)
+
+
+@router.post("/pause", response_model=SimulationStatus, responses=CONFLICT)
+async def pause(manager: SimulationManager = Depends(get_manager)) -> SimulationStatus:
+    return await manager.call("pause")
+
+
+@router.post("/resume", response_model=SimulationStatus, responses=CONFLICT)
+async def resume(manager: SimulationManager = Depends(get_manager)) -> SimulationStatus:
+    return await manager.call("resume")
+
+
+@router.post("/stop", response_model=SimulationStatus, responses=CONFLICT)
+async def stop(manager: SimulationManager = Depends(get_manager)) -> SimulationStatus:
+    """Stop and close SUMO; the final metrics stay available."""
+    return await manager.call("stop")
+
+
+@router.post("/reset", response_model=SimulationStatus, responses=CONFLICT)
+async def reset(request: ResetRequest = Body(default_factory=ResetRequest),
+                manager: SimulationManager = Depends(get_manager)) -> SimulationStatus:
+    """Close any run and return to idle; ``restart`` starts the last configuration again."""
+    return await manager.call("reset", restart=request.restart)
+
+
+@router.patch("/speed", response_model=SimulationStatus)
+async def speed(request: SpeedRequest, manager: SimulationManager = Depends(get_manager)) -> SimulationStatus:
+    """Real-time playback speed only; physics and metrics are unaffected."""
+    return await manager.call("speed", speed=request.speed)
+
+
+@router.get("/status", response_model=SimulationStatus)
+def status(manager: SimulationManager = Depends(get_manager)) -> SimulationStatus:
+    return manager.status()
+
+
+@router.get("/state", response_model=SimulationFrame, responses={404: {"description": "no simulation data yet"}})
+def state(manager: SimulationManager = Depends(get_manager)) -> SimulationFrame:
+    """Latest live frame (same payload as WebSocket 'frame' messages)."""
+    frame = manager.latest_frame()
+    if frame is None:
+        raise NotFoundError("no simulation data yet; start a simulation first")
+    return frame
+
+
+@router.get("/metrics", response_model=MetricsResponse)
+async def metrics(manager: SimulationManager = Depends(get_manager)) -> MetricsResponse:
+    """B07 metric report of the current run, or the final one after completion/stop."""
+    return await manager.call("metrics")

@@ -4,12 +4,13 @@ TrafficMind, araç yoğunluğuna ek olarak araçlardaki kişi sayısını ve ins
 toplam bekleme süresini dikkate alan, SUMO ve pekiştirmeli öğrenme (RL) tabanlı
 bir akıllı trafik yönetimi projesidir.
 
-Bu depo B01–B08 aşamalarını içerir: paket yapısı (B01), dört kollu SUMO
+Bu depo B01–B09 aşamalarını içerir: paket yapısı (B01), dört kollu SUMO
 kavşağı ve çalıştırıcı (B02), TraCI adaptörü ile güvenli sinyal kontrol katmanı
 (B03), yeniden üretilebilir trafik senaryoları (B04), klasik kontrol
 algoritmaları (B05), ambulans öncelik mekanizması (B06), metrik/deney
-kayıt sistemi (B07) ve yapay zekâ entegrasyon altyapısı (B08). RL/DQN algoritmaları,
-nihai deney altyapısı ve arayüzler sonraki aşamalara bırakılmıştır.
+kayıt sistemi (B07), yapay zekâ entegrasyon altyapısı (B08) ve FastAPI
+backend'i (B09). RL/DQN algoritmaları, nihai deney altyapısı ve frontend
+sonraki aşamalara bırakılmıştır.
 
 ## Sorumluluklar
 
@@ -37,7 +38,7 @@ simulation/                 SUMO entegrasyonu ve simülasyon katmanı
   scenarios/                Senaryo yapılandırmaları
 reinforcement_learning/     Sude'nin RL bileşenleri için ayrılmış paket
   environments/ agents/ rewards/ training/
-backend/                    FastAPI uygulama sınırı
+backend/                    FastAPI backend'i (REST + WebSocket)
 frontend/                   İlerideki istemci uygulaması için ayrılmış alan
 models/                     Yerel model çıktıları (ağır dosyalar Git dışıdır)
 experiments/                Tekrarlanabilir deney tanımları
@@ -403,8 +404,51 @@ Ayrıntılar: [docs/simulation_interface.md](docs/simulation_interface.md),
 .venv/bin/python -m unittest tests.test_b02_simulation tests.test_b03_traci tests.test_b04_scenarios tests.test_b05_controllers tests.test_b06_emergency tests.test_b07_metrics tests.test_b08_environment -v
 ```
 
+## B09 backend (FastAPI)
+
+`backend.main:create_app()` simülasyonu, controller'ları, canlı verileri ve
+deney sonuçlarını HTTP ve WebSocket üzerinden sunar. Yalnızca yerel kullanım
+içindir; kimlik doğrulama, veritabanı veya Docker yoktur.
+
+```bash
+.venv/bin/python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
+# Swagger UI: http://127.0.0.1:8000/docs   OpenAPI: /openapi.json
+```
+
+- **Simülasyon yönetimi:** Tek aktif simülasyon, tek bir worker thread'inde
+  çalışır; TraCI'ye yalnızca bu thread erişir ve event loop bloke olmaz.
+  Durumlar: `idle`, `running`, `paused`, `stopped`, `completed`, `error`.
+  `start`, `pause`, `resume`, `stop`, `reset` ve `speed` komutları vardır.
+  `speed` yalnızca oynatma hızını değiştirir; adım süresi ve metrikler aynı
+  kalır.
+- **Kontrol döngüsü:** `run_controlled`'ın döngüsü
+  `simulation.controllers.runner.ControlledSession` sınıfına çıkarıldı.
+  Backend ve deneyler aynı döngüyü kullanır; `run_controlled` sonuçları
+  değişmemiştir.
+- **REST:** `/api/health`, `/api/scenarios`, `/api/controllers`,
+  `/api/simulation/*` (kontrol, `status`, `state`, `metrics`),
+  `/api/experiments` (B07 sonuçlarını salt okunur verir, çoklu seed özeti
+  sunar) ve `/api/network` (kavşak geometrisi). B01'in `/health` uç noktası
+  uyumluluk için korunmuştur.
+- **WebSocket:** `/ws/simulation`, sürümlü zarfla `hello`, `status`,
+  `frame` (en fazla 10/s), `completed`, `error` ve `pong` mesajları gönderir.
+  Yavaş istemcilerin kuyruğu sınırlıdır.
+- **Hatalar:** Tek tip `{"error": {code, message, details}}` gövdesi
+  kullanılır. Duruma uymayan komutlar ve kullanılamayan DQN controller'ları
+  `409`, geçersiz istekler `422` döner.
+- **Yapılandırma:** `TRAFFICMIND_CORS_ORIGINS`, `TRAFFICMIND_RESULTS_ROOT`.
+
+Ayrıntılar, örnek istekler ve frontend entegrasyon notları:
+[docs/backend.md](docs/backend.md). API testleri FastAPI `TestClient`
+kullanır (`httpx`, `requirements.txt`'e eklendi).
+
+```bash
+.venv/bin/python -m pytest tests/test_b09_backend.py -v
+.venv/bin/python -m pytest -q   # B01–B09 tüm testler
+```
+
 ## Geliştirme sınırı
 
-B08 yapay zekâ entegrasyon altyapısını kapsar. DQN algoritmaları, ödül
-fonksiyonu, eğitim ve model yükleyici (Sude), nihai akademik karşılaştırma
-ile backend/frontend bu aşamada uygulanmamıştır.
+B09 FastAPI backend'ini kapsar. DQN algoritmaları, ödül fonksiyonu, eğitim
+ve model yükleyici (Sude), nihai akademik karşılaştırma ve frontend (B10)
+bu aşamada uygulanmamıştır.

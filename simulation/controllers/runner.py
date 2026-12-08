@@ -1,5 +1,8 @@
 """Run a SUMO simulation under a traffic controller and collect metrics.
 
+:class:`ControlledSession` is the step-by-step control loop (also used by the
+B09 backend); :func:`run_controlled` runs it to the end.
+
 All metric values come from :class:`simulation.metrics.MetricsCollector`;
 ``RunMetrics`` keeps the B05/B06 field names on top of that report.
 """
@@ -11,11 +14,11 @@ from collections import Counter
 from dataclasses import dataclass, field
 from typing import Sequence
 
-from simulation.adapters.models import PhaseKind, SerializableMixin
+from simulation.adapters.models import PhaseKind, SerializableMixin, SimulationSnapshot
 from simulation.adapters.traci_adapter import SimulationSettings, SumoSimulation
 from simulation.controllers.base import ControlContext, StepContext, TrafficController
 from simulation.controllers.emergency import EmergencyPriority, EmergencyPriorityConfig, PriorityAwareController
-from simulation.metrics.collector import MetricsCollector, MetricsConfig, PlannedVehicle
+from simulation.metrics.collector import MetricsCollector, MetricsConfig, MetricsReport, PlannedVehicle
 
 # Label used when SUMO's static program drives the lights (B02 behaviour).
 SUMO_PROGRAM = "sumo_program"
@@ -60,6 +63,115 @@ class RunMetrics(SerializableMixin):
     report: dict | None = None
 
 
+class ControlledSession:
+    """Step-by-step control loop shared by :func:`run_controlled` and the backend.
+
+    ``controller=None`` leaves SUMO's own signal program in charge.
+    ``emergency`` enables the ambulance priority layer on top of
+    ``controller``; without it ambulances are still tracked for metrics.
+    Call :meth:`start` once, then :meth:`step` until done, and :meth:`close`
+    (or use it as a context manager).
+    """
+
+    def __init__(
+        self,
+        settings: SimulationSettings,
+        controller: TrafficController | None = None,
+        emergency: EmergencyPriorityConfig | None = None,
+        planned: Sequence[PlannedVehicle] | None = None,
+        metrics_config: MetricsConfig | None = None,
+    ) -> None:
+        self.priority_on = emergency is not None and emergency.enabled
+        if self.priority_on and controller is None:
+            raise ValueError("ambulance priority needs a controller")
+        self.settings = settings
+        self.tracker = EmergencyPriority(emergency or EmergencyPriorityConfig(enabled=False))
+        self.controller = PriorityAwareController(controller, self.tracker) if controller is not None else None
+        self.planned = planned
+        self.metrics_config = metrics_config or MetricsConfig()
+        self.statuses: Counter[str] = Counter()
+        self.switches = 0
+        self.sim: SumoSimulation | None = None
+        self.snapshot: SimulationSnapshot | None = None
+        self.collector: MetricsCollector | None = None
+        self._last_green: str | None = None
+        self._started = 0.0
+
+    @property
+    def priority_vehicle(self) -> str | None:
+        return self.tracker.active_vehicle
+
+    def start(self) -> SimulationSnapshot:
+        if self.sim is not None:
+            raise RuntimeError("session already started")
+        self._started = time.perf_counter()
+        self.sim = SumoSimulation(self.settings)
+        try:
+            snapshot = self.sim.start()
+            self.collector = MetricsCollector(
+                tuple(snapshot.intersection.approaches), self.metrics_config, self.planned
+            )
+            self.collector.observe(snapshot, 0.0)
+            context = ControlContext.from_signals(self.sim.signals, self.settings.layout)
+            self.tracker.attach(context)
+            if self.controller is not None:
+                self.controller.reset()
+                self.controller.attach(context)
+                # The controller owns the lights from t=0 on, always through
+                # the safety layer.
+                self.sim.signals.take_control(snapshot.time_s)
+        except BaseException:
+            self.close()
+            raise
+        self._last_green = snapshot.intersection.signal.phase_name
+        self.snapshot = snapshot
+        return snapshot
+
+    def step(self) -> SimulationSnapshot:
+        sim, snapshot, collector = self.sim, self.snapshot, self.collector
+        if sim is None or snapshot is None or collector is None:
+            raise RuntimeError("session is not running")
+        if self.controller is not None:
+            self.controller.on_step(StepContext(snapshot, collector, sim.signals.timings))
+            decision = self.controller.decide(snapshot.intersection, snapshot.time_s)
+            if decision.phase is not None:
+                self.statuses[sim.request_phase(decision.phase).status.value] += 1
+        else:
+            self.tracker.update(snapshot.intersection, snapshot.time_s)
+        previous_time = snapshot.time_s
+        snapshot = sim.step()
+        collector.observe(snapshot, snapshot.time_s - previous_time)
+        signal = snapshot.intersection.signal
+        if signal.kind is PhaseKind.GREEN and signal.phase_name != self._last_green:
+            self.switches += 1
+            self._last_green = signal.phase_name
+        self.snapshot = snapshot
+        return snapshot
+
+    def emergency_metrics(self) -> dict:
+        return self.tracker.metrics()
+
+    def report(self) -> MetricsReport:
+        if self.snapshot is None or self.collector is None:
+            raise RuntimeError("session has not been started")
+        return self.collector.report(
+            self.snapshot, self.emergency_metrics(), time.perf_counter() - self._started
+        )
+
+    def close(self) -> None:
+        """Close SUMO and the TraCI connection; safe to call more than once."""
+
+        if self.sim is not None:
+            self.sim.close()
+            self.sim = None
+
+    def __enter__(self) -> ControlledSession:
+        return self
+
+    def __exit__(self, *exc_info: object) -> None:
+        self.close()
+
+
 def run_controlled(
     settings: SimulationSettings,
     duration_s: float,
@@ -79,58 +191,22 @@ def run_controlled(
 
     if duration_s <= 0:
         raise ValueError("duration_s must be greater than zero")
-    priority_on = emergency is not None and emergency.enabled
-    if priority_on and controller is None:
-        raise ValueError("ambulance priority needs a controller")
-    tracker = EmergencyPriority(emergency or EmergencyPriorityConfig(enabled=False))
-    if controller is not None:
-        controller = PriorityAwareController(controller, tracker)
+    session = ControlledSession(settings, controller, emergency, planned, metrics_config)
     if planned is not None:
         planned_vehicles = len(planned)
 
-    statuses: Counter[str] = Counter()
-    switches = 0
-    started = time.perf_counter()
-
-    with SumoSimulation(settings) as sim:
-        snapshot = sim.start()
-        collector = MetricsCollector(
-            tuple(snapshot.intersection.approaches), metrics_config or MetricsConfig(), planned
-        )
-        collector.observe(snapshot, 0.0)
-        context = ControlContext.from_signals(sim.signals, settings.layout)
-        tracker.attach(context)
-        if controller is not None:
-            controller.reset()
-            controller.attach(context)
-            # The controller owns the lights from t=0 on, always through the
-            # safety layer.
-            sim.signals.take_control(snapshot.time_s)
-        last_green = snapshot.intersection.signal.phase_name
-
+    with session:
+        snapshot = session.start()
         while snapshot.time_s < duration_s:
-            if controller is not None:
-                controller.on_step(StepContext(snapshot, collector, sim.signals.timings))
-                decision = controller.decide(snapshot.intersection, snapshot.time_s)
-                if decision.phase is not None:
-                    statuses[sim.request_phase(decision.phase).status.value] += 1
-            else:
-                tracker.update(snapshot.intersection, snapshot.time_s)
-            previous_time = snapshot.time_s
-            snapshot = sim.step()
-            collector.observe(snapshot, snapshot.time_s - previous_time)
-            signal = snapshot.intersection.signal
-            if signal.kind is PhaseKind.GREEN and signal.phase_name != last_green:
-                switches += 1
-                last_green = signal.phase_name
+            snapshot = session.step()
 
-    emergency_data = tracker.metrics()
-    report = collector.report(snapshot, emergency_data, time.perf_counter() - started)
+    emergency_data = session.emergency_metrics()
+    report = session.report()
     demand, waiting, queue = report.demand, report.waiting, report.queue
     not_departed = None if planned_vehicles is None else planned_vehicles - snapshot.departed_vehicles
     return RunMetrics(
-        controller=controller.controller_id if controller else SUMO_PROGRAM,
-        controller_parameters=controller.parameters() if controller else {},
+        controller=session.controller.controller_id if session.controller else SUMO_PROGRAM,
+        controller_parameters=session.controller.parameters() if session.controller else {},
         duration_s=float(duration_s),
         seed=settings.seed,
         steps=snapshot.step,
@@ -150,11 +226,11 @@ def run_controlled(
         mean_queue_vehicles=queue.mean_queue_vehicles or 0.0,
         max_queue_vehicles=queue.max_queue_vehicles,
         max_queue_length_m=queue.max_queue_length_m,
-        green_switches=switches,
-        request_statuses=dict(statuses),
+        green_switches=session.switches,
+        request_statuses=dict(session.statuses),
         non_emergency_waiting_person_seconds=waiting.non_emergency_person_waiting_s,
         non_emergency_waiting_vehicle_seconds=waiting.non_emergency_vehicle_waiting_s,
-        ambulance_priority=priority_on,
+        ambulance_priority=session.priority_on,
         emergency=emergency_data,
         report=report.to_dict(),
     )
