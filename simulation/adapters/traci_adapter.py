@@ -155,6 +155,7 @@ class SumoSimulation:
             self._signals = SafeSignalController(
                 TraciSignalBackend(self._conn, layout.tls_id), self._conflicts, layout.tls_id, settings.timings
             )
+            self._vehicles.refresh()
         except Exception:
             self.close()
             raise
@@ -173,6 +174,7 @@ class SumoSimulation:
                 self._step += 1
                 self._departed += conn.simulation.getDepartedNumber()
                 self._arrived += conn.simulation.getArrivedNumber()
+                self._vehicles.refresh()
                 self._track_throughput()
         except self._traci.exceptions.FatalTraCIError:
             # SUMO is gone; the connection object is unusable now.
@@ -238,19 +240,18 @@ class SumoSimulation:
             active_vehicles=len(vehicles),
             vehicles=vehicles,
             intersection=intersection,
+            pending_vehicles=len(conn.simulation.getPendingVehicles()),
         )
 
     # -- internals ---------------------------------------------------------
 
     def _track_throughput(self) -> None:
         assert self._vehicles is not None
-        vehicle = self._conn.vehicle
-        roads: dict[str, str] = {}
-        passengers: dict[str, int] = {}
-        for vehicle_id in vehicle.getIDList():
-            roads[vehicle_id] = vehicle.getRoadID(vehicle_id)
-            passengers[vehicle_id] = self._vehicles.passengers_for(vehicle.getTypeID(vehicle_id))
-        self._throughput.update(roads, passengers)
+        vehicles = self._vehicles.read_all()
+        self._throughput.update(
+            {v.vehicle_id: v.road_id for v in vehicles},
+            {v.vehicle_id: v.passengers for v in vehicles},
+        )
 
     def _require_conn(self) -> Any:
         if self._conn is None:

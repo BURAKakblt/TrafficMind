@@ -4,9 +4,10 @@ TrafficMind, araç yoğunluğuna ek olarak araçlardaki kişi sayısını ve ins
 toplam bekleme süresini dikkate alan, SUMO ve pekiştirmeli öğrenme (RL) tabanlı
 bir akıllı trafik yönetimi projesidir.
 
-Bu depo B01–B04 aşamalarını içerir: paket yapısı (B01), dört kollu SUMO
+Bu depo B01–B05 aşamalarını içerir: paket yapısı (B01), dört kollu SUMO
 kavşağı ve çalıştırıcı (B02), TraCI adaptörü ile güvenli sinyal kontrol katmanı
-(B03) ve yeniden üretilebilir trafik senaryoları (B04). RL/DQN algoritmaları,
+(B03), yeniden üretilebilir trafik senaryoları (B04) ve klasik kontrol
+algoritmaları (B05). RL/DQN algoritmaları,
 adaptif kontrol ve ambulans önceliği sonraki aşamalara bırakılmıştır.
 
 ## Sorumluluklar
@@ -208,8 +209,71 @@ Testler:
 .venv/bin/python -m unittest tests.test_b02_simulation tests.test_b03_traci tests.test_b04_scenarios -v
 ```
 
+## B05 klasik trafik kontrol algoritmaları
+
+Tüm algoritmalar `simulation.controllers.base.TrafficController` arayüzünü
+uygular: gözlemi (`IntersectionState`) alır, `ControlDecision` (istenen yeşil
+faz veya "koru") döndürür. Algoritmalar TraCI'ye hiç erişmez; çalıştırıcı
+kararları `SafeSignalController.request_phase` üzerinden iletir. Böylece
+minimum yeşil, sarı (4 s), all-red (2 s) ve çakışma kuralları her algoritma
+için (ileride DQN dahil) zorunlu kalır.
+
+| Kimlik | Karar mekanizması | Parametreler (varsayılan) |
+|---|---|---|
+| `fixed_time` | KG ve DB sırayla yeşil alır; trafik ve yolcu sayısını dikkate almaz. Varsayılanlarla B02 SUMO programıyla birebir aynı sinyal dizisini ve sonuçları üretir (72 s döngü). | `green_s=30` (tek değer ya da grup başına `30,25`) |
+| `density_based` | Araç odaklı referans algoritma; yolcu sayısını kullanmaz. | `min_green_s=10`, `max_green_s=60`, `decision_interval_s=5`, `queue_weight=1.0`, `moving_weight=0.5`, `switch_margin=2.0`, `max_red_s=90` |
+
+`density_based` karar formülü, her faz grubu `g` için:
+
+```text
+skor(g) = Σ (a ∈ g)  queue_weight × kuyruktaki_araç(a) + moving_weight × (araç(a) − kuyruktaki_araç(a))
+```
+
+Kuyruktaki araç, giriş yolunda 0,1 m/s altındaki araçtır. Karar yalnızca her
+`decision_interval_s` saniyede ve yeşil oturmuşken verilir. Kurallar sırasıyla:
+
+1. Yeşil süresi `min_green_s` altındaysa korunur.
+2. **Adalet:** Araç bekleyen ve en az `max_red_s` süredir yeşil almamış grup
+   yeşil alır.
+3. Yeşil süresi `max_green_s` değerine ulaştıysa ve başka grupta araç varsa
+   geçiş yapılır (iki gruplu programda kırmızı süre en fazla 60 + 6 s olur).
+4. Aktif grupta hiç araç yoksa ve başka grupta varsa geçiş yapılır.
+5. `skor(diğer) > skor(aktif) + switch_margin` ise geçiş yapılır (histerezis).
+6. Aksi hâlde korunur. Eşit skor aktif grubu değiştirmez; diğer gruplar
+   arasındaki eşitlikte program sırası belirleyicidir (deterministik).
+
+```bash
+.venv/bin/python -m simulation.run_simulation --list-controllers
+.venv/bin/python -m simulation.run_simulation --scenario balanced_traffic --controller fixed_time --duration 300 --seed 42
+.venv/bin/python -m simulation.run_simulation --scenario balanced_traffic --controller density_based --duration 300 --seed 42
+.venv/bin/python -m simulation.run_simulation --scenario rush_hour --controller density_based \
+  --controller-param max_green_s=50 --controller-param switch_margin=3
+```
+
+`--controller` verilmezse B02 davranışı (SUMO'nun sabit programı) sürer.
+
+### Ön karşılaştırma
+
+```bash
+.venv/bin/python -m simulation.compare_controllers --duration 300 --seed 42
+.venv/bin/python -m simulation.compare_controllers --scenarios public_transport_heavy --controllers sumo_program fixed_time density_based
+```
+
+Aynı senaryo, seed, süre ve rota dosyasıyla (aynı trafik talebi) çalışır.
+`not_departed` planlanıp ağa giremeyen araçlardır: `blocked` giriş yolu dolu
+olduğu için bekleyenler, `not_due` kalkış zamanı son (simüle edilmeyen) adıma
+denk gelenlerdir. **Bu tek seed'li bir ön değerlendirmedir;** nihai deney ve
+metrik altyapısı B07'de geliştirilecektir.
+
+Testler:
+
+```bash
+.venv/bin/python -m unittest tests.test_b02_simulation tests.test_b03_traci tests.test_b04_scenarios tests.test_b05_controllers -v
+```
+
 ## Geliştirme sınırı
 
-B04 trafik senaryolarını ve çalıştırma altyapısını kapsar. Adaptif kontrol,
-ambulans önceliği ve Sude'nin sorumluluğundaki RL ortamı, ödül fonksiyonu ve
-DQN eğitimi bu aşamada uygulanmamıştır.
+B05 klasik kontrol algoritmalarını (sabit zamanlı ve araç yoğunluğu tabanlı)
+kapsar. Ambulans önceliği (B06), nihai deney altyapısı (B07), Sude'nin
+sorumluluğundaki RL ortamı, ödül fonksiyonu ve DQN eğitimi ile backend/frontend
+bu aşamada uygulanmamıştır.

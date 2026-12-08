@@ -52,6 +52,8 @@ class VehicleState(SerializableMixin):
     lane_id: str
     # Approach name (e.g. "north") while on an incoming edge, otherwise None.
     approach: str | None
+    # Distance of the vehicle front from the start of its lane.
+    lane_position_m: float = 0.0
 
 
 @dataclass(frozen=True)
@@ -125,3 +127,6 @@ class SimulationSnapshot(SerializableMixin):
     active_vehicles: int
     vehicles: list[VehicleState]
     intersection: IntersectionState
+    # Vehicles whose depart time has passed but that SUMO could not insert
+    # yet because the entry lane is full.
+    pending_vehicles: int = 0

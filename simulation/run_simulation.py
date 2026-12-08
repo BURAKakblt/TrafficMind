@@ -35,6 +35,9 @@ class SimulationResult:
     passenger_assumptions: dict[str, int]
     total_waiting_person_seconds: float
     scenario: dict[str, Any] | None = None
+    # Set only when a B05 controller drives the signals.
+    controller: dict[str, Any] | None = None
+    metrics: dict[str, Any] | None = None
 
 
 def _sumo_binary(gui: bool) -> str:
@@ -241,6 +244,13 @@ def build_parser() -> argparse.ArgumentParser:
     group.add_argument("--ambulance-approach", choices=("north", "south", "east", "west"))
     group.add_argument("--ambulance-time", type=float, help="ambulance entry time in seconds")
     group.add_argument("--ambulance-turn", choices=("right", "straight", "left"))
+
+    control = parser.add_argument_group("signal control (B05)")
+    control.add_argument("--controller", choices=("fixed_time", "density_based"),
+                         help="control algorithm; omitted, SUMO's static program runs (B02)")
+    control.add_argument("--controller-param", type=_controller_param, action="append", default=[],
+                         metavar="KEY=VALUE", help="controller parameter, e.g. green_s=30,25 or max_green_s=50")
+    control.add_argument("--list-controllers", action="store_true", help="print the controllers and exit")
     return parser
 
 
@@ -280,6 +290,39 @@ def _resolve_scenario(args: argparse.Namespace):
     )
 
 
+def _controller_param(text: str) -> tuple[str, str]:
+    key, sep, value = text.partition("=")
+    if not sep:
+        raise argparse.ArgumentTypeError(f"expected KEY=VALUE, got {text!r}")
+    return key.strip(), value.strip()
+
+
+def _run_with_controller(args: argparse.Namespace, duration: float, seed: int, config_path: Path,
+                         passengers: PassengerAssumptions, planned: int | None) -> SimulationResult:
+    from simulation.adapters import SimulationSettings
+    from simulation.controllers.registry import create_controller
+    from simulation.controllers.runner import run_controlled
+
+    controller = create_controller(args.controller, dict(args.controller_param))
+    settings = SimulationSettings(
+        config_path=config_path, seed=seed, gui=args.gui, end_time_s=duration, passengers=passengers
+    )
+    metrics = run_controlled(settings, duration, controller, planned_vehicles=planned)
+    return SimulationResult(
+        duration_seconds=float(duration),
+        seed=seed,
+        gui=args.gui,
+        steps=metrics.steps,
+        departed_vehicles=metrics.departed_vehicles,
+        arrived_vehicles=metrics.arrived_vehicles,
+        final_active_vehicles=metrics.active_vehicles,
+        passenger_assumptions=passengers.as_dict(),
+        total_waiting_person_seconds=metrics.total_waiting_person_seconds,
+        controller={"id": metrics.controller, "parameters": metrics.controller_parameters},
+        metrics=metrics.to_dict(),
+    )
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
@@ -290,19 +333,26 @@ def main(argv: Sequence[str] | None = None) -> int:
         for scenario in DEFAULT_REGISTRY.all():
             print(f"{scenario.scenario_id:24} {scenario.description}")
         return 0
+    if args.list_controllers:
+        from simulation.controllers.registry import CONTROLLERS
+
+        for spec in CONTROLLERS.values():
+            print(f"{spec.controller_id:16} {spec.description}")
+        return 0
+    if args.controller_param and args.controller is None:
+        parser.error("--controller-param requires --controller")
 
     overrides = [args.density, args.bus_share, args.turn_ratios, args.arrival_rate,
                  args.ambulance_approach, args.ambulance_time, args.ambulance_turn]
+    scenario_info = None
+    planned = None
     if args.scenario is None:
         if any(value not in (None, []) for value in overrides):
             parser.error("scenario overrides require --scenario")
-        result = run_simulation(
-            duration=300.0 if args.duration is None else args.duration,
-            seed=42 if args.seed is None else args.seed,
-            gui=args.gui,
-            config_path=args.config,
-            passengers=_passengers(args, PassengerAssumptions()),
-        )
+        duration = 300.0 if args.duration is None else args.duration
+        seed = 42 if args.seed is None else args.seed
+        config_path = args.config
+        passengers = _passengers(args, PassengerAssumptions())
     else:
         from simulation.scenarios import ScenarioNotFoundError, materialize
 
@@ -311,14 +361,21 @@ def main(argv: Sequence[str] | None = None) -> int:
         except (ScenarioNotFoundError, ValueError) as exc:
             parser.error(str(exc.args[0] if isinstance(exc, KeyError) else exc))
         files = materialize(scenario)
+        duration, seed, config_path, passengers = scenario.duration_s, scenario.seed, files.config_path, scenario.passengers
+        planned = sum(files.vehicles_by_type.values())
+        scenario_info = {**files.to_dict(), "parameters": scenario.to_dict()}
+
+    if args.controller is None:
         result = run_simulation(
-            duration=scenario.duration_s,
-            seed=scenario.seed,
-            gui=args.gui,
-            config_path=files.config_path,
-            passengers=scenario.passengers,
+            duration=duration, seed=seed, gui=args.gui, config_path=config_path, passengers=passengers
         )
-        result = replace(result, scenario={**files.to_dict(), "parameters": scenario.to_dict()})
+    else:
+        try:
+            result = _run_with_controller(args, duration, seed, config_path, passengers, planned)
+        except (KeyError, ValueError) as exc:
+            parser.error(str(exc.args[0] if isinstance(exc, KeyError) else exc))
+    if scenario_info is not None:
+        result = replace(result, scenario=scenario_info)
     print(json.dumps(asdict(result), ensure_ascii=False, indent=2))
     return 0
 

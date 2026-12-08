@@ -29,6 +29,8 @@ class VehicleReader:
         self.layout = layout
         self.passengers = passengers
         self._type_passengers: dict[str, int] = {}
+        self._subscribed: set[str] = set()
+        self._states: list[VehicleState] = []
 
     def passengers_for(self, vehicle_type: str) -> int:
         if vehicle_type not in self._type_passengers:
@@ -41,28 +43,52 @@ class VehicleReader:
             self._type_passengers[vehicle_type] = count
         return self._type_passengers[vehicle_type]
 
-    def read(self, vehicle_id: str) -> VehicleState:
+    def refresh(self) -> None:
+        """Fetch all vehicle variables in one round trip; call once per step.
+
+        Each vehicle is subscribed once when first seen, so a step costs two
+        TraCI calls instead of roughly ten per vehicle.
+        """
+
+        from traci import constants as tc
+
         vehicle = self.conn.vehicle
-        vehicle_type = vehicle.getTypeID(vehicle_id)
-        x, y = vehicle.getPosition(vehicle_id)
-        road_id = vehicle.getRoadID(vehicle_id)
+        ids = vehicle.getIDList()
+        variables = (
+            tc.VAR_TYPE, tc.VAR_VEHICLECLASS, tc.VAR_POSITION, tc.VAR_ANGLE, tc.VAR_SPEED,
+            tc.VAR_WAITING_TIME, tc.VAR_ROAD_ID, tc.VAR_LANE_ID, tc.VAR_LANEPOSITION,
+        )
+        for vehicle_id in ids:
+            if vehicle_id not in self._subscribed:
+                vehicle.subscribe(vehicle_id, variables)
+        self._subscribed = set(ids)
+        results = vehicle.getAllSubscriptionResults()
+        self._states = [self._state(vehicle_id, results[vehicle_id], tc) for vehicle_id in ids]
+
+    def _state(self, vehicle_id: str, values: dict[int, Any], tc: Any) -> VehicleState:
+        vehicle_type = values[tc.VAR_TYPE]
+        x, y = values[tc.VAR_POSITION]
+        road_id = values[tc.VAR_ROAD_ID]
         return VehicleState(
             vehicle_id=vehicle_id,
             vehicle_type=vehicle_type,
-            vehicle_class=vehicle.getVehicleClass(vehicle_id),
+            vehicle_class=values[tc.VAR_VEHICLECLASS],
             passengers=self.passengers_for(vehicle_type),
             x=round(x, 2),
             y=round(y, 2),
-            heading_deg=round(vehicle.getAngle(vehicle_id), 2),
-            speed_mps=round(vehicle.getSpeed(vehicle_id), 3),
-            waiting_time_s=round(vehicle.getWaitingTime(vehicle_id), 3),
+            heading_deg=round(values[tc.VAR_ANGLE], 2),
+            speed_mps=round(values[tc.VAR_SPEED], 3),
+            waiting_time_s=round(values[tc.VAR_WAITING_TIME], 3),
             road_id=road_id,
-            lane_id=vehicle.getLaneID(vehicle_id),
+            lane_id=values[tc.VAR_LANE_ID],
             approach=self.layout.approach_of(road_id),
+            lane_position_m=round(values[tc.VAR_LANEPOSITION], 2),
         )
 
     def read_all(self) -> list[VehicleState]:
-        return [self.read(vehicle_id) for vehicle_id in self.conn.vehicle.getIDList()]
+        """Vehicle states as of the last :meth:`refresh`."""
+
+        return list(self._states)
 
 
 class ThroughputTracker:
@@ -181,7 +207,7 @@ class IntersectionObserver:
         lane_id = vehicle.lane_id
         if lane_id not in self._lane_length:
             self._lane_length[lane_id] = self.conn.lane.getLength(lane_id)
-        distance = self._lane_length[lane_id] - self.conn.vehicle.getLanePosition(vehicle.vehicle_id)
+        distance = self._lane_length[lane_id] - vehicle.lane_position_m
         if include_length:
             if vehicle.vehicle_type not in self._type_length:
                 self._type_length[vehicle.vehicle_type] = self.conn.vehicletype.getLength(vehicle.vehicle_type)
