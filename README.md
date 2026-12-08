@@ -4,13 +4,13 @@ TrafficMind, araç yoğunluğuna ek olarak araçlardaki kişi sayısını ve ins
 toplam bekleme süresini dikkate alan, SUMO ve pekiştirmeli öğrenme (RL) tabanlı
 bir akıllı trafik yönetimi projesidir.
 
-Bu depo B01–B09 aşamalarını içerir: paket yapısı (B01), dört kollu SUMO
+Bu depo B01–B10 aşamalarını içerir: paket yapısı (B01), dört kollu SUMO
 kavşağı ve çalıştırıcı (B02), TraCI adaptörü ile güvenli sinyal kontrol katmanı
 (B03), yeniden üretilebilir trafik senaryoları (B04), klasik kontrol
 algoritmaları (B05), ambulans öncelik mekanizması (B06), metrik/deney
-kayıt sistemi (B07), yapay zekâ entegrasyon altyapısı (B08) ve FastAPI
-backend'i (B09). RL/DQN algoritmaları, nihai deney altyapısı ve frontend
-sonraki aşamalara bırakılmıştır.
+kayıt sistemi (B07), yapay zekâ entegrasyon altyapısı (B08), FastAPI
+backend'i (B09) ve React kontrol merkezi (B10). RL/DQN algoritmaları ve
+nihai deney altyapısı sonraki aşamalara bırakılmıştır.
 
 ## Sorumluluklar
 
@@ -22,7 +22,8 @@ sonraki aşamalara bırakılmıştır.
 
 - Python 3.12
 - Eclipse SUMO 1.29.0, TraCI ve sumolib
-- FastAPI ve Uvicorn
+- FastAPI, Uvicorn ve websockets
+- React, TypeScript, Vite ve Recharts (Node.js 22, npm)
 - NumPy ve Pandas
 - Pytest
 
@@ -39,7 +40,7 @@ simulation/                 SUMO entegrasyonu ve simülasyon katmanı
 reinforcement_learning/     Sude'nin RL bileşenleri için ayrılmış paket
   environments/ agents/ rewards/ training/
 backend/                    FastAPI backend'i (REST + WebSocket)
-frontend/                   İlerideki istemci uygulaması için ayrılmış alan
+frontend/                   React + TypeScript kontrol merkezi (B10)
 models/                     Yerel model çıktıları (ağır dosyalar Git dışıdır)
 experiments/                Tekrarlanabilir deney tanımları
 tests/                      Ortam ve altyapı doğrulama testleri
@@ -447,8 +448,55 @@ kullanır (`httpx`, `requirements.txt`'e eklendi).
 .venv/bin/python -m pytest -q   # B01–B09 tüm testler
 ```
 
+## B10 React frontend
+
+`frontend/` altındaki React + TypeScript + Vite uygulaması, B09 API'si ve
+`/ws/simulation` üzerinden çalışan Türkçe, koyu temalı bir kontrol merkezidir:
+
+- **Canlı Simülasyon:** Gerçek SUMO geometrisinden çizilen SVG kavşak,
+  gerçek araç konumları ve yönleri, canlı trafik ışıkları ve ambulans
+  durumu. Kontrol paneli (senaryo, algoritma, seed, süre, yoğunluk, hız,
+  yolcu sayıları, ambulans önceliği; başlat, duraklat, devam, durdur,
+  sıfırla), anlık ve birikimli metrikler ile canlı Recharts grafikleri.
+- **Deney Sonuçları:** B07 deney grupları, çoklu seed ortalama ± standart
+  sapma, referansa göre eşleştirilmiş yüzde değişimler, ambulans önceliği
+  açık/kapalı karşılaştırması ve ayrı listelenen başarısız koşular. Sonuç
+  yoksa deney çalıştırma komutu gösterilir.
+- **Proje Hakkında:** Amaç, insan merkezli yaklaşım, teknolojiler, dört
+  algoritma, varsayımlar ve sınırlamalar.
+
+Algoritmaların kullanılabilirliği backend'den okunur. DQN modları model
+kaydedilince frontend değişmeden etkinleşir.
+
+Kurulum ve çalıştırma (iki terminal):
+
+```bash
+# 1) Backend (proje kökü). websockets, requirements.txt ile kurulur.
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
+
+# 2) Frontend
+cd frontend
+npm install
+npm run dev        # http://127.0.0.1:5173
+```
+
+Üretim derlemesi ve önizleme:
+
+```bash
+cd frontend
+npm run build      # TypeScript kontrolü + frontend/dist/
+npm run preview    # http://127.0.0.1:5173
+```
+
+API adresi `frontend/.env` içinde `VITE_API_BASE_URL` (varsayılan
+`http://127.0.0.1:8000`) ve isteğe bağlı `VITE_WS_URL` ile değiştirilebilir;
+örnek: `frontend/.env.example`. `node_modules/` ve `dist/` Git dışıdır,
+`package-lock.json` sürüm kontrolündedir. Ayrıntılar:
+[docs/frontend.md](docs/frontend.md).
+
 ## Geliştirme sınırı
 
-B09 FastAPI backend'ini kapsar. DQN algoritmaları, ödül fonksiyonu, eğitim
-ve model yükleyici (Sude), nihai akademik karşılaştırma ve frontend (B10)
-bu aşamada uygulanmamıştır.
+B10 React frontend'ini kapsar. DQN algoritmaları, ödül fonksiyonu, eğitim
+ve model yükleyici (Sude), nihai akademik karşılaştırma ve kapsamlı son
+testler (B11) bu aşamada uygulanmamıştır.

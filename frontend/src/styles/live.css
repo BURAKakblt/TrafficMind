@@ -1,0 +1,121 @@
+/* Intersection */
+.intersection { position: relative; display: flex; flex-direction: column; gap: 10px; }
+.intersection__toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+.intersection__legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--text-2); }
+.legend-item { display: inline-flex; align-items: center; gap: 6px; }
+.swatch { display: inline-block; width: 14px; height: 8px; border-radius: 2px; }
+.swatch--car { background: var(--blue); }
+.swatch--bus { background: var(--amber); }
+.swatch--ambulance { background: #fff; box-shadow: inset 0 0 0 2px var(--red), 0 0 0 2px rgba(240, 82, 95, 0.35); }
+.swatch--halted { background: transparent; box-shadow: inset 0 0 0 1.5px #fff; }
+
+.intersection__svg {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  max-height: calc(100vh - 210px);
+  min-height: 320px;
+  display: block;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: #0b1424;
+}
+.intersection__bg { fill: #0c1627; }
+.intersection__overlay {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  background: rgba(10, 18, 34, 0.85);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 12px;
+  color: var(--text-2);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.intersection__label { fill: #5d6f8f; font-weight: 700; letter-spacing: 0.12em; }
+.intersection__scale line { stroke: #7d8ca6; }
+.intersection__scale text, .intersection__compass text { fill: #7d8ca6; }
+.intersection__compass path { fill: var(--teal); }
+
+.net__junction { fill: #1b2436; }
+.net__junction--tls { fill: #222c40; }
+.net__lane-under { fill: none; stroke: #d6deea; stroke-opacity: 0.55; stroke-linecap: butt; }
+.net__lane { fill: none; stroke: #222c40; stroke-linecap: butt; }
+.net__lane--feeder_in, .net__lane--feeder_out { stroke: #1d2638; }
+.net__internal { fill: none; stroke: #3a4a68; stroke-width: 0.15; stroke-dasharray: 0.8 0.8; }
+.net__stopline { stroke: #e6edf7; stroke-width: 0.45; }
+.net__center { fill: #3a4a68; }
+
+.light { stroke: #070d19; stroke-width: 0.18; }
+.light--green { fill: #22e08a; }
+.light--green-minor { fill: #22e08a; fill-opacity: 0.55; }
+.light--yellow { fill: #f5c23d; }
+.light--red { fill: #f0525f; }
+.light--off { fill: #3a4458; }
+
+.veh__body { stroke: #070d19; stroke-width: 0.15; }
+.veh--car .veh__body { fill: var(--blue); }
+.veh--bus .veh__body { fill: var(--amber); }
+.veh--other .veh__body { fill: #8b9ab3; }
+.veh--ambulance .veh__body { fill: #f4f7fb; stroke: var(--red); stroke-width: 0.35; }
+.veh__glass { fill: rgba(7, 13, 25, 0.55); }
+.veh--ambulance .veh__glass { fill: rgba(240, 82, 95, 0.4); }
+.veh__cross { stroke: var(--red); stroke-width: 0.55; stroke-linecap: round; }
+.veh__halo { fill: rgba(240, 82, 95, 0.14); stroke: var(--red); stroke-width: 0.3; stroke-dasharray: 0.9 0.6; }
+.veh__halo.is-priority { fill: rgba(45, 212, 191, 0.16); stroke: var(--teal); stroke-width: 0.45; stroke-dasharray: none; }
+.veh.is-halted .veh__body { stroke: #ffffff; stroke-width: 0.3; }
+
+/* Controls */
+.ctrl-picker { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ctrl-option {
+  text-align: left;
+  background: var(--bg-elev);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 9px 10px;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.ctrl-option:hover:not(:disabled) { border-color: var(--blue); }
+.ctrl-option.is-selected { border-color: var(--teal); background: rgba(45, 212, 191, 0.08); box-shadow: inset 0 0 0 1px var(--teal); }
+.ctrl-option:disabled { cursor: not-allowed; }
+.ctrl-option.is-unavailable { opacity: 0.6; border-style: dashed; }
+.ctrl-option:disabled:not(.is-unavailable):not(.is-selected) { opacity: 0.6; }
+.ctrl-option__head { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+.ctrl-option__name { font-weight: 600; font-size: 13px; }
+.ctrl-option__desc { font-size: 11.5px; color: var(--muted); }
+.ctrl-option__reason { font-size: 11px; color: var(--amber); }
+.scenario-desc { margin: -4px 0 0; }
+
+/* Signal */
+.signal-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.signal-kind { font-weight: 700; padding: 3px 10px; border-radius: 999px; font-size: 12px; }
+.signal-kind--green { color: #22e08a; background: rgba(34, 224, 138, 0.12); }
+.signal-kind--yellow { color: #f5c23d; background: rgba(245, 194, 61, 0.12); }
+.signal-kind--all_red { color: var(--red); background: rgba(240, 82, 95, 0.12); }
+.signal-axis { font-weight: 600; }
+.signal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; }
+.signal-row { display: flex; justify-content: space-between; align-items: center; background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 6px 9px; }
+.signal-row__name { font-size: 12.5px; color: var(--text-2); }
+.signal-row__links { display: flex; gap: 4px; }
+.link-chip { width: 24px; height: 24px; border-radius: 50%; display: inline-grid; place-items: center; font-size: 13px; font-weight: 700; color: #08111f; }
+.light-chip--green { background: #22e08a; }
+.light-chip--green-minor { background: rgba(34, 224, 138, 0.55); }
+.light-chip--yellow { background: #f5c23d; }
+.light-chip--red { background: #f0525f; }
+.light-chip--off { background: #3a4458; color: var(--text-2); }
+
+/* Ambulance */
+.ambulance-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.ambulance { background: var(--surface-2); border: 1px solid var(--border); border-left: 3px solid var(--red); border-radius: var(--radius-sm); padding: 7px 10px; }
+.ambulance.is-priority { border-left-color: var(--teal); }
+.ambulance__head { display: flex; justify-content: space-between; align-items: center; }
+.ambulance__meta { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12px; color: var(--text-2); }
+.kv-grid { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; font-size: 12.5px; color: var(--text-2); font-variant-numeric: tabular-nums; }
+.kv-grid strong { color: var(--text); text-align: right; }

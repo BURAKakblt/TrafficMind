@@ -1,0 +1,102 @@
+/* Design tokens: navy / dark grey surfaces, blue + turquoise accents. */
+:root {
+  color-scheme: dark;
+  --bg: #0a1222;
+  --bg-elev: #0e1729;
+  --surface: #121c30;
+  --surface-2: #17233a;
+  --surface-3: #1d2b45;
+  --border: #22304a;
+  --border-strong: #2f4163;
+
+  --text: #e6edf7;
+  --text-2: #b4c2d8;
+  --muted: #7d8ca6;
+
+  --blue: #4f8ff7;
+  --blue-strong: #3b7cf0;
+  --teal: #2dd4bf;
+  --amber: #f5b83d;
+  --red: #f0525f;
+  --green: #34d399;
+  --violet: #a78bfa;
+
+  --good: #34d399;
+  --bad: #f87171;
+
+  --radius: 10px;
+  --radius-sm: 6px;
+  --shadow: 0 1px 0 rgba(255, 255, 255, 0.02) inset, 0 8px 24px rgba(0, 0, 0, 0.25);
+
+  --font: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background:
+    radial-gradient(1200px 500px at 15% -10%, rgba(79, 143, 247, 0.08), transparent 60%),
+    radial-gradient(900px 400px at 95% 0%, rgba(45, 212, 191, 0.05), transparent 60%),
+    var(--bg);
+  min-height: 100vh;
+}
+
+h1, h2, h3 {
+  margin: 0;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+p {
+  margin: 0 0 0.75em;
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+a {
+  color: var(--blue);
+}
+
+code,
+.mono {
+  font-family: var(--mono);
+  font-size: 0.92em;
+}
+
+code {
+  background: var(--surface-3);
+  padding: 1px 5px;
+  border-radius: 4px;
+  color: var(--text-2);
+}
+
+:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+
+.muted { color: var(--muted); }
+.small { font-size: 12px; }
+.block { display: block; }
+.text-good { color: var(--good); }
+.text-bad { color: var(--bad); }
+.text-danger { color: var(--bad); }
+.lead { font-size: 15px; color: var(--text-2); max-width: 80ch; }
