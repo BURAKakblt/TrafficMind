@@ -32,7 +32,7 @@ ambulance still yields to conflicting streams as SUMO's right-of-way demands.
 from __future__ import annotations
 
 import math
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass, field, replace
 from enum import StrEnum
 from typing import Any
 
@@ -43,7 +43,7 @@ from simulation.adapters.models import (
     PhaseKind,
     SerializableMixin,
 )
-from simulation.controllers.base import ControlContext, ControlDecision, TrafficController
+from simulation.controllers.base import ControlContext, ControlDecision, StepContext, TrafficController
 
 from simulation.metrics.definitions import HALTING_SPEED_MPS
 
@@ -327,6 +327,9 @@ class PriorityAwareController(TrafficController):
 
     def observe(self, observation: IntersectionState, now: float) -> None:
         self.base.observe(observation, now)
+
+    def on_step(self, context: StepContext) -> None:
+        self.base.on_step(replace(context, priority_vehicle=self.priority.active_vehicle))
 
     def decide(self, observation: IntersectionState, now: float) -> ControlDecision:
         emergency = self.last_decision = self.priority.update(observation, now)

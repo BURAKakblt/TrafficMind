@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import shlex
 import sys
 from datetime import datetime
@@ -77,6 +78,17 @@ def run_grid(
     return records
 
 
+def _controller_params(items: Sequence[str]) -> dict[str, dict[str, str]]:
+    params: dict[str, dict[str, str]] = {}
+    for item in items:
+        controller, sep, assignment = item.partition(":")
+        key, eq, value = assignment.partition("=")
+        if not (sep and eq and controller and key):
+            raise ValueError(f"expected CONTROLLER:KEY=VALUE, got {item!r}")
+        params.setdefault(controller, {})[key] = value
+    return params
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--scenarios", nargs="+", required=False, default=[])
@@ -91,6 +103,12 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--output-root", type=Path, default=RESULTS_ROOT)
     parser.add_argument("--timeout", type=float, default=120.0, help="per-run timeout in seconds")
     parser.add_argument("--reference", default="fixed_time", help="controller for paired comparisons")
+    parser.add_argument("--controller-param", action="append", default=[], metavar="CONTROLLER:KEY=VALUE",
+                        help="parameter for one controller, e.g. standard_dqn:model_dir=models/standard_dqn/run1")
+    parser.add_argument("--controller-module", action="append", default=[], metavar="MODULE",
+                        help="module that registers extra controllers (also loaded in the run processes)")
+    parser.add_argument("--training-seed", type=int,
+                        help="agent training seed recorded with the runs (traffic seeds come from --seeds)")
     parser.add_argument("--no-resume", action="store_true", help="rerun experiments that already succeeded")
     parser.add_argument("--summarize-only", action="store_true", help="only rebuild the summary files")
     return parser
@@ -106,6 +124,14 @@ def main(argv: Sequence[str] | None = None) -> int:
     if args.timeout <= 0 or args.duration <= 0 or args.waiting_threshold <= 0:
         parser.error("--timeout, --duration and --waiting-threshold must be > 0")
 
+    if args.controller_module:
+        # Child processes inherit the environment and load the same modules.
+        from simulation.controllers.registry import PLUGIN_ENV, load_plugins
+
+        existing = [m for m in os.environ.get(PLUGIN_ENV, "").split(",") if m]
+        os.environ[PLUGIN_ENV] = ",".join(dict.fromkeys([*existing, *args.controller_module]))
+        load_plugins(",".join(args.controller_module))
+
     group_id = args.group or datetime.now().strftime("%Y%m%d-%H%M%S")
     store = ResultStore(args.output_root / group_id)
     command = None if args.summarize_only else shlex.join(
@@ -114,8 +140,13 @@ def main(argv: Sequence[str] | None = None) -> int:
     info = _update_group_info(store, group_id, command)
 
     if not args.summarize_only:
+        try:
+            params = _controller_params(args.controller_param)
+        except ValueError as exc:
+            parser.error(str(exc))
         specs = expand_grid(args.scenarios, args.controllers, args.seeds, args.duration,
-                            PRIORITY_MODES[args.ambulance_priority], args.waiting_threshold)
+                            PRIORITY_MODES[args.ambulance_priority], args.waiting_threshold,
+                            params, args.training_seed)
         run_grid(specs, store, group_id, lambda spec: run_isolated(spec, args.timeout), resume=not args.no_resume)
 
     summary = write_outputs(store, info, args.reference)

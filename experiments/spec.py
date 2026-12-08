@@ -20,6 +20,9 @@ class ExperimentSpec:
     # EmergencyPriorityConfig fields; None uses its defaults.
     priority_config: dict[str, Any] | None = None
     waiting_threshold_s: float = DEFAULT_WAITING_THRESHOLD_S
+    # Seed of the agent's training run (recorded for learned controllers).
+    # The traffic seed is ``seed``; the two are deliberately separate.
+    training_seed: int | None = None
 
     @property
     def experiment_id(self) -> str:
@@ -43,11 +46,19 @@ def expand_grid(
     duration_s: float,
     priority_modes: Iterable[bool] = (False,),
     waiting_threshold_s: float = DEFAULT_WAITING_THRESHOLD_S,
+    controller_params: dict[str, dict[str, Any]] | None = None,
+    training_seed: int | None = None,
 ) -> list[ExperimentSpec]:
     """Seed-major order inside each scenario, so the controllers of one
-    scenario/seed pair run next to each other on the same demand."""
+    scenario/seed pair run next to each other on the same demand.
 
+    ``controller_params`` maps a controller id to its parameters (e.g. the
+    ``model_dir`` of a learned controller)."""
+
+    params = controller_params or {}
     return [
-        ExperimentSpec(scenario, controller, seed, duration_s, priority, waiting_threshold_s=waiting_threshold_s)
+        ExperimentSpec(scenario, controller, seed, duration_s, priority,
+                       controller_params=dict(params.get(controller, {})),
+                       waiting_threshold_s=waiting_threshold_s, training_seed=training_seed)
         for scenario, seed, priority, controller in product(scenarios, seeds, priority_modes, controllers)
     ]

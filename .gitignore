@@ -68,3 +68,9 @@ Thumbs.db
 *.swo
 simulation/scenarios/generated/
 experiments/results/
+# Trained models in per-run folders (models/<controller_id>/<run>/); model_card.json stays trackable
+models/**/*.pt
+models/**/*.pth
+models/**/*.ckpt
+models/**/*.onnx
+models/**/*.zip

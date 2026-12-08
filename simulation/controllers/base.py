@@ -18,7 +18,10 @@ from simulation.adapters.models import IntersectionState, PhaseKind, Serializabl
 from simulation.controllers.safety import GREEN_CHARS, SignalLink, SignalPhase
 
 if TYPE_CHECKING:
+    from simulation.adapters.models import SimulationSnapshot
+    from simulation.controllers.safety import SafetyTimings
     from simulation.controllers.signal_controller import SafeSignalController
+    from simulation.metrics.collector import MetricsCollector
 
 
 @dataclass(frozen=True)
@@ -78,6 +81,19 @@ class ControlContext:
 
 
 @dataclass(frozen=True)
+class StepContext:
+    """Everything known after a simulation step, for controllers that need
+    more than the intersection state (e.g. learned policies building the
+    B08 observation vector).  Read-only by convention."""
+
+    snapshot: SimulationSnapshot
+    collector: MetricsCollector
+    timings: SafetyTimings
+    # Ambulance priority holder as of the last priority update, if any.
+    priority_vehicle: str | None = None
+
+
+@dataclass(frozen=True)
 class ControlDecision(SerializableMixin):
     # Green phase name to request; None keeps the current signal unchanged.
     phase: str | None
@@ -110,6 +126,9 @@ class TrafficController(ABC):
     def observe(self, observation: IntersectionState, now: float) -> None:
         """Track state without deciding, e.g. while an override layer such
         as emergency priority is in charge.  Default: nothing to track."""
+
+    def on_step(self, context: StepContext) -> None:
+        """Receive the full step context before ``decide``.  Default: ignore."""
 
     @abstractmethod
     def decide(self, observation: IntersectionState, now: float) -> ControlDecision:

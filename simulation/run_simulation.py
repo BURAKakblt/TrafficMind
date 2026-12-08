@@ -247,8 +247,8 @@ def build_parser() -> argparse.ArgumentParser:
     group.add_argument("--ambulance-turn", choices=("right", "straight", "left"))
 
     control = parser.add_argument_group("signal control (B05)")
-    control.add_argument("--controller", choices=("fixed_time", "density_based"),
-                         help="control algorithm; omitted, SUMO's static program runs (B02)")
+    control.add_argument("--controller", metavar="ID",
+                         help="control algorithm id (see --list-controllers); omitted, SUMO's static program runs (B02)")
     control.add_argument("--controller-param", type=_controller_param, action="append", default=[],
                          metavar="KEY=VALUE", help="controller parameter, e.g. green_s=30,25 or max_green_s=50")
     control.add_argument("--list-controllers", action="store_true", help="print the controllers and exit")
@@ -363,7 +363,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         from simulation.controllers.registry import CONTROLLERS
 
         for spec in CONTROLLERS.values():
-            print(f"{spec.controller_id:16} {spec.description}")
+            status = "available" if spec.available else f"unavailable: {spec.unavailable_reason}"
+            print(f"{spec.controller_id:18} {spec.display_name:18} {spec.description} [{status}]")
         return 0
     if args.controller_param and args.controller is None:
         parser.error("--controller-param requires --controller")
@@ -404,7 +405,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     else:
         try:
             result = _run_with_controller(args, duration, seed, config_path, passengers, planned)
-        except (KeyError, ValueError) as exc:
+        except (KeyError, ValueError, RuntimeError) as exc:
+            # Unknown, unavailable (e.g. DQN not integrated yet) or invalid parameters.
             parser.error(str(exc.args[0] if isinstance(exc, KeyError) else exc))
     if scenario_info is not None:
         result = replace(result, scenario=scenario_info)

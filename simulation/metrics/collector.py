@@ -59,6 +59,24 @@ class MetricsConfig:
 
 
 @dataclass(frozen=True)
+class RunningTotals:
+    """Cumulative counters at one moment of a run (units as in the report)."""
+
+    simulated_s: float
+    vehicle_waiting_s: float
+    person_waiting_s: float
+    completed_vehicles: int
+    completed_passengers: int
+    inserted_depart_delay_s: float
+    blocked_vehicle_seconds: float
+    # None without planned demand (passengers of blocked vehicles unknown).
+    blocked_person_seconds: float | None
+    # Among vehicles currently in the network / among all vehicles seen.
+    max_active_vehicle_waiting_s: float | None
+    max_vehicle_waiting_s: float | None
+
+
+@dataclass(frozen=True)
 class PlannedVehicle:
     """One vehicle of the planned demand (from the generated route file)."""
 
@@ -109,6 +127,12 @@ class MetricsCollector:
         self._co2_g: float | None = 0.0
         self._completed_vehicles = 0
         self._completed_passengers = 0
+        # Running totals, identical to the report's sums over vehicles; used
+        # for per-interval differences (e.g. RL reward signals).
+        self._vehicle_wait_total = 0.0
+        self._person_wait_total = 0.0
+        self._inserted_delay_total = 0.0
+        self._blocked_person_s: float | None = 0.0 if self._planned is not None else None
 
     # -- per step -----------------------------------------------------------
 
@@ -127,9 +151,12 @@ class MetricsCollector:
                 track.origin = vehicle.approach
             if track.depart_delay_s is None and vehicle.depart_delay_s is not None:
                 track.depart_delay_s = vehicle.depart_delay_s
+                self._inserted_delay_total += vehicle.depart_delay_s
             if dt > 0:
                 if is_halting(vehicle.speed_mps):
                     track.waiting_s += dt
+                    self._vehicle_wait_total += dt
+                    self._person_wait_total += dt * track.passengers
                 if self._co2_g is not None:
                     if vehicle.co2_mg_s is None:
                         self._co2_g = None  # one missing value makes the total unknown
@@ -150,6 +177,10 @@ class MetricsCollector:
         self._simulated_s += dt
         self._last_dt = dt
         self._blocked_vehicle_s += len(snapshot.pending_vehicle_ids) * dt
+        if self._blocked_person_s is not None and self._planned is not None:
+            self._blocked_person_s += dt * sum(
+                self._planned[i].passengers for i in snapshot.pending_vehicle_ids if i in self._planned
+            )
         self._max_blocked = max(self._max_blocked, len(snapshot.pending_vehicle_ids))
 
         total_queue = 0
@@ -163,6 +194,32 @@ class MetricsCollector:
             acc.max_consecutive_waiting_s = max(acc.max_consecutive_waiting_s, state.max_waiting_time_s)
         self._queue_vehicle_s += total_queue * dt
         self._max_queue = max(self._max_queue, total_queue)
+
+    # -- running state (no finalisation) -------------------------------------
+
+    def waiting_of(self, vehicle_id: str) -> float:
+        """Accumulated waiting of one vehicle so far (0 if never seen)."""
+
+        track = self._tracks.get(vehicle_id)
+        return 0.0 if track is None else track.waiting_s
+
+    def totals(self) -> RunningTotals:
+        """Cumulative values so far; differences between two calls give
+        per-interval changes with the same formulas as the final report."""
+
+        active_waits = [self._tracks[i].waiting_s for i in self._present]
+        return RunningTotals(
+            simulated_s=self._simulated_s,
+            vehicle_waiting_s=self._vehicle_wait_total,
+            person_waiting_s=self._person_wait_total,
+            completed_vehicles=self._completed_vehicles,
+            completed_passengers=self._completed_passengers,
+            inserted_depart_delay_s=self._inserted_delay_total,
+            blocked_vehicle_seconds=self._blocked_vehicle_s,
+            blocked_person_seconds=self._blocked_person_s,
+            max_active_vehicle_waiting_s=max(active_waits) if active_waits else None,
+            max_vehicle_waiting_s=max((t.waiting_s for t in self._tracks.values()), default=None),
+        )
 
     # -- report -------------------------------------------------------------
 

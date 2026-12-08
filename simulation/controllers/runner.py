@@ -13,7 +13,7 @@ from typing import Sequence
 
 from simulation.adapters.models import PhaseKind, SerializableMixin
 from simulation.adapters.traci_adapter import SimulationSettings, SumoSimulation
-from simulation.controllers.base import ControlContext, TrafficController
+from simulation.controllers.base import ControlContext, StepContext, TrafficController
 from simulation.controllers.emergency import EmergencyPriority, EmergencyPriorityConfig, PriorityAwareController
 from simulation.metrics.collector import MetricsCollector, MetricsConfig, PlannedVehicle
 
@@ -110,6 +110,7 @@ def run_controlled(
 
         while snapshot.time_s < duration_s:
             if controller is not None:
+                controller.on_step(StepContext(snapshot, collector, sim.signals.timings))
                 decision = controller.decide(snapshot.intersection, snapshot.time_s)
                 if decision.phase is not None:
                     statuses[sim.request_phase(decision.phase).status.value] += 1

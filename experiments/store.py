@@ -21,7 +21,7 @@ RESULTS_ROOT = Path(__file__).resolve().parent / "results"
 
 IDENTITY_COLUMNS = (
     "experiment_id", "run_uid", "group_id", "status", "started_at", "finished_at",
-    "scenario_id", "controller_id", "ambulance_priority", "seed", "duration_s",
+    "scenario_id", "controller_id", "ambulance_priority", "seed", "training_seed", "duration_s",
     "demand_fingerprint", "route_file_sha256", "error_type", "error_message",
     "environment.python", "environment.sumo", "environment.git.commit", "environment.git.dirty",
 )

@@ -120,6 +120,7 @@ def build_record(
         "scenario_id": spec.scenario_id,
         "controller_id": spec.controller_id,
         "seed": spec.seed,
+        "training_seed": spec.training_seed,
         "duration_s": spec.duration_s,
         "ambulance_priority": spec.ambulance_priority,
         "spec": spec.to_dict(),

@@ -4,11 +4,11 @@ TrafficMind, araç yoğunluğuna ek olarak araçlardaki kişi sayısını ve ins
 toplam bekleme süresini dikkate alan, SUMO ve pekiştirmeli öğrenme (RL) tabanlı
 bir akıllı trafik yönetimi projesidir.
 
-Bu depo B01–B07 aşamalarını içerir: paket yapısı (B01), dört kollu SUMO
+Bu depo B01–B08 aşamalarını içerir: paket yapısı (B01), dört kollu SUMO
 kavşağı ve çalıştırıcı (B02), TraCI adaptörü ile güvenli sinyal kontrol katmanı
 (B03), yeniden üretilebilir trafik senaryoları (B04), klasik kontrol
-algoritmaları (B05), ambulans öncelik mekanizması (B06) ve metrik/deney
-kayıt sistemi (B07). RL/DQN algoritmaları,
+algoritmaları (B05), ambulans öncelik mekanizması (B06), metrik/deney
+kayıt sistemi (B07) ve yapay zekâ entegrasyon altyapısı (B08). RL/DQN algoritmaları,
 nihai deney altyapısı ve arayüzler sonraki aşamalara bırakılmıştır.
 
 ## Sorumluluklar
@@ -377,8 +377,34 @@ Testler:
 .venv/bin/python -m unittest tests.test_b02_simulation tests.test_b03_traci tests.test_b04_scenarios tests.test_b05_controllers tests.test_b06_emergency tests.test_b07_metrics -v
 ```
 
+## B08 yapay zekâ entegrasyon altyapısı
+
+`simulation.environment.TrafficSignalEnv`, algoritmadan bağımsız ve RL uyumlu
+bir arayüz sunar: `reset(seed)`, `step(action)`, `get_observation()`,
+`get_metrics()`, `close()`. Mevcut simülasyon, güvenlik katmanı, ambulans
+önceliği ve B07 metrikleri aynen kullanılır.
+
+- **Gözlem:** Sabit sıralı ve sürümlü iki profil vardır. `standard_v1` (36
+  özellik, araç odaklı) ve `human_centric_v1` (aynı 36 + 8 yolcu özelliği).
+- **Aksiyon:** `two_phase_v1`: 0 koru, 1 kuzey-güney yeşili, 2 doğu-batı
+  yeşili. Aksiyonlar yalnızca güvenlik katmanına talep olarak gider;
+  varsayılan karar aralığı 5 s'dir.
+- **Ödül verileri:** Her adım `RewardSignals` (bekleme, kuyruk, geçiş, giriş
+  gecikmesi, faz ve ambulans farkları) verir. Ödül fonksiyonu tanımlanmamıştır.
+- **Controller kaydı:** `fixed_time`, `density_based`, `standard_dqn`,
+  `human_centric_dqn`. DQN modları model entegre edilene kadar
+  *unavailable*'dır ve seçildiklerinde açık bir hata verir.
+
+Ayrıntılar: [docs/simulation_interface.md](docs/simulation_interface.md),
+[docs/ai_integration.md](docs/ai_integration.md).
+
+```bash
+.venv/bin/python -m simulation.run_simulation --list-controllers
+.venv/bin/python -m unittest tests.test_b02_simulation tests.test_b03_traci tests.test_b04_scenarios tests.test_b05_controllers tests.test_b06_emergency tests.test_b07_metrics tests.test_b08_environment -v
+```
+
 ## Geliştirme sınırı
 
-B07 metrik ve deney kayıt altyapısını kapsar. Sude'nin sorumluluğundaki RL
-ortamı, ödül fonksiyonu ve DQN eğitimi, nihai akademik karşılaştırma ile
-backend/frontend bu aşamada uygulanmamıştır.
+B08 yapay zekâ entegrasyon altyapısını kapsar. DQN algoritmaları, ödül
+fonksiyonu, eğitim ve model yükleyici (Sude), nihai akademik karşılaştırma
+ile backend/frontend bu aşamada uygulanmamıştır.
