@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- netconvert configuration; run via: .venv/bin/python -m simulation.build_network -->
+<configuration>
+    <input>
+        <node-files value="basic_intersection.nod.xml"/>
+        <edge-files value="basic_intersection.edg.xml"/>
+        <connection-files value="basic_intersection.con.xml"/>
+    </input>
+    <output>
+        <output-file value="basic_intersection.net.xml"/>
+    </output>
+    <processing>
+        <no-turnarounds value="true"/>
+        <junctions.corner-detail value="5"/>
+        <junctions.limit-turn-speed value="5.5"/>
+    </processing>
+    <tls_building>
+        <tls.default-type value="static"/>
+    </tls_building>
+    <report>
+        <no-warnings value="false"/>
+    </report>
+</configuration>

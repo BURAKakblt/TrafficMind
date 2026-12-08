@@ -18,11 +18,11 @@ from simulation.controllers.signal_controller import RequestStatus, SafeSignalCo
 ROOT = Path(__file__).resolve().parents[1]
 NET = ROOT / "simulation" / "networks" / "basic_intersection.net.xml"
 PROGRAM = [
-    SignalPhase(0, "north-south-green", "rrrgggrrrggg", 30),
-    SignalPhase(1, "north-south-yellow", "rrryyyrrryyy", 4),
+    SignalPhase(0, "north-south-green", "gggrrrgggrrr", 30),
+    SignalPhase(1, "north-south-yellow", "yyyrrryyyrrr", 4),
     SignalPhase(2, "all-red-1", "rrrrrrrrrrrr", 2),
-    SignalPhase(3, "east-west-green", "gggrrrgggrrr", 30),
-    SignalPhase(4, "east-west-yellow", "yyyrrryyyrrr", 4),
+    SignalPhase(3, "east-west-green", "rrrgggrrrggg", 30),
+    SignalPhase(4, "east-west-yellow", "rrryyyrrryyy", 4),
     SignalPhase(5, "all-red-2", "rrrrrrrrrrrr", 2),
 ]
 
@@ -87,7 +87,7 @@ class SignalControllerTests(unittest.TestCase):
         self.assertEqual(kinds[16], PhaseKind.GREEN)
         self.assertEqual(
             backend.applied,
-            ["rrrgggrrrggg", "rrryyyrrryyy", "rrrrrrrrrrrr", "gggrrrgggrrr"],
+            ["gggrrrgggrrr", "yyyrrryyyrrr", "rrrrrrrrrrrr", "rrrgggrrrggg"],
         )
 
     def test_invalid_and_duplicate_requests(self) -> None:
@@ -112,7 +112,7 @@ class ThroughputTests(unittest.TestCase):
     def test_counts_vehicle_once_after_crossing(self) -> None:
         tracker = ThroughputTracker(BASIC_INTERSECTION)
         tracker.update({"bus": "north_in"}, {"bus": 40})
-        tracker.update({"bus": ":center_3"}, {"bus": 40})
+        tracker.update({"bus": ":center_2"}, {"bus": 40})
         tracker.update({"bus": "east_out"}, {"bus": 40})
         tracker.update({"bus": "east_out"}, {"bus": 40})
         state = tracker.state()

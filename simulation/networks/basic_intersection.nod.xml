@@ -1,8 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Source nodes of the four-way intersection (north is +y, east is +x).
+    Each arm has an approach node 150 m from the centre and a short feeder
+    to the network boundary, matching the checked-in basic_intersection.net.xml.
+    Rebuild the network with: .venv/bin/python -m simulation.build_network
+-->
 <nodes>
-    <node id="north" x="0.0" y="500.0" type="priority"/>
-    <node id="south" x="0.0" y="-500.0" type="priority"/>
-    <node id="east" x="500.0" y="0.0" type="priority"/>
-    <node id="west" x="-500.0" y="0.0" type="priority"/>
-    <node id="center" x="0.0" y="0.0" type="traffic_light"/>
+    <node id="center" x="0.0" y="0.0" type="traffic_light" tl="center"/>
+
+    <node id="north_approach" x="0.0" y="150.0" type="priority"/>
+    <node id="south_approach" x="0.0" y="-150.0" type="priority"/>
+    <node id="east_approach" x="150.0" y="0.0" type="priority"/>
+    <node id="west_approach" x="-150.0" y="0.0" type="priority"/>
+
+    <node id="north" x="0.0" y="200.0" type="dead_end"/>
+    <node id="south" x="0.0" y="-200.0" type="dead_end"/>
+    <node id="east" x="200.0" y="0.0" type="dead_end"/>
+    <node id="west" x="-200.0" y="0.0" type="dead_end"/>
 </nodes>

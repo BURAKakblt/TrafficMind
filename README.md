@@ -4,10 +4,10 @@ TrafficMind, araç yoğunluğuna ek olarak araçlardaki kişi sayısını ve ins
 toplam bekleme süresini dikkate alan, SUMO ve pekiştirmeli öğrenme (RL) tabanlı
 bir akıllı trafik yönetimi projesidir.
 
-Bu depo **B02 – SUMO Trafik Simülasyonu** aşamasının temel senaryosunu içerir.
-B01'de kurulan paket yapısı korunmuş; B02'de dört kollu kavşak, dönüş rotaları,
-trafik ışığı fazları ve yeniden üretilebilir bir SUMO çalıştırıcısı eklenmiştir.
-RL/DQN algoritmaları ve adaptif kontrol B03 ve sonraki aşamalara bırakılmıştır.
+Bu depo B01–B04 aşamalarını içerir: paket yapısı (B01), dört kollu SUMO
+kavşağı ve çalıştırıcı (B02), TraCI adaptörü ile güvenli sinyal kontrol katmanı
+(B03) ve yeniden üretilebilir trafik senaryoları (B04). RL/DQN algoritmaları,
+adaptif kontrol ve ambulans önceliği sonraki aşamalara bırakılmıştır.
 
 ## Sorumluluklar
 
@@ -98,9 +98,17 @@ XQuartz kurulumu gerektirmez:
 .venv/bin/python -m simulation.run_simulation --duration 300 --seed 42 --gui
 ```
 
-`simulation/networks/basic_intersection.nod.xml`, `.edg.xml` ve `.con.xml`
-dosyaları kavşağın kaynak tasarım girdileridir; `basic_intersection.net.xml`
-çalıştırmayı tekrarlanabilir kılmak için depoya alınmış SUMO ağıdır.
+`simulation/networks/basic_intersection.nod.xml`, `.edg.xml`, `.con.xml` ve
+`.netccfg` dosyaları kavşağın kaynaklarıdır; `basic_intersection.net.xml` bu
+kaynaklardan `netconvert` ile üretilir ve depoya alınır. Kuzey +y, doğu +x
+yönündedir. Doğu ve batı girişleri 3 şeritli (sağ, düz, sol), kuzey ve güney
+girişleri 2 şeritlidir (sağ+düz, sol). Her kolda sınıra uzanan kısa bir besleme
+(`*_feeder_*`) kenarı bulunur. Kaynaklar değişirse ağı yeniden üretin:
+
+```bash
+.venv/bin/python -m simulation.build_network          # net.xml'i yeniden üretir
+.venv/bin/python -m simulation.build_network --check  # güncel mi kontrol eder
+```
 
 `run_simulation` her adımda araç bekleme süresini vType kişi sayısıyla çarpar ve
 `total_waiting_person_seconds` değerini JSON olarak yazdırır. `--seed` aynı
@@ -139,8 +147,69 @@ with SumoSimulation(SimulationSettings(seed=42)) as sim:
 - Kaynak ağ ve rota dosyaları sürüm kontrolüne alınır; üretilen SUMO çıktıları,
   deney sonuçları ve büyük model ağırlıkları alınmaz.
 
+## B04 trafik senaryoları
+
+Senaryolar `simulation/scenarios` paketinde tanımlanır ve merkezi kayıttan
+(`DEFAULT_REGISTRY`) benzersiz kimlikle seçilir.
+
+> **Not:** Geliş oranları, otobüs oranları, dönüş oranları ve yolcu sayıları
+> farklı trafik koşulları oluşturmak için seçilmiş **simülasyon
+> varsayımlarıdır**; gerçek şehir ölçümleri değildir.
+
+| Kimlik | Açıklama | Varsayılan talep (araç/saat) | Otobüs | Süre |
+|---|---|---|---|---|
+| `balanced_traffic` | Dört yönde dengeli, orta yoğunluk | K/G/D/B: 450 | %5 | 600 s |
+| `unbalanced_traffic` | Bir yönde yüksek, diğerlerinde düşük/orta | K 950, G 400, D 200, B 200 | %5 | 600 s |
+| `public_transport_heavy` | Doğu-batı aksı az araçlı ama otobüs ağırlıklı | K/G 500 (%4 otobüs), D/B 240 (%40 otobüs) | karışık | 600 s |
+| `rush_hour` | Dört yönde yüksek talep, uzun kuyruklar | K/G/D/B: 850 | %8 | 900 s |
+| `ambulance_emergency` | Orta-yoğun trafikte belirli anda ambulans | K/G/D/B: 600, ambulans batıdan t=180 s, düz | %5 | 600 s |
+
+Varsayılan dönüş oranları sağ/düz/sol = 0,2/0,6/0,2, yolcu sayıları
+otomobil 1, otobüs 40, ambulans 2, seed 42 ve yoğunluk çarpanı 1,0'dır.
+Ambulans önceliği uygulanmaz; bu B06 aşamasının konusudur.
+
+Araçlar her yön için ayrı, seed'li bir rastgele akıştan (Poisson gelişleri)
+tek tek üretilir ve `simulation/scenarios/generated/` altına yazılır (Git
+dışı). Aynı senaryo, parametreler ve seed her zaman bayt bayt aynı rota
+dosyasını üretir; dosya adı parametrelerin özetini (fingerprint) içerir. Bu
+sayede farklı kontrol algoritmaları aynı trafik talebiyle karşılaştırılabilir.
+
+```bash
+.venv/bin/python -m simulation.run_simulation --list-scenarios
+.venv/bin/python -m simulation.run_simulation --scenario balanced_traffic --duration 300 --seed 42
+.venv/bin/python -m simulation.run_simulation --scenario unbalanced_traffic --duration 300 --seed 42
+.venv/bin/python -m simulation.run_simulation --scenario public_transport_heavy --duration 300 --seed 42
+.venv/bin/python -m simulation.run_simulation --scenario rush_hour --duration 900 --seed 42
+.venv/bin/python -m simulation.run_simulation --scenario ambulance_emergency --duration 300 --seed 42 \
+  --ambulance-approach north --ambulance-time 90 --ambulance-turn left
+```
+
+Diğer parametreler: `--density 1.3`, `--bus-share 0.2`,
+`--turn-ratios 0.25,0.5,0.25`, `--arrival-rate north=900` (tekrarlanabilir),
+`--car-passengers`, `--bus-passengers`, `--ambulance-passengers`. Geçersiz
+değerler (ör. toplamı 1 olmayan dönüş oranları, [0,1] dışındaki otobüs oranı,
+süre dışındaki ambulans zamanı) hata mesajıyla reddedilir.
+
+Python'dan `SumoSimulation` ile:
+
+```python
+from simulation.adapters import SumoSimulation
+from simulation.scenarios import build_settings, get_scenario
+
+scenario = get_scenario("rush_hour").with_overrides(seed=7, density=1.2)
+with SumoSimulation(build_settings(scenario)) as sim:
+    sim.start()
+    snapshot = sim.step(120)
+```
+
+Testler:
+
+```bash
+.venv/bin/python -m unittest tests.test_b02_simulation tests.test_b03_traci tests.test_b04_scenarios -v
+```
+
 ## Geliştirme sınırı
 
-B02 yalnızca temel SUMO trafik senaryosunu ve çalıştırıcıyı kapsar. Sude'nin
-sorumluluğundaki RL ortamı, ödül fonksiyonu ve DQN eğitimi bu aşamada
-uygulanmamıştır.
+B04 trafik senaryolarını ve çalıştırma altyapısını kapsar. Adaptif kontrol,
+ambulans önceliği ve Sude'nin sorumluluğundaki RL ortamı, ödül fonksiyonu ve
+DQN eğitimi bu aşamada uygulanmamıştır.

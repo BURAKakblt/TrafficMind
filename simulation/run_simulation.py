@@ -1,4 +1,4 @@
-"""Command-line runner for the B02 four-way SUMO intersection."""
+"""Command-line runner for the four-way SUMO intersection (B02 base, B04 scenarios)."""
 
 from __future__ import annotations
 
@@ -10,9 +10,9 @@ import json
 import os
 import platform
 import sys
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 from pathlib import Path
-from typing import Sequence
+from typing import Any, Sequence
 
 from simulation.config import PassengerAssumptions
 
@@ -34,6 +34,7 @@ class SimulationResult:
     final_active_vehicles: int
     passenger_assumptions: dict[str, int]
     total_waiting_person_seconds: float
+    scenario: dict[str, Any] | None = None
 
 
 def _sumo_binary(gui: bool) -> str:
@@ -168,7 +169,8 @@ def run_simulation(
     with contextlib.redirect_stdout(io.StringIO()):
         traci.start(command, label=label)
     try:
-        step_length = float(traci.simulation.getDeltaT()) / 1000.0
+        # TraCI >= 1.0 reports the step length in seconds.
+        step_length = float(traci.simulation.getDeltaT())
         while traci.simulation.getTime() < duration:
             traci.simulationStep()
             steps += 1
@@ -201,31 +203,122 @@ def run_simulation(
     )
 
 
+def _arrival_rate(text: str) -> tuple[str, float]:
+    approach, sep, value = text.partition("=")
+    if not sep:
+        raise argparse.ArgumentTypeError(f"expected APPROACH=VEHICLES_PER_HOUR, got {text!r}")
+    return approach.strip(), float(value)
+
+
+def _turn_ratios(text: str):
+    from simulation.scenarios import TurnRatios
+
+    try:
+        right, straight, left = (float(part) for part in text.split(","))
+    except ValueError:
+        raise argparse.ArgumentTypeError(f"expected RIGHT,STRAIGHT,LEFT, got {text!r}") from None
+    return TurnRatios(right, straight, left)
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--duration", type=float, default=300.0, help="simulation duration in seconds")
-    parser.add_argument("--seed", type=int, default=42, help="deterministic SUMO random seed")
+    parser.add_argument("--scenario", help="registered scenario id (see --list-scenarios)")
+    parser.add_argument("--list-scenarios", action="store_true", help="print the registered scenarios and exit")
+    parser.add_argument("--duration", type=float, help="simulation duration in seconds (default: 300 or the scenario's)")
+    parser.add_argument("--seed", type=int, help="deterministic random seed (default: 42 or the scenario's)")
     parser.add_argument("--gui", action="store_true", help="use sumo-gui instead of headless sumo")
-    parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG, help="SUMO .sumocfg path")
-    parser.add_argument("--car-passengers", type=int, default=1)
-    parser.add_argument("--bus-passengers", type=int, default=40)
-    parser.add_argument("--ambulance-passengers", type=int, default=2)
+    parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG, help="SUMO .sumocfg path (without --scenario)")
+    parser.add_argument("--car-passengers", type=int)
+    parser.add_argument("--bus-passengers", type=int)
+    parser.add_argument("--ambulance-passengers", type=int)
+
+    group = parser.add_argument_group("scenario overrides")
+    group.add_argument("--density", type=float, help="multiplier for every approach's arrival rate")
+    group.add_argument("--bus-share", type=float, help="bus share of generated vehicles, 0..1")
+    group.add_argument("--turn-ratios", type=_turn_ratios, help="RIGHT,STRAIGHT,LEFT shares, e.g. 0.2,0.6,0.2")
+    group.add_argument("--arrival-rate", type=_arrival_rate, action="append", default=[],
+                       metavar="APPROACH=VPH", help="vehicles per hour for one approach; repeatable")
+    group.add_argument("--ambulance-approach", choices=("north", "south", "east", "west"))
+    group.add_argument("--ambulance-time", type=float, help="ambulance entry time in seconds")
+    group.add_argument("--ambulance-turn", choices=("right", "straight", "left"))
     return parser
 
 
-def main(argv: Sequence[str] | None = None) -> int:
-    args = build_parser().parse_args(argv)
-    result = run_simulation(
-        duration=args.duration,
-        seed=args.seed,
-        gui=args.gui,
-        config_path=args.config,
-        passengers=PassengerAssumptions(
-            car=args.car_passengers,
-            bus=args.bus_passengers,
-            ambulance=args.ambulance_passengers,
-        ),
+def _passengers(args: argparse.Namespace, base: PassengerAssumptions) -> PassengerAssumptions:
+    return PassengerAssumptions(
+        car=base.car if args.car_passengers is None else args.car_passengers,
+        bus=base.bus if args.bus_passengers is None else args.bus_passengers,
+        ambulance=base.ambulance if args.ambulance_passengers is None else args.ambulance_passengers,
     )
+
+
+def _resolve_scenario(args: argparse.Namespace):
+    from simulation.scenarios import AmbulanceEvent, get_scenario
+
+    scenario = get_scenario(args.scenario)
+    ambulances = None
+    if any(v is not None for v in (args.ambulance_approach, args.ambulance_time, args.ambulance_turn)):
+        base = scenario.ambulances[0] if scenario.ambulances else AmbulanceEvent("west", 0.0)
+        if not scenario.ambulances and args.ambulance_time is None:
+            raise ValueError("--ambulance-time is required for scenarios without a default ambulance")
+        ambulances = (
+            AmbulanceEvent(
+                approach=args.ambulance_approach or base.approach,
+                time_s=base.time_s if args.ambulance_time is None else args.ambulance_time,
+                turn=args.ambulance_turn or base.turn,
+            ),
+        )
+    return scenario.with_overrides(
+        duration_s=args.duration,
+        seed=args.seed,
+        density=args.density,
+        passengers=_passengers(args, scenario.passengers),
+        bus_share=args.bus_share,
+        turns=args.turn_ratios,
+        arrival_rates=dict(args.arrival_rate) or None,
+        ambulances=ambulances,
+    )
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+
+    if args.list_scenarios:
+        from simulation.scenarios import DEFAULT_REGISTRY
+
+        for scenario in DEFAULT_REGISTRY.all():
+            print(f"{scenario.scenario_id:24} {scenario.description}")
+        return 0
+
+    overrides = [args.density, args.bus_share, args.turn_ratios, args.arrival_rate,
+                 args.ambulance_approach, args.ambulance_time, args.ambulance_turn]
+    if args.scenario is None:
+        if any(value not in (None, []) for value in overrides):
+            parser.error("scenario overrides require --scenario")
+        result = run_simulation(
+            duration=300.0 if args.duration is None else args.duration,
+            seed=42 if args.seed is None else args.seed,
+            gui=args.gui,
+            config_path=args.config,
+            passengers=_passengers(args, PassengerAssumptions()),
+        )
+    else:
+        from simulation.scenarios import ScenarioNotFoundError, materialize
+
+        try:
+            scenario = _resolve_scenario(args)
+        except (ScenarioNotFoundError, ValueError) as exc:
+            parser.error(str(exc.args[0] if isinstance(exc, KeyError) else exc))
+        files = materialize(scenario)
+        result = run_simulation(
+            duration=scenario.duration_s,
+            seed=scenario.seed,
+            gui=args.gui,
+            config_path=files.config_path,
+            passengers=scenario.passengers,
+        )
+        result = replace(result, scenario={**files.to_dict(), "parameters": scenario.to_dict()})
     print(json.dumps(asdict(result), ensure_ascii=False, indent=2))
     return 0
 

@@ -12,12 +12,19 @@ from simulation.adapters.models import (
     ThroughputState,
     VehicleState,
 )
-from simulation.adapters.traci_adapter import (
-    SimulationNotRunningError,
-    SimulationSettings,
-    SumoSimulation,
-    TraciSignalBackend,
-)
+
+# traci_adapter depends on simulation.controllers, which itself imports the
+# models above; loading it lazily keeps either package importable first.
+_LAZY = {"SimulationNotRunningError", "SimulationSettings", "SumoSimulation", "TraciSignalBackend"}
+
+
+def __getattr__(name: str):
+    if name in _LAZY:
+        from simulation.adapters import traci_adapter
+
+        return getattr(traci_adapter, name)
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+
 
 __all__ = [
     "AmbulanceState",

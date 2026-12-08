@@ -22,11 +22,11 @@
     <route id="south-right" edges="south_in east_out"/>
     <route id="south-left" edges="south_in west_out"/>
     <route id="east-straight" edges="east_in west_out"/>
-    <route id="east-right" edges="east_in south_out"/>
-    <route id="east-left" edges="east_in north_out"/>
+    <route id="east-right" edges="east_in north_out"/>
+    <route id="east-left" edges="east_in south_out"/>
     <route id="west-straight" edges="west_in east_out"/>
-    <route id="west-right" edges="west_in north_out"/>
-    <route id="west-left" edges="west_in south_out"/>
+    <route id="west-right" edges="west_in south_out"/>
+    <route id="west-left" edges="west_in north_out"/>
 
     <!-- Base flow: every approach receives all three manoeuvres. -->
     <!-- Flows are sorted by begin time so SUMO can schedule them directly. -->

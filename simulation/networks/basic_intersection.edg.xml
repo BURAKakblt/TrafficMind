@@ -1,14 +1,29 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Lane layout of basic_intersection.net.xml:
+      east_in / west_in    3 lanes: right, straight, left (one lane each)
+      north_in / south_in  2 lanes: right+straight, left
+      *_out and feeders    1 lane
+    Approach edges have a higher priority than the feeder/exit edges.
+-->
 <edges>
-    <!-- Four incoming approaches. Each is a single-lane, 13.89 m/s road. -->
-    <edge id="north_in" from="north" to="center" priority="1" numLanes="1" speed="13.89"/>
-    <edge id="south_in" from="south" to="center" priority="1" numLanes="1" speed="13.89"/>
-    <edge id="east_in" from="east" to="center" priority="1" numLanes="1" speed="13.89"/>
-    <edge id="west_in" from="west" to="center" priority="1" numLanes="1" speed="13.89"/>
+    <edge id="north_in" from="north_approach" to="center" priority="2" numLanes="2" speed="13.89"/>
+    <edge id="south_in" from="south_approach" to="center" priority="2" numLanes="2" speed="13.89"/>
+    <edge id="east_in" from="east_approach" to="center" priority="2" numLanes="3" speed="13.89"/>
+    <edge id="west_in" from="west_approach" to="center" priority="2" numLanes="3" speed="13.89"/>
 
-    <!-- Four outgoing approaches. -->
-    <edge id="north_out" from="center" to="north" priority="1" numLanes="1" speed="13.89"/>
-    <edge id="south_out" from="center" to="south" priority="1" numLanes="1" speed="13.89"/>
-    <edge id="east_out" from="center" to="east" priority="1" numLanes="1" speed="13.89"/>
-    <edge id="west_out" from="center" to="west" priority="1" numLanes="1" speed="13.89"/>
+    <edge id="north_out" from="center" to="north_approach" priority="1" numLanes="1" speed="13.89"/>
+    <edge id="south_out" from="center" to="south_approach" priority="1" numLanes="1" speed="13.89"/>
+    <edge id="east_out" from="center" to="east_approach" priority="1" numLanes="1" speed="13.89"/>
+    <edge id="west_out" from="center" to="west_approach" priority="1" numLanes="1" speed="13.89"/>
+
+    <edge id="north_feeder_in" from="north" to="north_approach" priority="1" numLanes="1" speed="13.89"/>
+    <edge id="south_feeder_in" from="south" to="south_approach" priority="1" numLanes="1" speed="13.89"/>
+    <edge id="east_feeder_in" from="east" to="east_approach" priority="1" numLanes="1" speed="13.89"/>
+    <edge id="west_feeder_in" from="west" to="west_approach" priority="1" numLanes="1" speed="13.89"/>
+
+    <edge id="north_feeder_out" from="north_approach" to="north" priority="1" numLanes="1" speed="13.89"/>
+    <edge id="south_feeder_out" from="south_approach" to="south" priority="1" numLanes="1" speed="13.89"/>
+    <edge id="east_feeder_out" from="east_approach" to="east" priority="1" numLanes="1" speed="13.89"/>
+    <edge id="west_feeder_out" from="west_approach" to="west" priority="1" numLanes="1" speed="13.89"/>
 </edges>

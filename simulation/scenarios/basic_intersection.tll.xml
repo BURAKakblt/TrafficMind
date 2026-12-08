@@ -1,16 +1,16 @@
 <add>
     <!--
-        The bundled four-way network exposes twelve signal links. Links 3..5
-        are the north approach, 9..11 the south approach, 0..2 the east
-        approach and 6..8 the west approach.
+        The four-way network exposes twelve signal links (netconvert order):
+        0..2 north approach, 3..5 east, 6..8 south, 9..11 west; inside each
+        approach the order is right, straight, left.
     -->
     <tlLogic id="center" type="static" programID="human-safe" offset="0">
         <!-- Lowercase g leaves SUMO's conflict/right-of-way check active. -->
-        <phase name="north-south-green" duration="30" state="rrrgggrrrggg"/>
-        <phase name="north-south-yellow" duration="4" state="rrryyyrrryyy"/>
+        <phase name="north-south-green" duration="30" state="gggrrrgggrrr"/>
+        <phase name="north-south-yellow" duration="4" state="yyyrrryyyrrr"/>
         <phase name="all-red-1" duration="2" state="rrrrrrrrrrrr"/>
-        <phase name="east-west-green" duration="30" state="gggrrrgggrrr"/>
-        <phase name="east-west-yellow" duration="4" state="yyyrrryyyrrr"/>
+        <phase name="east-west-green" duration="30" state="rrrgggrrrggg"/>
+        <phase name="east-west-yellow" duration="4" state="rrryyyrrryyy"/>
         <phase name="all-red-2" duration="2" state="rrrrrrrrrrrr"/>
     </tlLogic>
 </add>
