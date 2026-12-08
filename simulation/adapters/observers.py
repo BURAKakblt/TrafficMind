@@ -16,10 +16,10 @@ from simulation.adapters.models import (
     VehicleState,
 )
 from simulation.config import PassengerAssumptions
+# Shared halting threshold; re-exported here for existing imports.
+from simulation.metrics.definitions import HALTING_SPEED_MPS
 
 
-# SUMO's own halting threshold (m/s), also used by the B02 runner.
-HALTING_SPEED_MPS = 0.1
 EMERGENCY_CLASS = "emergency"
 
 
@@ -59,6 +59,7 @@ class VehicleReader:
         variables = (
             tc.VAR_TYPE, tc.VAR_VEHICLECLASS, tc.VAR_POSITION, tc.VAR_ANGLE, tc.VAR_SPEED,
             tc.VAR_WAITING_TIME, tc.VAR_ROAD_ID, tc.VAR_LANE_ID, tc.VAR_LANEPOSITION,
+            tc.VAR_DEPART_DELAY, tc.VAR_CO2EMISSION,
         )
         for vehicle_id in ids:
             if vehicle_id not in self._subscribed:
@@ -85,6 +86,8 @@ class VehicleReader:
             lane_id=values[tc.VAR_LANE_ID],
             approach=self.layout.approach_of(road_id),
             lane_position_m=round(values[tc.VAR_LANEPOSITION], 2),
+            depart_delay_s=values.get(tc.VAR_DEPART_DELAY),
+            co2_mg_s=values.get(tc.VAR_CO2EMISSION),
         )
 
     def read_all(self) -> list[VehicleState]:

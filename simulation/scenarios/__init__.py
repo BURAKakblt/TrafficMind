@@ -11,7 +11,7 @@ from simulation.scenarios.definitions import (
     ScenarioValidationError,
     TurnRatios,
 )
-from simulation.scenarios.generator import ScenarioFiles, build_settings, generate_vehicles, materialize
+from simulation.scenarios.generator import ScenarioFiles, build_settings, generate_vehicles, materialize, planned_demand
 from simulation.scenarios.registry import (
     DEFAULT_REGISTRY,
     ScenarioNotFoundError,
@@ -34,5 +34,6 @@ __all__ = [
     "generate_vehicles",
     "get_scenario",
     "materialize",
+    "planned_demand",
     "scenario_ids",
 ]

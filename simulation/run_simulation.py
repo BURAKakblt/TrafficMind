@@ -15,6 +15,7 @@ from pathlib import Path
 from typing import Any, Sequence
 
 from simulation.config import PassengerAssumptions
+from simulation.metrics.definitions import is_halting
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -186,7 +187,7 @@ def run_simulation(
             for vehicle_id in traci.vehicle.getIDList():
                 vehicle_type = traci.vehicle.getTypeID(vehicle_id)
                 occupancy = assumptions.for_vehicle_type(vehicle_type)
-                if traci.vehicle.getSpeed(vehicle_id) < 0.1:
+                if is_halting(traci.vehicle.getSpeed(vehicle_id)):
                     waiting_person_seconds += occupancy * step_length
 
         active = len(traci.vehicle.getIDList())

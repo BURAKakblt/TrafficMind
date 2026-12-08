@@ -45,8 +45,7 @@ from simulation.adapters.models import (
 )
 from simulation.controllers.base import ControlContext, ControlDecision, TrafficController
 
-# SUMO's halting threshold, as used everywhere else in the project.
-HALTING_SPEED_MPS = 0.1
+from simulation.metrics.definitions import HALTING_SPEED_MPS
 
 
 class PriorityPolicy(StrEnum):

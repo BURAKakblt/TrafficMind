@@ -4,10 +4,11 @@ TrafficMind, araç yoğunluğuna ek olarak araçlardaki kişi sayısını ve ins
 toplam bekleme süresini dikkate alan, SUMO ve pekiştirmeli öğrenme (RL) tabanlı
 bir akıllı trafik yönetimi projesidir.
 
-Bu depo B01–B06 aşamalarını içerir: paket yapısı (B01), dört kollu SUMO
+Bu depo B01–B07 aşamalarını içerir: paket yapısı (B01), dört kollu SUMO
 kavşağı ve çalıştırıcı (B02), TraCI adaptörü ile güvenli sinyal kontrol katmanı
 (B03), yeniden üretilebilir trafik senaryoları (B04), klasik kontrol
-algoritmaları (B05) ve ambulans öncelik mekanizması (B06). RL/DQN algoritmaları,
+algoritmaları (B05), ambulans öncelik mekanizması (B06) ve metrik/deney
+kayıt sistemi (B07). RL/DQN algoritmaları,
 nihai deney altyapısı ve arayüzler sonraki aşamalara bırakılmıştır.
 
 ## Sorumluluklar
@@ -143,8 +144,8 @@ with SumoSimulation(SimulationSettings(seed=42)) as sim:
 
 - SUMO entegrasyonu `simulation` altında, HTTP sınırı `backend` altında tutulur.
 - RL/DQN geliştirmesi yalnızca `reinforcement_learning` altında yapılacaktır.
-- İnsan sayısı ve insan bekleme süresi, ileriki aşamalarda `simulation.metrics`
-  tarafından tanımlanacak temel değerlendirme ölçütleridir.
+- İnsan sayısı ve insan bekleme süresi `simulation.metrics` tarafından tek
+  kaynaktan hesaplanan temel değerlendirme ölçütleridir (bkz. docs/metrics.md).
 - Kaynak ağ ve rota dosyaları sürüm kontrolüne alınır; üretilen SUMO çıktıları,
   deney sonuçları ve büyük model ağırlıkları alınmaz.
 
@@ -329,8 +330,55 @@ süresini ve sonucu içerir. `non_emergency_waiting_person_seconds` ambulans
 dışındaki herkesin beklemesini gösterir. Ambulanslar öncelik kapalıyken de
 izlenir. Bunlar tek seed'li ön sonuçlardır; nihai değerlendirme B07'dedir.
 
+## B07 metrik ve deney kayıt sistemi
+
+Tüm koşu metrikleri tek kaynaktan, `simulation.metrics.MetricsCollector`
+ile hesaplanır. Hesaplanan gruplar: bekleme (araç/insan; toplam/ortalama),
+adalet (maksimum, P95, eşik aşımı), yönlere göre bekleme ve kuyruk, geçen
+ve rotasını tamamlayan araç/yolcu, giriş gecikmesi ve talep bazlı gecikme,
+ambulans ve CO₂. Formüller, birimler ve sınırlamalar
+[docs/metrics.md](docs/metrics.md) dosyasındadır. Önceki `RunMetrics`
+alanları bu rapordan türetilir; B05/B06 sonuçları değişmemiştir.
+
+Deneyler `experiments` paketiyle çalıştırılır. Her koşu ayrı bir süreçte ve
+zaman aşımıyla yürür; başarısız koşu kaydedilir, diğerleri devam eder.
+Aynı senaryo ve seed için tüm controller'lar aynı rota dosyasını kullanır
+(fingerprint ve SHA-256 ile doğrulanır).
+
+```bash
+.venv/bin/python -m experiments.run_experiments \
+  --scenarios balanced_traffic unbalanced_traffic public_transport_heavy \
+  --controllers fixed_time density_based --seeds 42 43 44 45 46 --duration 300
+# Var olan bir gruba ekleme (başarılı koşular atlanır) ve ambulans önceliği:
+.venv/bin/python -m experiments.run_experiments --group b07-preliminary \
+  --scenarios rush_hour --seeds 42 43 44 --duration 300
+.venv/bin/python -m experiments.run_experiments --scenarios ambulance_emergency \
+  --seeds 42 43 --ambulance-priority both --group amb-check
+# Yalnızca özet dosyalarını yeniden üret:
+.venv/bin/python -m experiments.run_experiments --group b07-preliminary --summarize-only
+```
+
+Diğer seçenekler: `--waiting-threshold 90`, `--timeout 120`,
+`--reference fixed_time`, `--no-resume`.
+
+Çıktılar `experiments/results/<grup>/` altına yazılır (Git dışıdır):
+
+| Dosya | İçerik |
+|---|---|
+| `runs.jsonl` | Her deneme için tam JSON kaydı: kimlikler, zamanlar, durum/hata, senaryo/controller/öncelik parametreleri, yolcu varsayımları, talep fingerprint'i ve rota hash'i, Python/SUMO sürümleri, git commit'i ve çalışma ağacının temizliği, metrikler |
+| `results.csv` | Deney başına bir satır (en son deneme); metrikler `metrics.waiting.mean_person_waiting_s` gibi düzleştirilmiş sütunlardır, ölçülemeyen değer boş hücredir |
+| `summary.json` / `summary.csv` | Senaryo × controller için ortalama, standart sapma, min, maks, başarılı koşu sayısı ve `fixed_time`'a göre aynı seed'le eşleştirilmiş, yöne duyarlı iyileşme yüzdesi |
+| `experiment_notes.md` | Komutlar, parametreler, ortam, talep tutarlılığı, sonuç tabloları, araç/insan bekleme farkı ve sınırlamalar |
+| `group.json` | Grubun oluşturulma zamanı ve çağrı geçmişi |
+
+Testler:
+
+```bash
+.venv/bin/python -m unittest tests.test_b02_simulation tests.test_b03_traci tests.test_b04_scenarios tests.test_b05_controllers tests.test_b06_emergency tests.test_b07_metrics -v
+```
+
 ## Geliştirme sınırı
 
-B06 ambulans öncelik katmanını ve buna özel metrikleri kapsar. Nihai deney ve
-metrik altyapısı (B07), Sude'nin sorumluluğundaki RL ortamı, ödül fonksiyonu
-ve DQN eğitimi ile backend/frontend bu aşamada uygulanmamıştır.
+B07 metrik ve deney kayıt altyapısını kapsar. Sude'nin sorumluluğundaki RL
+ortamı, ödül fonksiyonu ve DQN eğitimi, nihai akademik karşılaştırma ile
+backend/frontend bu aşamada uygulanmamıştır.

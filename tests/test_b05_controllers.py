@@ -132,6 +132,8 @@ class SumoControllerTests(unittest.TestCase):
         fixed = run_controlled(settings, 150, FixedTimeController()).to_dict()
         for key in ("controller", "controller_parameters", "request_statuses"):
             program.pop(key), fixed.pop(key)
+        for result in (program, fixed):
+            result["report"]["run"].pop("wall_clock_s")  # machine timing, not behaviour
         self.assertEqual(program, fixed)
 
     def test_density_based_respects_safety_sequence(self) -> None:

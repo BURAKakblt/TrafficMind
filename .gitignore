@@ -67,3 +67,4 @@ Thumbs.db
 *.swp
 *.swo
 simulation/scenarios/generated/
+experiments/results/

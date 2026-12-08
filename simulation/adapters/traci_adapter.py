@@ -240,7 +240,8 @@ class SumoSimulation:
             active_vehicles=len(vehicles),
             vehicles=vehicles,
             intersection=intersection,
-            pending_vehicles=len(conn.simulation.getPendingVehicles()),
+            pending_vehicles=len(pending := tuple(conn.simulation.getPendingVehicles())),
+            pending_vehicle_ids=pending,
         )
 
     # -- internals ---------------------------------------------------------

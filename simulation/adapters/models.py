@@ -54,6 +54,10 @@ class VehicleState(SerializableMixin):
     approach: str | None
     # Distance of the vehicle front from the start of its lane.
     lane_position_m: float = 0.0
+    # Actual minus planned departure (insertion delay), from SUMO.
+    depart_delay_s: float | None = None
+    # CO2 emitted during the last step, in mg/s (SUMO's unit).
+    co2_mg_s: float | None = None
 
 
 @dataclass(frozen=True)
@@ -143,3 +147,4 @@ class SimulationSnapshot(SerializableMixin):
     # Vehicles whose depart time has passed but that SUMO could not insert
     # yet because the entry lane is full.
     pending_vehicles: int = 0
+    pending_vehicle_ids: tuple[str, ...] = ()

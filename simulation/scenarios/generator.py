@@ -197,6 +197,17 @@ def materialize(scenario: ScenarioDefinition, output_dir: Path | None = None) ->
     return ScenarioFiles(scenario.scenario_id, fingerprint, config_path, route_path, by_type, by_approach, planned)
 
 
+def planned_demand(scenario: ScenarioDefinition) -> list[Any]:
+    """The scenario's vehicles as :class:`PlannedVehicle` for the metrics."""
+
+    from simulation.metrics.collector import PlannedVehicle
+
+    return [
+        PlannedVehicle(v.vehicle_id, v.depart_s, scenario.passengers.for_vehicle_type(v.vehicle_type))
+        for v in generate_vehicles(scenario)
+    ]
+
+
 def build_settings(
     scenario: ScenarioDefinition,
     output_dir: Path | None = None,
