@@ -106,6 +106,30 @@ dosyaları kavşağın kaynak tasarım girdileridir; `basic_intersection.net.xml
 `total_waiting_person_seconds` değerini JSON olarak yazdırır. `--seed` aynı
 tohumla aynı araç akışlarının yeniden üretilmesini sağlar.
 
+## B03 TraCI ve simülasyon kontrolü
+
+`simulation.adapters.SumoSimulation` SUMO yaşam döngüsünü (başlatma, adım,
+durum, sıfırlama, kapatma) yönetir ve JSON'a çevrilebilir `SimulationSnapshot`
+döndürür. Trafik ışığı değişiklikleri yalnızca
+`simulation.controllers.signal_controller.SafeSignalController` üzerinden talep
+edilir; minimum yeşil, sarı ve all-red geçişleri ile ağdaki `foes` matrisine
+dayalı çakışma kontrolü bu katmanda zorunludur.
+
+```python
+from simulation.adapters import SimulationSettings, SumoSimulation
+
+with SumoSimulation(SimulationSettings(seed=42)) as sim:
+    sim.start()
+    sim.step(15)
+    sim.request_phase("east-west-green")
+    print(sim.step(10).to_json(indent=2))
+```
+
+```bash
+.venv/bin/python -m simulation.run_traci_demo --duration 60 --seed 42
+.venv/bin/python -m unittest tests.test_b02_simulation tests.test_b03_traci -v
+```
+
 ## Mimari ilkeleri
 
 - SUMO entegrasyonu `simulation` altında, HTTP sınırı `backend` altında tutulur.
