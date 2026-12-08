@@ -1,5 +1,6 @@
 import { Badge } from "../components/common/Badge";
 import { Card } from "../components/common/Card";
+import { Icon } from "../components/common/Icon";
 import type { Catalog } from "../hooks/useCatalog";
 import { formatParam, unavailableText } from "../utils/controllers";
 
@@ -35,14 +36,14 @@ const ALGORITHMS: { id: string; title: string; focus: string; text: string }[] =
     focus: "İnsan odaklı RL",
     text:
       "Aynı DQN yapısı, human_centric_v1 gözlemine eklenen 8 yolcu özelliğiyle araçtaki kişi sayısını görür. " +
-      "Amaç araç sayısını değil, kavşakta bekleyen insanların toplam süresini azaltmaktır.",
+      "Tasarım hedefi, araç sayısını değil kavşakta bekleyen insanların toplam süresini azaltmaktır; bu hedefe ulaşılıp ulaşılmadığı model eğitildikten sonra deneylerle ölçülecektir.",
   },
 ];
 
 const TECHNOLOGIES = [
   ["Simülasyon", "Eclipse SUMO 1.29, TraCI, sumolib"],
   ["Backend", "Python 3.12, FastAPI, Uvicorn, Pydantic, WebSocket"],
-  ["Analiz", "NumPy, Pandas; B07 metrik ve çoklu seed deney sistemi"],
+  ["Analiz", "NumPy, Pandas; metrik hesaplama ve çoklu seed deney sistemi"],
   ["Frontend", "React, TypeScript, Vite, Recharts, CSS; SVG kavşak çizimi"],
   ["Test", "Pytest, FastAPI TestClient"],
 ];
@@ -58,6 +59,15 @@ const ASSUMPTIONS = [
   "Sarı (4 s) ve tüm yönler kırmızı (2 s) güvenlik aralıkları ile çakışma kuralları her algoritma için zorunludur.",
 ];
 
+const ARCHITECTURE: { title: string; text: string }[] = [
+  { title: "SUMO", text: "Kavşak ağı, araç hareketi ve emisyon tahmini" },
+  { title: "TraCI adaptörü", text: "Gözlem, sinyal güvenlik katmanı (sarı, tüm kırmızı, çakışma kuralları)" },
+  { title: "Kontrol algoritmaları", text: "Fixed-Time, Density-Based; DQN modları için hazır arayüz" },
+  { title: "Metrik ve deney sistemi", text: "İnsan merkezli metrikler, çoklu seed deneyleri ve istatistik" },
+  { title: "FastAPI", text: "REST uç noktaları ve canlı WebSocket akışı (saniyede en fazla 10 kare)" },
+  { title: "React arayüzü", text: "Canlı kavşak, kontrol paneli, grafikler ve deney karşılaştırmaları" },
+];
+
 const LIMITATIONS = [
   "Aynı anda tek simülasyon çalışır; kimlik doğrulama yoktur, sistem yerel kullanım içindir.",
   "Canlı akış saniyede en fazla 10 kare gönderir; yüksek hızlarda aradaki adımlar akışta görünmez ama metriklere dahildir.",
@@ -70,7 +80,7 @@ export function AboutPage({ catalog }: { catalog: Catalog }) {
   const controllers = catalog.controllers.data ?? [];
   return (
     <div className="page page--about">
-      <Card title="TrafficMind'in amacı">
+      <Card title="Projenin amacı" className="about-hero">
         <p className="lead">
           TrafficMind, trafik ışıklarını yalnızca araç sayısına göre değil, <strong>araçların içindeki insan sayısına</strong> ve
           insanların <strong>toplam bekleme süresine</strong> göre değerlendiren bir akıllı trafik yönetimi projesidir. SUMO ile
@@ -79,28 +89,33 @@ export function AboutPage({ catalog }: { catalog: Catalog }) {
         </p>
       </Card>
 
-      <div className="two-col">
-        <Card title="İnsan merkezli yaklaşım">
-          <p>
-            40 yolculu bir otobüsün 30 saniye beklemesi 1 200 kişi·saniye, tek kişilik bir otomobilin aynı beklemesi 30 kişi·saniye kayıptır.
-            Araç odaklı yöntemler ikisini eşit sayar; TrafficMind ise birincil ölçüt olarak <strong>insan beklemesini</strong> kullanır:
-          </p>
-          <pre className="code">toplam insan beklemesi = Σ araçlar (yolcu sayısı × birikimli bekleme)</pre>
-          <p>
-            Bunun yanında adalet (P95 ve maksimum bekleme), kuyruk, geçiş, giriş gecikmesi ve ambulans önceliği birlikte izlenir; böylece bir
-            yöntemin insan beklemesini azaltırken tek bir yönü aşırı bekletmesi veya araçları ağa almaması gizlenmez.
-          </p>
-        </Card>
-        <Card title="Kullanılan teknolojiler">
-          <dl className="tech-list">
-            {TECHNOLOGIES.map(([k, v]) => (
-              <div key={k}><dt>{k}</dt><dd>{v}</dd></div>
-            ))}
-          </dl>
-        </Card>
-      </div>
+      <Card title="Araç odaklı ve insan odaklı yönetim">
+        <div className="compare">
+          <div className="compare__col">
+            <div className="compare__head"><Icon name="car" /> Araç odaklı</div>
+            <ul className="bullets">
+              <li>Her aracı eşit sayar: 40 yolculu otobüs ile tek kişilik otomobil aynı ağırlıktadır.</li>
+              <li>Ölçüt: kuyruktaki araç sayısı ve araç başına bekleme.</li>
+              <li>Örnek: 30 s bekleyen otobüs ve otomobil, iki araç × 30 s = 60 araç·saniye.</li>
+            </ul>
+          </div>
+          <div className="compare__col compare__col--human">
+            <div className="compare__head"><Icon name="users" /> İnsan odaklı (TrafficMind)</div>
+            <ul className="bullets">
+              <li>Bekleyen her aracı içindeki kişi sayısıyla ağırlıklandırır.</li>
+              <li>Ölçüt: toplam ve kişi başına insan beklemesi.</li>
+              <li>Aynı örnek: 40 × 30 + 1 × 30 = 1 230 kişi·saniye; otobüsü bekletmenin gerçek maliyeti görünür.</li>
+            </ul>
+          </div>
+        </div>
+        <pre className="code">toplam insan beklemesi = Σ araçlar (yolcu sayısı × birikimli bekleme)</pre>
+        <p className="muted">
+          Adalet (P95 ve maksimum bekleme), kuyruk, geçiş, giriş gecikmesi ve ambulans önceliği de birlikte izlenir; böylece insan
+          beklemesini azaltırken tek bir yönü aşırı bekleten veya araçları ağa almayan bir yöntem gizlenmez.
+        </p>
+      </Card>
 
-      <Card title="Dört kontrol algoritması" subtitle="Kullanılabilirlik durumu backend'den (GET /api/controllers) canlı okunur.">
+      <Card title="Dört kontrol algoritması" subtitle="Kullanılabilirlik durumu backend'den canlı okunur.">
         <div className="algo-grid">
           {ALGORITHMS.map((a) => {
             const info = controllers.find((c) => c.controller_id === a.id);
@@ -108,11 +123,13 @@ export function AboutPage({ catalog }: { catalog: Catalog }) {
               <article key={a.id} className={`algo ${info && !info.available ? "is-unavailable" : ""}`}>
                 <header className="algo__head">
                   <h3>{a.title}</h3>
-                  {info ? (info.available ? <Badge tone="ok">Kullanılabilir</Badge> : <Badge tone="muted">Henüz kullanılamaz</Badge>) : <Badge tone="muted">Bilinmiyor</Badge>}
+                  {info ? (info.available ? <Badge tone="ok">Kullanılabilir</Badge> : <Badge tone="muted"><Icon name="lock" size={12} /> Henüz kullanılamaz</Badge>) : <Badge tone="muted">Bilinmiyor</Badge>}
                 </header>
                 <div className="algo__focus">{a.focus}</div>
                 <p>{a.text}</p>
-                {info && !info.available && <p className="algo__reason">{unavailableText(info)}</p>}
+                {info && !info.available && (
+                  <p className="algo__reason">{unavailableText(info)} Bu nedenle henüz performans sonucu yoktur.</p>
+                )}
                 {info && Object.keys(info.parameters).length > 0 && (
                   <div className="param-list">
                     {Object.entries(info.parameters).map(([k, v]) => (
@@ -132,10 +149,30 @@ export function AboutPage({ catalog }: { catalog: Catalog }) {
       </Card>
 
       <div className="two-col">
+        <Card title="Kullanılan teknolojiler">
+          <dl className="tech-list">
+            {TECHNOLOGIES.map(([k, v]) => (
+              <div key={k}><dt>{k}</dt><dd>{v}</dd></div>
+            ))}
+          </dl>
+        </Card>
+        <Card title="Sistem mimarisi" subtitle="Veri, simülasyondan arayüze bu katmanlardan geçer">
+          <ol className="arch">
+            {ARCHITECTURE.map((layer) => (
+              <li key={layer.title} className="arch__item">
+                <strong>{layer.title}</strong>
+                <span>{layer.text}</span>
+              </li>
+            ))}
+          </ol>
+        </Card>
+      </div>
+
+      <div className="two-col">
         <Card title="Simülasyon varsayımları">
           <ul className="bullets">{ASSUMPTIONS.map((t) => <li key={t}>{t}</li>)}</ul>
         </Card>
-        <Card title="Sınırlamalar">
+        <Card title="Bilinen sınırlamalar">
           <ul className="bullets">{LIMITATIONS.map((t) => <li key={t}>{t}</li>)}</ul>
         </Card>
       </div>

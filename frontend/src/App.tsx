@@ -25,7 +25,7 @@ export function App() {
         {route === "about" && <AboutPage catalog={catalog} />}
       </main>
       <footer className="app-footer">
-        TrafficMind · B10 kontrol merkezi · veriler SUMO simülasyonundan ve kayıtlı deneylerden gelir
+        TrafficMind · Veriler SUMO simülasyonundan ve kayıtlı deneylerden gelir
       </footer>
     </div>
   );

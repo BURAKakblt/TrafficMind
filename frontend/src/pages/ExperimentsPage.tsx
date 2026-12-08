@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { AlgorithmComparison } from "../components/experiments/AlgorithmComparison";
+import { ComparisonCharts } from "../components/experiments/ComparisonCharts";
 import { ExperimentFilters, type FilterValues } from "../components/experiments/ExperimentFilters";
 import { FailedRuns } from "../components/experiments/FailedRuns";
 import { GroupOverview } from "../components/experiments/GroupOverview";
@@ -7,6 +8,8 @@ import { PairedComparison } from "../components/experiments/PairedComparison";
 import { PriorityComparison } from "../components/experiments/PriorityComparison";
 import { RunsTable } from "../components/experiments/RunsTable";
 import { Card } from "../components/common/Card";
+import { CopyButton } from "../components/common/CopyButton";
+import { Icon } from "../components/common/Icon";
 import { EmptyState, ErrorMessage, Loading } from "../components/common/States";
 import { useApiResource } from "../hooks/useApiResource";
 import type { Catalog } from "../hooks/useCatalog";
@@ -67,16 +70,19 @@ export function ExperimentsPage({ catalog }: { catalog: Catalog }) {
         <Card title="Deney sonuçları">
           <EmptyState title="Henüz kayıtlı deney yok">
             <p>
-              Backend'in sonuç klasöründe (<code>experiments/results/</code>) deney grubu bulunamadı. Bu ekran yalnızca B07 deney
-              altyapısının kaydettiği gerçek sonuçları gösterir; örnek veya tahmini sonuç üretmez.
+              Sonuç klasöründe (<code>experiments/results/</code>) deney grubu bulunamadı. Bu ekran yalnızca deney sisteminin
+              kaydettiği gerçek sonuçları gösterir; örnek veya tahmini sonuç üretmez.
             </p>
-            <p>Proje kök dizininde deneyleri çalıştırın, ardından sayfayı yenileyin:</p>
-            <pre className="code">{RUN_COMMAND}</pre>
+            <p>Deneyleri proje kök dizininde çalıştırın, ardından listeyi yenileyin:</p>
+            <div className="code-block">
+              <pre className="code">{RUN_COMMAND}</pre>
+              <CopyButton text={RUN_COMMAND.replace(/\\\n\s*/g, "")} label="Komutu kopyala" />
+            </div>
             <p className="muted small">
               Ambulans önceliği karşılaştırması için <code>--scenarios ambulance_emergency --ambulance-priority both</code> ekleyin.
-              Farklı bir sonuç klasörü için backend'i <code>TRAFFICMIND_RESULTS_ROOT</code> ile başlatın.
+              Farklı bir sonuç klasörü için backend'i <code>TRAFFICMIND_RESULTS_ROOT</code> ortam değişkeniyle başlatın.
             </p>
-            <button type="button" className="btn" onClick={groups.reload}>Yenile</button>
+            <button type="button" className="btn" onClick={groups.reload}><Icon name="refresh" /> Yenile</button>
           </EmptyState>
         </Card>
       </div>
@@ -88,15 +94,15 @@ export function ExperimentsPage({ catalog }: { catalog: Catalog }) {
 
   return (
     <div className="page">
-      <Card title="Deney sonuçları" subtitle="B07 deney kayıtları, B09 API'si üzerinden (salt okunur)"
-        actions={<button type="button" className="btn btn--ghost btn--sm" onClick={() => { groups.reload(); detail.reload(); summary.reload(); }}>Yenile</button>}>
+      <Card title="Deney sonuçları" subtitle="Kayıtlı deney gruplarının çoklu seed karşılaştırması (salt okunur)" className="filters-card"
+        actions={<button type="button" className="btn btn--ghost btn--sm" onClick={() => { groups.reload(); detail.reload(); summary.reload(); }}><Icon name="refresh" /> Yenile</button>}>
         {groups.data && (
           <ExperimentFilters groups={groups.data} group={group} values={filters} onChange={setFilters}
             scenarioTitle={scenarioTitle} controllerName={controllerName} />
         )}
       </Card>
 
-      {group && <GroupOverview group={group} summary={summaryBody} />}
+      {group && <GroupOverview group={group} summary={summaryBody} controllerName={controllerName} />}
       <ErrorMessage error={detail.error || summary.error} onRetry={() => { detail.reload(); summary.reload(); }} />
       {(detail.loading || summary.loading) && <Loading label="Sonuçlar yükleniyor…" />}
 
@@ -110,6 +116,7 @@ export function ExperimentsPage({ catalog }: { catalog: Catalog }) {
             <h2 className="section-title">
               {scenarioTitle(scenarioId)} <span className="muted">· {scenarioId}</span>
             </h2>
+            <ComparisonCharts rows={summaryBody.groups.filter((g) => g.scenario_id === scenarioId && g.n_success > 0)} controllerName={controllerName} />
             <AlgorithmComparison rows={summaryBody.groups.filter((g) => g.scenario_id === scenarioId && g.n_success > 0)} controllerName={controllerName} />
             <PairedComparison rows={summaryBody.paired.filter((p) => p.scenario_id === scenarioId)} reference={summaryBody.reference_controller} controllerName={controllerName} />
             {detail.data && (

@@ -1,8 +1,17 @@
+import { Bar, BarChart, CartesianGrid, Legend, Tooltip, XAxis, YAxis } from "recharts";
 import type { ExperimentRecord } from "../../types/api";
 import { fmtNumber, fmtPct } from "../../utils/format";
 import { changePct, recordMean } from "../../utils/experiments";
 import { Card } from "../common/Card";
+import { ChartFrame } from "../common/ChartFrame";
+import { COLORS, axisLabel, axisProps, gridProps, legendProps, tooltipProps } from "../common/chartTheme";
 import { EmptyState } from "../common/States";
+
+const CHART_METRICS = [
+  { path: "emergency.total_ambulance_waiting_s", title: "Toplam ambulans beklemesi", unit: "s" },
+  { path: "emergency.mean_ambulance_crossing_s", title: "Ortalama ambulans geçiş süresi", unit: "s" },
+  { path: "waiting.mean_person_waiting_s", title: "Ortalama insan beklemesi (tüm trafik)", unit: "s/kişi" },
+];
 
 const METRICS: { path: string; label: string; unit: string }[] = [
   { path: "emergency.total_ambulance_waiting_s", label: "Toplam ambulans beklemesi", unit: "s" },
@@ -53,6 +62,32 @@ export function PriorityComparison({ records, controllerName }: Props) {
             Değişim = (açık − kapalı) / |kapalı| × 100; bu tabloda işaret çevrilmez, negatif değer öncelik açıkken metriğin <em>düştüğünü</em> gösterir.
             Ambulans görülmeyen koşularda ambulans süreleri “—” olur.
           </p>
+          <div className="priority-charts">
+            {CHART_METRICS.map((m) => {
+              const data = blocks.map((b) => ({
+                name: b.title.split(" · ")[0],
+                off: recordMean(b.off, m.path).mean,
+                on: recordMean(b.on, m.path).mean,
+              }));
+              return (
+                <div key={m.path} className="priority-chart">
+                  <div className="priority-chart__title">{m.title}</div>
+                  <ChartFrame height={190}>
+                    <BarChart data={data} margin={{ top: 6, right: 6, bottom: 0, left: 0 }}>
+                      <CartesianGrid {...gridProps} />
+                      <XAxis {...axisProps} dataKey="name" interval={0} tick={{ ...axisProps.tick, fontSize: 10.5 }} />
+                      <YAxis {...axisProps} width={48} label={axisLabel(m.unit)} />
+                      <Tooltip {...tooltipProps} cursor={{ fill: "rgba(45,212,191,0.08)" }}
+                        formatter={(v: unknown) => `${fmtNumber(typeof v === "number" ? v : null, 1)} ${m.unit}`} />
+                      <Legend {...legendProps} />
+                      <Bar dataKey="off" name="Öncelik kapalı" fill={COLORS.neutral} radius={[3, 3, 0, 0]} isAnimationActive={false} maxBarSize={44} />
+                      <Bar dataKey="on" name="Öncelik açık" fill={COLORS.person} radius={[3, 3, 0, 0]} isAnimationActive={false} maxBarSize={44} />
+                    </BarChart>
+                  </ChartFrame>
+                </div>
+              );
+            })}
+          </div>
           {blocks.map((block) => (
             <div key={block.key} className="paired-block">
               <div className="paired-block__title">{block.title}</div>

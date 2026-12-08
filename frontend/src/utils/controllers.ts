@@ -26,3 +26,11 @@ export function formatParam(value: unknown): string {
   if (typeof value === "object") return JSON.stringify(value);
   return String(value);
 }
+
+/** One-line version of unavailableText for compact cards (full text goes in the tooltip). */
+export function unavailableShort(controller: ControllerInfo): string | null {
+  if (controller.available) return null;
+  return (controller.unavailable_reason ?? "").startsWith("not implemented yet")
+    ? "Eğitilmiş model henüz kayıtlı değil"
+    : "Şu anda kullanılamıyor";
+}

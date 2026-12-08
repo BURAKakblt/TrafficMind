@@ -30,6 +30,12 @@ function tone(value: number | null): string {
   return value > 0 ? "text-good" : "text-bad";
 }
 
+/** Improvement with a direction symbol so the meaning does not rely on colour alone. */
+function Improvement({ value }: { value: number | null }) {
+  const symbol = value === null || Math.abs(value) < 0.05 ? "" : value > 0 ? "▲ " : "▼ ";
+  return <>{symbol}{fmtPct(value)}</>;
+}
+
 /** Seed-paired improvement vs the reference controller (summary.paired). */
 export function PairedComparison({ rows, reference, controllerName }: Props) {
   const blocks = new Map<string, PairedRow[]>();
@@ -42,7 +48,7 @@ export function PairedComparison({ rows, reference, controllerName }: Props) {
   return (
     <Card title={`${controllerName(reference)} referansına göre değişim`} subtitle="Aynı seed'lerle eşleştirilmiş karşılaştırma">
       <div className="explain">
-        <strong>Yüzdeler nasıl okunur?</strong> Değişim = (algoritma − referans) / |referans| × 100. Tabloda bu değişim
+        <strong>Yüzdeler nasıl okunur?</strong> <span className="text-good">▲ pozitif = referanstan daha iyi</span>, <span className="text-bad">▼ negatif = daha kötü</span>. Değişim = (algoritma − referans) / |referans| × 100. Tabloda bu değişim
         <em> iyileşme</em> olarak gösterilir: bekleme, kuyruk, gecikme ve CO₂ gibi düşük olması iyi metriklerde işaret ters çevrilir;
         geçen araç/yolcu gibi yüksek olması iyi metriklerde aynen kalır. Böylece <span className="text-good">pozitif değer her zaman
         referanstan daha iyi</span>, <span className="text-bad">negatif değer daha kötü</span> demektir. Eşleştirme yalnızca aynı senaryo,
@@ -76,13 +82,13 @@ export function PairedComparison({ rows, reference, controllerName }: Props) {
                   <tbody>
                     {SHOWN.map((metric) => items.find((r) => r.metric === metric)).filter((r): r is PairedRow => Boolean(r)).map((row) => (
                       <tr key={row.metric}>
-                        <td>{metricLabel(row.metric)} <span className="muted small">({row.direction === "lower_is_better" ? "düşük iyi" : "yüksek iyi"})</span></td>
-                        <td className={`num cell-strong ${tone(row.mean_improvement_pct)}`}>{fmtPct(row.mean_improvement_pct)}</td>
+                        <td className={row.metric.includes("person") || row.metric.includes("passengers") ? "cell-human" : ""}>{metricLabel(row.metric)} <span className="muted small">({row.direction === "lower_is_better" ? "düşük iyi" : "yüksek iyi"})</span></td>
+                        <td className={`num cell-strong ${tone(row.mean_improvement_pct)}`}><Improvement value={row.mean_improvement_pct} /></td>
                         <td className="num">{row.std_improvement_pct === null ? "—" : fmtPct(row.std_improvement_pct, 1, false)}</td>
                         <td className="num">{row.better} / {row.worse} / {row.ties}</td>
                         {seeds.map((s) => {
                           const v = row.improvement_pct_by_seed[s] ?? null;
-                          return <td key={s} className={`num ${tone(v)}`}>{fmtPct(v)}</td>;
+                          return <td key={s} className={`num ${tone(v)}`}><Improvement value={v} /></td>;
                         })}
                       </tr>
                     ))}

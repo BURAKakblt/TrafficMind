@@ -1,10 +1,28 @@
-import { memo } from "react";
+import { memo, useMemo } from "react";
 import type { NetworkGeometry } from "../../../types/api";
 import { toPath, type Transform } from "../../../utils/geometry";
 
 interface Props {
   network: NetworkGeometry;
   t: Transform;
+  /** Lane arrows are only drawn when they are large enough to read. */
+  showArrows: boolean;
+}
+
+/** Arrow distance upstream of the stop line (m). */
+const ARROW_OFFSET_M = 9;
+
+/**
+ * Pavement arrow in local coordinates: drawn pointing "up" (−y = direction of
+ * travel), about 4.4 m long, then rotated by the lane heading.  The turns come
+ * from the real signal links of that lane (SignalHead.turn).
+ */
+function arrowPath(turns: Set<string>): string {
+  const parts = ["M0 2.2 V0"];
+  if (turns.has("s")) parts.push("M0 0 V-2.2 M-0.7 -1.3 L0 -2.2 L0.7 -1.3");
+  if (turns.has("r")) parts.push("M0 0.4 Q0 -0.7 1.2 -0.7 M0.7 -1.3 L1.4 -0.7 L0.7 -0.1");
+  if (turns.has("l")) parts.push("M0 0.4 Q0 -0.7 -1.2 -0.7 M-0.7 -1.3 L-1.4 -0.7 L-0.7 -0.1");
+  return parts.join(" ");
 }
 
 /**
@@ -12,8 +30,15 @@ interface Props {
  * width along its real shape.  A slightly wider dark under-stroke per edge
  * plus lanes drawn 0.16 m narrower leaves thin gaps that read as lane lines.
  */
-export const NetworkLayer = memo(function NetworkLayer({ network, t }: Props) {
+export const NetworkLayer = memo(function NetworkLayer({ network, t, showArrows }: Props) {
   const center = network.junctions.find((j) => j.type === "traffic_light");
+  const turnsByLane = useMemo(() => {
+    const map = new Map<string, Set<string>>();
+    for (const s of network.traffic_lights[0]?.signals ?? []) {
+      map.set(s.from_lane, (map.get(s.from_lane) ?? new Set()).add(s.turn));
+    }
+    return map;
+  }, [network]);
   return (
     <g className="net">
       {network.junctions
@@ -72,6 +97,28 @@ export const NetworkLayer = memo(function NetworkLayer({ network, t }: Props) {
             );
           }),
         )}
+
+      {showArrows &&
+        network.edges
+          .filter((e) => e.role === "approach")
+          .flatMap((edge) =>
+            edge.lanes.map((lane) => {
+              const turns = turnsByLane.get(lane.id);
+              if (!turns || lane.shape.length < 2) return null;
+              const [x, y] = lane.shape[lane.shape.length - 1];
+              const rad = (lane.heading_deg * Math.PI) / 180;
+              const ax = x - Math.sin(rad) * ARROW_OFFSET_M;
+              const ay = y - Math.cos(rad) * ARROW_OFFSET_M;
+              return (
+                <path
+                  key={`arrow-${lane.id}`}
+                  d={arrowPath(turns)}
+                  transform={`translate(${t.x(ax).toFixed(2)} ${t.y(ay).toFixed(2)}) rotate(${lane.heading_deg})`}
+                  className="net__arrow"
+                />
+              );
+            }),
+          )}
 
       {center && <circle cx={t.x(center.x)} cy={t.y(center.y)} r={0.9} className="net__center" />}
     </g>

@@ -3,6 +3,7 @@ import type { LiveSimulation } from "../hooks/useLiveSimulation";
 import { AmbulanceStatus } from "../components/live/AmbulanceStatus";
 import { ControlPanel } from "../components/live/controls/ControlPanel";
 import { IntersectionView } from "../components/live/intersection/IntersectionView";
+import { KpiStrip } from "../components/live/KpiStrip";
 import { LiveCharts } from "../components/live/LiveCharts";
 import { LiveMetrics } from "../components/live/LiveMetrics";
 import { SignalStatus } from "../components/live/SignalStatus";
@@ -25,35 +26,26 @@ export function LivePage({ catalog, live, connected }: Props) {
 
   return (
     <div className="page page--live">
+      <KpiStrip frame={frame} report={live.report} />
+
       <div className="live-layout">
-        <div className="live-layout__main">
-          <Card
-            title="Canlı kavşak"
-            subtitle={
-              config
-                ? `${scenarioTitle ?? config.scenario_id} · ${controllerName(catalog.controllers.data ?? undefined, config.controller_id)} · seed ${config.seed}${frame ? ` · t = ${fmtClock(frame.time_s)}` : ""}`
-                : "Gerçek SUMO ağ geometrisi (GET /api/network)"
-            }
-            className="intersection-card"
-          >
-            {catalog.network.error ? (
-              <ErrorMessage error={catalog.network.error} onRetry={catalog.network.reload} />
-            ) : catalog.network.data ? (
-              <IntersectionView network={catalog.network.data} current={live.current} previous={live.previous} running={running} />
-            ) : (
-              <Loading label="Kavşak geometrisi yükleniyor…" />
-            )}
-          </Card>
-          <div className="live-status-row">
-            <SignalStatus signal={frame?.signal ?? null} network={catalog.network.data} />
-            <AmbulanceStatus
-              ambulances={frame?.ambulances ?? []}
-              priorityVehicle={frame?.priority_vehicle ?? null}
-              priorityEnabled={config?.ambulance_priority ?? null}
-              report={live.report}
-            />
-          </div>
-        </div>
+        <Card
+          title="Canlı kavşak"
+          subtitle={
+            config
+              ? `${scenarioTitle ?? config.scenario_id} · ${controllerName(catalog.controllers.data ?? undefined, config.controller_id)} · seed ${config.seed}${frame ? ` · t = ${fmtClock(frame.time_s)}` : ""}`
+              : "SUMO ağının gerçek geometrisi"
+          }
+          className="intersection-card"
+        >
+          {catalog.network.error ? (
+            <ErrorMessage error={catalog.network.error} onRetry={catalog.network.reload} />
+          ) : catalog.network.data ? (
+            <IntersectionView network={catalog.network.data} current={live.current} previous={live.previous} running={running} />
+          ) : (
+            <Loading label="Kavşak geometrisi yükleniyor…" />
+          )}
+        </Card>
         <aside className="live-layout__side">
           {Boolean(catalog.scenarios.error || catalog.controllers.error) && (
             <ErrorMessage error={catalog.scenarios.error || catalog.controllers.error}
@@ -68,8 +60,19 @@ export function LivePage({ catalog, live, connected }: Props) {
           />
         </aside>
       </div>
-      <LiveMetrics frame={frame} report={live.report} reportFinal={live.reportFinal} />
+
+      <div className="live-status-row">
+        <SignalStatus signal={frame?.signal ?? null} network={catalog.network.data} />
+        <AmbulanceStatus
+          ambulances={frame?.ambulances ?? []}
+          priorityVehicle={frame?.priority_vehicle ?? null}
+          priorityEnabled={config?.ambulance_priority ?? null}
+          report={live.report}
+        />
+      </div>
+
       <LiveCharts series={live.series} means={live.means} frame={frame} />
+      <LiveMetrics frame={frame} report={live.report} reportFinal={live.reportFinal} />
     </div>
   );
 }

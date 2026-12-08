@@ -127,8 +127,22 @@ SUMO:  metre, x doğu, y kuzey (yukarı)
 SVG:   ekranX = x − min_x,   ekranY = max_y − y      (1 SVG birimi = 1 m)
 ```
 
-- **Ölçekleme:** `viewBox` ile yapılır. "Kavşak" ±60 m, "Yaklaşımlar"
-  ±130 m, "Tüm ağ" 400 × 400 m gösterir.
+- **Ölçekleme:** `viewBox` ile yapılır. Görüş alanı, kabın en-boy oranına
+  göre (ResizeObserver) genişletilir; böylece boş kenar kalmaz. "Kavşak"
+  dikeyde ±34 m, "Yaklaşımlar" (varsayılan) ±72 m gösterir. "Tüm ağ" ise
+  400 × 400 m ağın tamamını sığdırır.
+- **Ekran sabit boyutlar:** `mpp` (metre / CSS piksel) hesaplanır. Etiketler,
+  ölçek çubuğu, pusula, sinyal başları ve ambulans halkası bu değerle
+  ölçeklenir, böylece her yakınlaştırmada okunur kalır. Araç gövdeleri
+  ölçeklenmez, her zaman gerçek boyuttadır; bu yüzden kuyruktaki araçlar
+  çakışmış görünmez.
+- **Dönüş okları:** Giriş şeritlerinde durma çizgisinin 9 m gerisine çizilir.
+  Hangi şeritten hangi dönüşe gidildiği gerçek sinyal bağlantılarından
+  (`SignalHead.turn`) okunur. Oklar çok küçüleceği için "Tüm ağ"
+  görünümünde gizlenir.
+- **Tam ekran:** Kavşak kartı Fullscreen API ile tam ekran yapılabilir. Aynı
+  bileşen bağlı kaldığı için canlı akış kesilmez. Tarayıcı izin vermezse
+  uyarı gösterilir.
 - **Şeritler:** Her şerit gerçek `shape` çoklu çizgisi boyunca gerçek
   `width_m` genişliğinde çizilir. Şeritler 0,16 m dar çizildiği için alttaki
   açık renkli katman şerit çizgisi olarak görünür.
@@ -136,9 +150,14 @@ SVG:   ekranX = x − min_x,   ekranY = max_y − y      (1 SVG birimi = 1 m)
   `internal_lanes`, durma çizgileri ise giriş şeritlerinin sonundan, yöne dik
   olarak çizilir.
 - **Işıklar:** Her `traffic_lights[].signals[]` bağlantısı için durma
-  çizgisinin 1,8 m gerisine bir ışık konur. Aynı şeridi paylaşan bağlantılar
-  yan yana dizilir. Renk, canlı `signal.state[link_index]` karakteridir:
-  `G`/`g` yeşil, `y` sarı, `r` kırmızı.
+  çizgisinin hemen önüne, kavşak ağzına bir ışık konur. Böylece kuyruktaki
+  araçlar ışıkları örtmez.
+  - **Yerleşim:** Aynı şeridi paylaşan bağlantılar şerit genişliği içinde,
+    sağ dönüş sağda olacak şekilde yan yana dizilir.
+  - **Boyut:** Yarıçap yaklaşık 5 ekran pikselidir ve şerit diliminden
+    taşmayacak şekilde sınırlandırılır.
+  - **Renk:** Canlı `signal.state[link_index]` karakterinden gelir: `G`/`g`
+    yeşil, `y` sarı, `r` kırmızı.
 - **Araçlar:** SUMO `VAR_POSITION` ön tampondur. Araç, önü orijinde ve
   yukarıyı (−y) gösterecek şekilde çizilir, ardından
   `rotate(heading_deg)` uygulanır. SUMO açısı 0° kuzey ve saat yönündedir;
@@ -154,13 +173,60 @@ SVG:   ekranX = x − min_x,   ekranY = max_y − y      (1 SVG birimi = 1 m)
   yumuşatılmaz. Simülasyon `running` değilse animasyon döngüsü durur ve
   araçlar son gerçek konumlarında kalır.
 
+## Tasarım sistemi
+
+- **Renkler:** `styles/theme.css` içindeki CSS değişkenleri tek kaynaktır.
+
+  | Kullanım | Renk |
+  |---|---|
+  | Zemin | #0B1120 |
+  | Panel | #111C2D |
+  | Metrik kartı | #172338 |
+  | Kenarlık | #263449 |
+  | Ana metin | #F1F5F9 |
+  | İkincil metin | #94A3B8 |
+  | Ana vurgu ve araç verileri | #3B82F6 |
+  | İnsan odaklı metrikler | #2DD4BF |
+  | Başarı ve yeşil ışık | #22C55E |
+  | Uyarı ve sarı ışık | #FBBF24 |
+  | Hata ve kırmızı ışık | #EF4444 |
+
+  Grafikler aynı renkleri `components/common/chartTheme.ts` üzerinden
+  kullanır.
+- **Biçim:** Kart köşe yuvarlaklığı 12 px, iç boşluk 16 px, ince kenarlık.
+  Gradient, parlama veya dekoratif animasyon yoktur.
+- **Yazı tipi ve ikonlar:** Sistem sans-serif yığını kullanılır (Türkçe
+  karakterler sorunsuz). İkonlar kütüphanesiz satır içi SVG'dir
+  (`components/common/Icon.tsx`).
+- **Yerleşim:**
+  - **Masaüstü:** Üst çubuk yapışkandır (marka · sekmeler · bağlantı
+    durumu). Canlı sayfa yukarıdan aşağıya şöyle sıralanır: 6 KPI kartı,
+    %70 kavşak / %30 kontrol paneli, trafik ışığı ve ambulans kartları,
+    grafikler ve ayrıntılı metrikler. 1440×900'de KPI'lar, kavşak ve
+    kontroller ilk ekrana sığar.
+  - **Daha küçük ekranlar:** 1100 px altında bileşenler alt alta dizilir,
+    820 px altında tek sütuna geçilir. Hiçbir genişlikte yatay taşma yoktur.
+- **Ortak bileşenler:** `Kpi`, `Collapsible` (kapalıyken içerik bağlı
+  kalır, değerler kaybolmaz), `Modal` (Esc ile kapanır, odak geri döner),
+  `ChartCard` (aynı canlı grafiği büyük pencerede açar), `CopyButton`.
+
 ## Ekranlar ve bileşenler
 
 **Canlı Simülasyon**
 
 - `IntersectionView`: Kavşak görünümü (`NetworkLayer`, `SignalLayer`,
   `VehicleLayer`).
-- `ControlPanel`:
+- `KpiStrip`: Altı temel metrik kartı. İnsan odaklı metrikler turkuaz,
+  kapsam (anlık/birikimli) her kartta yazılı.
+- `ControlPanel`: Sırasıyla durum, süre ve ilerleme, ikonlu komutlar,
+  senaryo, kompakt algoritma kartları, oynatma hızı, ambulans önceliği ve
+  "Gelişmiş ayarlar" gelir.
+  - **Algoritma kartları:** Pasif olanlarda kilit ikonu ve kısa açıklama
+    gösterilir.
+  - **Gelişmiş ayarlar:** Seed, süre, yoğunluk ve yolcu sayılarını içerir.
+    Seçili algoritmanın backend'den gelen parametreleri de burada
+    düzenlenebilir; yalnızca varsayılandan farklı olanlar
+    `controller_params` olarak gönderilir.
   - **Senaryo:** Seçilince seed, süre, yoğunluk ve yolcu varsayılanları
     `GET /api/scenarios/{id}`'den doldurulur.
   - **Diğer ayarlar:** Oynatma hızı, algoritma kartları, seed, süre,
@@ -181,7 +247,8 @@ SVG:   ekranX = x − min_x,   ekranY = max_y − y      (1 SVG birimi = 1 m)
     ambulans beklemesi ve tahmini CO₂.
 
   `null` değerler "—" olarak gösterilir, asla 0 olarak gösterilmez.
-- `LiveCharts`:
+- `LiveCharts`: Önce ortalama bekleme ve kavşak geçişleri gelir.
+  Farklı birimler ayrı eksenlerde gösterilir ve her grafik büyütülebilir.
   - **Zaman serileri:** Birikimli bekleme (araç·s, kişi·s), ortalama bekleme
     (rapordan), anlık bekleyen araç ve insan, kavşaktan geçen araç ve yolcu,
     ambulans sayısı ve öncelik durumu.
@@ -196,6 +263,9 @@ SVG:   ekranX = x − min_x,   ekranY = max_y − y      (1 SVG birimi = 1 m)
   sorgu parametresi olarak gider. Referans algoritma seçilebilir (varsayılan
   `fixed_time`).
 - `GroupOverview`: Koşu sayıları, seed'ler ve talep tutarlılığı.
+- `ComparisonCharts`: İnsan beklemesi (öne çıkarılmış), araç beklemesi,
+  P95/maksimum, geçişler ve kuyruk için ortalama ± standart sapma hata
+  çubuklu grafikler.
 - `AlgorithmComparison`: Ortalama ± standart sapma (n−1), hata çubuklu
   bekleme grafiği; P95, maksimum, kuyruk, geçiş ve CO₂.
 - `PairedComparison`: Referansa göre seed eşleştirmeli iyileşme yüzdesi,

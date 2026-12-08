@@ -24,14 +24,34 @@ export interface FormValues {
   speed: number;
   ambulancePriority: boolean;
   passengers: { car: string; bus: string; ambulance: string };
+  /** Controller parameters as text, keyed like ControllerInfo.parameters. */
+  controllerParams: Record<string, string>;
 }
 
-export type FormErrors = Partial<Record<"seed" | "duration" | "density" | "car" | "bus" | "ambulance", string>>;
+export type FormErrors = Partial<Record<"seed" | "duration" | "density" | "car" | "bus" | "ambulance", string>> & {
+  params?: Record<string, string>;
+};
+
+type ParamDefaults = ControllerInfo["parameters"];
+
+export function paramText(value: unknown): string {
+  if (value === null || value === undefined) return "";
+  if (Array.isArray(value)) return value.join(", ");
+  return String(value);
+}
+
+function defaultParams(defaults: ParamDefaults | undefined): Record<string, string> {
+  return Object.fromEntries(Object.entries(defaults ?? {}).map(([k, v]) => [k, paramText(v)]));
+}
 
 const DEFAULT_PASSENGERS = { car: "1", bus: "40", ambulance: "2" };
 
-function fromConfig(config: SimulationConfig, speed: number): FormValues {
+function fromConfig(config: SimulationConfig, speed: number, defaults: ParamDefaults | undefined): FormValues {
+  const resolved = Object.fromEntries(
+    Object.keys(defaults ?? {}).map((k) => [k, paramText(config.controller_params[k] ?? defaults?.[k])]),
+  );
   return {
+    controllerParams: resolved,
     scenarioId: config.scenario_id,
     controllerId: config.controller_id,
     seed: String(config.seed),
@@ -52,7 +72,39 @@ function parseNumber(text: string): number | null {
   return text.trim() === "" || Number.isNaN(value) ? null : value;
 }
 
-export function validate(values: FormValues): { errors: FormErrors; request: SimulationStartRequest | null } {
+/**
+ * Only parameters changed from their backend default are sent; the backend
+ * (create_controller) remains the authority on valid values.
+ */
+function parseParams(
+  values: Record<string, string>,
+  defaults: ParamDefaults | undefined,
+): { params: Record<string, number | string>; errors: Record<string, string> } {
+  const params: Record<string, number | string> = {};
+  const errors: Record<string, string> = {};
+  for (const [key, def] of Object.entries(defaults ?? {})) {
+    const text = (values[key] ?? "").trim();
+    if (text === paramText(def)) continue;
+    if (Array.isArray(def)) {
+      const parts = text.split(",").map((p) => Number(p.trim().replace(",", ".")));
+      if (!text || parts.some((n) => Number.isNaN(n) || n <= 0)) errors[key] = "Virgülle ayrılmış pozitif sayılar girin.";
+      else params[key] = parts.join(",");
+    } else if (typeof def === "number" || def === null) {
+      if (!text && def === null) continue;
+      const n = Number(text.replace(",", "."));
+      if (!text || Number.isNaN(n)) errors[key] = "Sayı girin.";
+      else params[key] = n;
+    } else {
+      params[key] = text;
+    }
+  }
+  return { params, errors };
+}
+
+export function validate(
+  values: FormValues,
+  paramDefaults?: ParamDefaults,
+): { errors: FormErrors; request: SimulationStartRequest | null } {
   const errors: FormErrors = {};
   const seed = parseNumber(values.seed);
   if (seed === null || !Number.isInteger(seed) || seed < 0) errors.seed = "0 veya daha büyük bir tam sayı girin.";
@@ -74,6 +126,8 @@ export function validate(values: FormValues): { errors: FormErrors; request: Sim
       passengers[key] = value;
     }
   }
+  const parsed = parseParams(values.controllerParams, paramDefaults);
+  if (Object.keys(parsed.errors).length > 0) errors.params = parsed.errors;
   if (Object.keys(errors).length > 0 || !values.scenarioId || !values.controllerId) return { errors, request: null };
   return {
     errors,
@@ -86,6 +140,7 @@ export function validate(values: FormValues): { errors: FormErrors; request: Sim
       speed: values.speed,
       ambulance_priority: values.ambulancePriority,
       passengers: passengers as PassengerAssumptions,
+      controller_params: parsed.params,
     },
   };
 }
@@ -105,7 +160,9 @@ export function useSimulationForm(
     speed: 5,
     ambulancePriority: false,
     passengers: DEFAULT_PASSENGERS,
+    controllerParams: {},
   });
+  const paramDefaults = controllers?.find((c) => c.controller_id === values.controllerId)?.parameters;
 
   // First scenario / first available controller once the catalogs load.
   useEffect(() => {
@@ -149,10 +206,19 @@ export function useSimulationForm(
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [values.scenarioId]);
 
+  // Parameter defaults of the selected controller (reset on controller change).
+  useEffect(() => {
+    if (activeConfig) return;
+    setValues((v) => ({ ...v, controllerParams: defaultParams(paramDefaults) }));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [values.controllerId, controllers]);
+
   // While a run is active, mirror its real configuration.
   useEffect(() => {
-    if (activeConfig) setValues((v) => fromConfig(activeConfig, activeSpeed ?? v.speed));
-  }, [activeConfig, activeSpeed]);
+    if (!activeConfig) return;
+    const defaults = controllers?.find((c) => c.controller_id === activeConfig.controller_id)?.parameters;
+    setValues((v) => fromConfig(activeConfig, activeSpeed ?? v.speed, defaults));
+  }, [activeConfig, activeSpeed, controllers]);
 
   const update = useCallback(<K extends keyof FormValues>(key: K, value: FormValues[K]) => {
     setValues((v) => ({ ...v, [key]: value }));
@@ -161,6 +227,13 @@ export function useSimulationForm(
     setValues((v) => ({ ...v, passengers: { ...v.passengers, [key]: value } }));
   }, []);
 
-  const validation = useMemo(() => validate(values), [values]);
-  return { values, update, updatePassenger, ...validation };
+  const updateParam = useCallback((key: string, value: string) => {
+    setValues((v) => ({ ...v, controllerParams: { ...v.controllerParams, [key]: value } }));
+  }, []);
+  const resetParams = useCallback(() => {
+    setValues((v) => ({ ...v, controllerParams: defaultParams(paramDefaults) }));
+  }, [paramDefaults]);
+
+  const validation = useMemo(() => validate(values, paramDefaults), [values, paramDefaults]);
+  return { values, update, updatePassenger, updateParam, resetParams, paramDefaults, ...validation };
 }

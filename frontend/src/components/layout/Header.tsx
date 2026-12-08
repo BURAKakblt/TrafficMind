@@ -19,22 +19,22 @@ interface Props {
 export function Header({ route, health, socket }: Props) {
   const api =
     health.reachable === null ? (
-      <Badge tone="muted" dot>API kontrol ediliyor</Badge>
+      <Badge tone="muted" dot>API: kontrol ediliyor</Badge>
     ) : health.reachable ? (
-      <Badge tone="ok" dot>API bağlı</Badge>
+      <Badge tone="ok" dot>API: bağlı</Badge>
     ) : (
-      <Badge tone="danger" dot>API'ye ulaşılamıyor</Badge>
+      <Badge tone="danger" dot>API: ulaşılamıyor</Badge>
     );
 
   const live =
     socket.state === "open" ? (
-      <Badge tone="ok" dot>Canlı akış bağlı</Badge>
+      <Badge tone="ok" dot>Canlı akış: bağlı</Badge>
     ) : socket.state === "reconnecting" ? (
-      <Badge tone="warn" dot>Yeniden bağlanıyor{socket.attempt > 0 ? ` (deneme ${socket.attempt})` : ""}</Badge>
+      <Badge tone="warn" dot>Canlı akış: yeniden bağlanıyor{socket.attempt > 0 ? ` (${socket.attempt})` : ""}</Badge>
     ) : socket.state === "connecting" ? (
-      <Badge tone="muted" dot>Canlı akış bağlanıyor</Badge>
+      <Badge tone="muted" dot>Canlı akış: bağlanıyor</Badge>
     ) : (
-      <Badge tone="danger" dot>Canlı akış kapalı</Badge>
+      <Badge tone="danger" dot>Canlı akış: kapalı</Badge>
     );
 
   return (
@@ -49,7 +49,7 @@ export function Header({ route, health, socket }: Props) {
           </svg>
           <span>
             <span className="brand__name">TrafficMind</span>
-            <span className="brand__tag">İnsan merkezli akıllı trafik kontrol merkezi</span>
+            <span className="brand__tag">İnsan merkezli trafik kontrol merkezi</span>
           </span>
         </a>
         <nav className="nav" aria-label="Ana bölümler">
@@ -60,7 +60,8 @@ export function Header({ route, health, socket }: Props) {
             </a>
           ))}
         </nav>
-        <div className="conn" title={`Backend: ${API_BASE_URL}${health.health?.sumo_version ? ` · ${health.health.sumo_version}` : ""}`}>
+        <div className="conn" role="status" aria-live="polite"
+          title={`Backend: ${API_BASE_URL}${health.health?.sumo_version ? ` · ${health.health.sumo_version}` : ""}`}>
           {api}
           {live}
           {socket.state === "reconnecting" && (

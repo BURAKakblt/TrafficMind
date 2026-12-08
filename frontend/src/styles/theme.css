@@ -1,35 +1,46 @@
-/* Design tokens: navy / dark grey surfaces, blue + turquoise accents. */
+/*
+ * Design tokens. Every colour in the app comes from here (charts mirror
+ * them in components/common/chartTheme.ts).
+ */
 :root {
   color-scheme: dark;
-  --bg: #0a1222;
-  --bg-elev: #0e1729;
-  --surface: #121c30;
-  --surface-2: #17233a;
-  --surface-3: #1d2b45;
-  --border: #22304a;
-  --border-strong: #2f4163;
 
-  --text: #e6edf7;
-  --text-2: #b4c2d8;
-  --muted: #7d8ca6;
+  /* Surfaces */
+  --bg: #0b1120;          /* page */
+  --surface: #111c2d;     /* panels / cards */
+  --surface-2: #172338;   /* metric cards, rows */
+  --surface-3: #1e2b42;   /* hover, pressed, chips */
+  --bg-elev: #0d1626;     /* inputs, code */
+  --border: #263449;
+  --border-strong: #34445e;
 
-  --blue: #4f8ff7;
-  --blue-strong: #3b7cf0;
-  --teal: #2dd4bf;
-  --amber: #f5b83d;
-  --red: #f0525f;
-  --green: #34d399;
+  /* Text */
+  --text: #f1f5f9;
+  --text-2: #cbd5e1;
+  --muted: #94a3b8;
+
+  /* Accents and status */
+  --blue: #3b82f6;        /* primary accent, vehicle data */
+  --blue-strong: #2563eb;
+  --teal: #2dd4bf;        /* human-centred metrics */
+  --green: #22c55e;       /* success, green light */
+  --amber: #fbbf24;       /* warning, yellow light */
+  --red: #ef4444;         /* error, red light */
   --violet: #a78bfa;
 
-  --good: #34d399;
+  --good: var(--green);
   --bad: #f87171;
 
-  --radius: 10px;
-  --radius-sm: 6px;
-  --shadow: 0 1px 0 rgba(255, 255, 255, 0.02) inset, 0 8px 24px rgba(0, 0, 0, 0.25);
+  /* Shape and rhythm */
+  --radius: 12px;
+  --radius-sm: 8px;
+  --radius-xs: 6px;
+  --gap: 16px;
+  --pad: 16px;
+  --header-h: 60px;
 
-  --font: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
-  --mono: "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+  --font: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
 }
 
 *,
@@ -47,14 +58,12 @@ body {
   font-size: 14px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 body {
-  background:
-    radial-gradient(1200px 500px at 15% -10%, rgba(79, 143, 247, 0.08), transparent 60%),
-    radial-gradient(900px 400px at 95% 0%, rgba(45, 212, 191, 0.05), transparent 60%),
-    var(--bg);
   min-height: 100vh;
+  overflow-x: hidden;
 }
 
 h1, h2, h3 {
@@ -63,17 +72,9 @@ h1, h2, h3 {
   letter-spacing: -0.01em;
 }
 
-p {
-  margin: 0 0 0.75em;
-}
-
-p:last-child {
-  margin-bottom: 0;
-}
-
-a {
-  color: var(--blue);
-}
+p { margin: 0 0 0.75em; }
+p:last-child { margin-bottom: 0; }
+a { color: var(--blue); }
 
 code,
 .mono {
@@ -93,10 +94,16 @@ code {
   outline-offset: 2px;
 }
 
+.icon { flex-shrink: 0; display: inline-block; vertical-align: middle; }
 .muted { color: var(--muted); }
 .small { font-size: 12px; }
 .block { display: block; }
 .text-good { color: var(--good); }
 .text-bad { color: var(--bad); }
 .text-danger { color: var(--bad); }
-.lead { font-size: 15px; color: var(--text-2); max-width: 80ch; }
+.text-human { color: var(--teal); }
+.lead { font-size: 15px; color: var(--text-2); max-width: 85ch; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}

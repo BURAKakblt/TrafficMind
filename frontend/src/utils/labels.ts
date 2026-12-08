@@ -94,3 +94,13 @@ export function metricUnit(path: string): string {
 export function metricDigits(path: string): number {
   return METRIC_INFO[path]?.digits ?? 1;
 }
+
+/**
+ * Backend scenario texts may mention internal development stages
+ * ("… B06'da eklenecektir"); those clauses are dropped for display.
+ */
+export function cleanDescription(text: string | undefined): string {
+  if (!text) return "";
+  const parts = text.split(/(?<=[.;])\s+/).filter((part) => !/\bB\d{2}\b/.test(part));
+  return parts.join(" ").replace(/;\s*$/, ".").trim();
+}
