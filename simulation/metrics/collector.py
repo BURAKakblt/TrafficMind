@@ -21,6 +21,7 @@ used for the separate "max consecutive waiting" value.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from math import isfinite
 from typing import Any, Iterable, Mapping, Sequence
 
 from simulation.adapters.models import SimulationSnapshot
@@ -54,8 +55,9 @@ class MetricsConfig:
     waiting_threshold_s: float = DEFAULT_WAITING_THRESHOLD_S
 
     def __post_init__(self) -> None:
-        if not self.waiting_threshold_s > 0:
-            raise ValueError(f"waiting_threshold_s must be > 0: {self.waiting_threshold_s}")
+        if (isinstance(self.waiting_threshold_s, bool) or not isfinite(self.waiting_threshold_s)
+                or self.waiting_threshold_s <= 0):
+            raise ValueError(f"waiting_threshold_s must be finite and > 0: {self.waiting_threshold_s}")
 
 
 @dataclass(frozen=True)
@@ -74,6 +76,7 @@ class RunningTotals:
     # Among vehicles currently in the network / among all vehicles seen.
     max_active_vehicle_waiting_s: float | None
     max_vehicle_waiting_s: float | None
+    excess_waiting_integral_s2: float = 0.0
 
 
 @dataclass(frozen=True)
@@ -131,6 +134,7 @@ class MetricsCollector:
         # for per-interval differences (e.g. RL reward signals).
         self._vehicle_wait_total = 0.0
         self._person_wait_total = 0.0
+        self._excess_waiting_integral = 0.0
         self._inserted_delay_total = 0.0
         self._blocked_person_s: float | None = 0.0 if self._planned is not None else None
 
@@ -157,6 +161,8 @@ class MetricsCollector:
                     track.waiting_s += dt
                     self._vehicle_wait_total += dt
                     self._person_wait_total += dt * track.passengers
+                    if track.waiting_s > self.config.waiting_threshold_s:
+                        self._excess_waiting_integral += dt * (track.waiting_s - self.config.waiting_threshold_s)
                 if self._co2_g is not None:
                     if vehicle.co2_mg_s is None:
                         self._co2_g = None  # one missing value makes the total unknown
@@ -178,9 +184,12 @@ class MetricsCollector:
         self._last_dt = dt
         self._blocked_vehicle_s += len(snapshot.pending_vehicle_ids) * dt
         if self._blocked_person_s is not None and self._planned is not None:
-            self._blocked_person_s += dt * sum(
-                self._planned[i].passengers for i in snapshot.pending_vehicle_ids if i in self._planned
-            )
+            try:
+                passengers = sum(self._planned[i].passengers for i in snapshot.pending_vehicle_ids)
+            except KeyError:
+                self._blocked_person_s = None
+            else:
+                self._blocked_person_s += dt * passengers
         self._max_blocked = max(self._max_blocked, len(snapshot.pending_vehicle_ids))
 
         total_queue = 0
@@ -219,6 +228,7 @@ class MetricsCollector:
             blocked_person_seconds=self._blocked_person_s,
             max_active_vehicle_waiting_s=max(active_waits) if active_waits else None,
             max_vehicle_waiting_s=max((t.waiting_s for t in self._tracks.values()), default=None),
+            excess_waiting_integral_s2=self._excess_waiting_integral,
         )
 
     # -- report -------------------------------------------------------------

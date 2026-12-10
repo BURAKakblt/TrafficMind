@@ -11,6 +11,7 @@ from simulation.environment.actions import (
     InvalidActionPolicy,
 )
 from simulation.environment.env import EnvConfig, StepMetadata, StepResult, TrafficSignalEnv
+from simulation.environment.fairness import FairnessConfig
 from simulation.environment.observation import (
     HUMAN_CENTRIC_V1,
     PROFILES,
@@ -27,6 +28,7 @@ __all__ = [
     "Action",
     "ActionSpace",
     "EnvConfig",
+    "FairnessConfig",
     "HUMAN_CENTRIC_V1",
     "InvalidActionError",
     "InvalidActionPolicy",

@@ -35,7 +35,7 @@ Python ve NumPy tamsayıları kabul edilir. Boolean değerler, kesirli değerler
 
 ## Ödül arayüzü ve kullanım
 
-Kurucuya `reward_fn=...` ile `RewardSignals -> float` imzalı bir fonksiyon verilir. Fonksiyon her başarılı adımda bir kez çağrılır. Sonlu bir sayı döndürmelidir. Ham sinyaller ayrıca `info["reward_signals"]` sözlüğünde bulunur.
+Kurucuya `reward_fn=...` ile `RewardSignals` alan bir fonksiyon verilir. Fonksiyon her başarılı adımda bir kez çağrılır ve sonlu bir sayı veya `RewardBreakdown` döndürür. İkinci durumda Gymnasium ödülü sayı olarak, bileşenleri `info["reward_components"]` altında verir. Ham sinyaller `info["reward_signals"]` sözlüğünde bulunur. [Ödül tasarımı](reward_design.md)
 
 Aşağıdaki sıfır ödül yalnızca ortamı çalıştırmak için kullanılan bir örnektir.
 

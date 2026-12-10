@@ -11,6 +11,7 @@ import gymnasium as gym
 import numpy as np
 from numpy.typing import NDArray
 
+from reinforcement_learning.rewards import RewardBreakdown
 from simulation.environment import (
     EnvConfig,
     InvalidActionPolicy,
@@ -19,7 +20,7 @@ from simulation.environment import (
 )
 from simulation.metrics.report import MetricsReport
 
-RewardFunction = Callable[[RewardSignals], float]
+RewardFunction = Callable[[RewardSignals], float | RewardBreakdown]
 
 
 class TrafficMindGymEnv(gym.Env[NDArray[np.float32], int]):
@@ -41,6 +42,9 @@ class TrafficMindGymEnv(gym.Env[NDArray[np.float32], int]):
         if not callable(reward_fn):
             raise TypeError("reward_fn must be callable")
         self._environment = TrafficSignalEnv(config)
+        reward_profile = getattr(reward_fn, "observation_profile", None)
+        if reward_profile is not None and reward_profile != self._environment.schema.profile:
+            raise ValueError(f"reward_fn requires observation profile {reward_profile!r}")
         self._reward_fn = reward_fn
         self.observation_space = gym.spaces.Box(
             low=0.0, high=1.0, shape=(self._environment.schema.size,), dtype=np.float32
@@ -78,12 +82,16 @@ class TrafficMindGymEnv(gym.Env[NDArray[np.float32], int]):
         parsed, _ = self._environment.action_space.parse(action, InvalidActionPolicy.RAISE)
         try:
             result = self._environment.step(int(parsed))
-            reward = float(self._reward_fn(result.signals))
+            reward_result = self._reward_fn(result.signals)
+            breakdown = reward_result if isinstance(reward_result, RewardBreakdown) else None
+            reward = float(breakdown.reward if breakdown is not None else reward_result)
             if not math.isfinite(reward):
                 raise ValueError(f"reward_fn must return a finite reward; got {reward!r}")
             info = result.info.to_dict()
             info["decision_time_s"] = result.info.time_s - result.signals.interval_s
             info["reward_signals"] = result.signals.to_dict()
+            if breakdown is not None:
+                info["reward_components"] = breakdown.to_dict()
             if result.terminated or result.truncated:
                 info["metrics"] = self.get_metrics().to_dict()
             observation = np.asarray(result.observation.normalized, dtype=np.float32)

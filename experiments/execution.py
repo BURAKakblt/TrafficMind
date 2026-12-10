@@ -63,7 +63,11 @@ def execute(spec: ExperimentSpec) -> dict[str, Any]:
         "metrics_config": {"waiting_threshold_s": spec.waiting_threshold_s},
         "demand_fingerprint": files.fingerprint,
         "route_file_sha256": _sha256(files.route_path),
-        "control": {"green_switches": metrics.green_switches, "request_statuses": metrics.request_statuses},
+        "control": {
+            "green_switches": metrics.green_switches,
+            "request_statuses": metrics.request_statuses,
+            "fairness_interventions": metrics.fairness_interventions,
+        },
         "metrics": metrics.report,
     }
 

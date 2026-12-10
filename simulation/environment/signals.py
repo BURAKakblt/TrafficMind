@@ -12,6 +12,7 @@ from dataclasses import dataclass
 
 from simulation.adapters.models import SerializableMixin, SimulationSnapshot
 from simulation.metrics.collector import RunningTotals
+from simulation.metrics.definitions import DEFAULT_WAITING_THRESHOLD_S
 
 
 @dataclass(frozen=True)
@@ -46,6 +47,9 @@ class RewardSignals(SerializableMixin):
     emergency_priority_active: bool
     emergency_vehicle: str | None
     emergency_override: bool
+    # Integral of excess accumulated waiting while stopped (vehicle·s²).
+    excess_waiting_integral_delta_s2: float = 0.0
+    waiting_threshold_s: float = DEFAULT_WAITING_THRESHOLD_S
 
 
 def reward_signals(
@@ -57,6 +61,7 @@ def reward_signals(
     green_switches: int,
     emergency_vehicle: str | None,
     emergency_override: bool,
+    waiting_threshold_s: float = DEFAULT_WAITING_THRESHOLD_S,
 ) -> RewardSignals:
     approaches = snapshot.intersection.approaches
     throughput = snapshot.intersection.throughput
@@ -86,4 +91,8 @@ def reward_signals(
         emergency_priority_active=emergency_vehicle is not None,
         emergency_vehicle=emergency_vehicle,
         emergency_override=emergency_override,
+        excess_waiting_integral_delta_s2=round(
+            after.excess_waiting_integral_s2 - before.excess_waiting_integral_s2, 6
+        ),
+        waiting_threshold_s=waiting_threshold_s,
     )

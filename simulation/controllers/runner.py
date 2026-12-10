@@ -16,7 +16,7 @@ from typing import Sequence
 
 from simulation.adapters.models import PhaseKind, SerializableMixin, SimulationSnapshot
 from simulation.adapters.traci_adapter import SimulationSettings, SumoSimulation
-from simulation.controllers.base import ControlContext, StepContext, TrafficController
+from simulation.controllers.base import ControlContext, FairnessIntervention, StepContext, TrafficController
 from simulation.controllers.emergency import EmergencyPriority, EmergencyPriorityConfig, PriorityAwareController
 from simulation.metrics.collector import MetricsCollector, MetricsConfig, MetricsReport, PlannedVehicle
 
@@ -61,6 +61,7 @@ class RunMetrics(SerializableMixin):
     # Full B07 metric report (MetricsReport.to_dict()); the fields above are
     # derived from it and kept for backward compatibility.
     report: dict | None = None
+    fairness_interventions: list[dict] = field(default_factory=list)
 
 
 class ControlledSession:
@@ -91,6 +92,7 @@ class ControlledSession:
         self.metrics_config = metrics_config or MetricsConfig()
         self.statuses: Counter[str] = Counter()
         self.switches = 0
+        self.fairness_interventions: list[FairnessIntervention] = []
         self.sim: SumoSimulation | None = None
         self.snapshot: SimulationSnapshot | None = None
         self.collector: MetricsCollector | None = None
@@ -104,6 +106,7 @@ class ControlledSession:
     def start(self) -> SimulationSnapshot:
         if self.sim is not None:
             raise RuntimeError("session already started")
+        self.fairness_interventions.clear()
         self._started = time.perf_counter()
         self.sim = SumoSimulation(self.settings)
         try:
@@ -136,6 +139,8 @@ class ControlledSession:
             decision = self.controller.decide(snapshot.intersection, snapshot.time_s)
             if decision.phase is not None:
                 self.statuses[sim.request_phase(decision.phase).status.value] += 1
+            if decision.fairness_intervention is not None:
+                self.fairness_interventions.append(decision.fairness_intervention)
         else:
             self.tracker.update(snapshot.intersection, snapshot.time_s)
         previous_time = snapshot.time_s
@@ -233,4 +238,5 @@ def run_controlled(
         ambulance_priority=session.priority_on,
         emergency=emergency_data,
         report=report.to_dict(),
+        fairness_interventions=[event.to_dict() for event in session.fairness_interventions],
     )

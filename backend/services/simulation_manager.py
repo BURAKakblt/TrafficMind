@@ -299,6 +299,7 @@ class SimulationManager:
     def _advance(self) -> None:
         session = self._session
         assert session is not None and self._config is not None
+        intervention_count = len(session.fairness_interventions)
         try:
             snapshot = session.step()
         except Exception as exc:
@@ -307,6 +308,8 @@ class SimulationManager:
             self._set(state=SimulationState.ERROR, error=f"{type(exc).__name__}: {exc}", finished_at=_now())
             self._emit(MessageType.ERROR, ErrorPayload(status=self.status(), message=str(exc)))
             return
+        if len(session.fairness_interventions) > intervention_count:
+            log.info("fairness intervention %s", session.fairness_interventions[-1].to_json())
         self._set(time_s=snapshot.time_s, step=snapshot.step)
         if snapshot.time_s >= self._config.duration_s - 1e-9:
             self._finish(SimulationState.COMPLETED)
