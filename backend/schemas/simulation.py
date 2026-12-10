@@ -170,6 +170,8 @@ class SimulationFrame(BaseModel):
     throughput: ThroughputFrame
     instant: InstantMetrics
     cumulative: CumulativeMetrics
+    policy_decision: dict[str, Any] | None = None
+    fairness_interventions: int = 0
 
 
 class MetricsResponse(BaseModel):

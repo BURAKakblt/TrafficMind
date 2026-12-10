@@ -36,7 +36,7 @@ const ALGORITHMS: { id: string; title: string; focus: string; text: string }[] =
     focus: "İnsan odaklı RL",
     text:
       "Aynı DQN yapısı, human_centric_v1 gözlemine eklenen 8 yolcu özelliğiyle araçtaki kişi sayısını görür. " +
-      "Tasarım hedefi, araç sayısını değil kavşakta bekleyen insanların toplam süresini azaltmaktır; bu hedefe ulaşılıp ulaşılmadığı model eğitildikten sonra deneylerle ölçülecektir.",
+      "Ödül, araçlardaki kişilerin ağ içindeki ve girişteki beklemesini ağırlıklandırır. Araç beklemesinin uç değerleri ayrı izlenir.",
   },
 ];
 
@@ -62,7 +62,7 @@ const ASSUMPTIONS = [
 const ARCHITECTURE: { title: string; text: string }[] = [
   { title: "SUMO", text: "Kavşak ağı, araç hareketi ve emisyon tahmini" },
   { title: "TraCI adaptörü", text: "Gözlem, sinyal güvenlik katmanı (sarı, tüm kırmızı, çakışma kuralları)" },
-  { title: "Kontrol algoritmaları", text: "Fixed-Time, Density-Based; DQN modları için hazır arayüz" },
+  { title: "Kontrol algoritmaları", text: "Fixed-Time, Density-Based ve CPU üzerinde iki DQN modeli" },
   { title: "Metrik ve deney sistemi", text: "İnsan merkezli metrikler, çoklu seed deneyleri ve istatistik" },
   { title: "FastAPI", text: "REST uç noktaları ve canlı WebSocket akışı (saniyede en fazla 10 kare)" },
   { title: "React arayüzü", text: "Canlı kavşak, kontrol paneli, grafikler ve deney karşılaştırmaları" },
@@ -71,7 +71,7 @@ const ARCHITECTURE: { title: string; text: string }[] = [
 const LIMITATIONS = [
   "Aynı anda tek simülasyon çalışır; kimlik doğrulama yoktur, sistem yerel kullanım içindir.",
   "Canlı akış saniyede en fazla 10 kare gönderir; yüksek hızlarda aradaki adımlar akışta görünmez ama metriklere dahildir.",
-  "DQN modları, eğitilmiş model backend'e kaydedilene kadar kullanılamaz.",
+  "DQN modları onaylı model dosyaları ve RL bağımlılıklarıyla açılır. Kullanılabilirlik, Canlı sayfasında backend üzerinden gösterilir.",
   "Arayüz deney sonuçlarını yalnızca okur; yeni deneyler komut satırından çalıştırılır.",
   "Az sayıda seed ile elde edilen farklar genel başarı kanıtı değildir.",
 ];

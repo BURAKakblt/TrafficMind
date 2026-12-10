@@ -2,6 +2,7 @@ import math
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from simulation.adapters.models import PhaseKind
 from simulation.controllers.emergency import EmergencyPriorityConfig
@@ -185,6 +186,12 @@ class RewardSignalTests(unittest.TestCase):
 
 class RegistryAndContractTests(unittest.TestCase):
     def test_dqn_modes_are_listed_but_unavailable(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp, patch(
+            "reinforcement_learning.agents.inference.MODELS_ROOT", Path(tmp) / "missing"
+        ):
+            self._assert_missing_package_catalog()
+
+    def _assert_missing_package_catalog(self) -> None:
         described = {d["controller_id"]: d for d in describe_controllers()}
         self.assertEqual(set(described), {"fixed_time", "density_based", "standard_dqn", "human_centric_dqn"})
         self.assertFalse(described["standard_dqn"]["available"])
@@ -204,7 +211,10 @@ class RegistryAndContractTests(unittest.TestCase):
             except Exception as exc:
                 return FAILED, {"type": type(exc).__name__, "message": str(exc), "traceback": None}
 
-        record = build_record(ExperimentSpec("balanced_traffic", "standard_dqn", 42, 60), "g", {}, in_process)
+        with tempfile.TemporaryDirectory() as tmp, patch(
+            "reinforcement_learning.agents.inference.MODELS_ROOT", Path(tmp) / "missing"
+        ):
+            record = build_record(ExperimentSpec("balanced_traffic", "standard_dqn", 610, 60), "g", {}, in_process)
         self.assertEqual((record["status"], record["error"]["type"]), (FAILED, "ControllerUnavailableError"))
         self.assertIsNone(record["metrics"])
 

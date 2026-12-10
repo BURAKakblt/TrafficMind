@@ -174,7 +174,12 @@ export function ControlPanel({ scenarios, controllers, status, connected, onStat
         <span className="field__label">Kontrol algoritması</span>
         {controllers ? (
           <ControllerPicker controllers={controllers} value={values.controllerId}
-            onChange={(id) => form.update("controllerId", id)} disabled={locked} />
+            onChange={(id) => {
+              form.update("controllerId", id);
+              if (controllers.some((entry) => entry.controller_id === id && entry.model)) {
+                form.update("ambulancePriority", true);
+              }
+            }} disabled={locked} />
         ) : (
           <p className="muted small">Algoritma listesi yükleniyor…</p>
         )}

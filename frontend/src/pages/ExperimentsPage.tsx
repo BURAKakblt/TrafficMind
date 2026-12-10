@@ -16,7 +16,7 @@ import type { Catalog } from "../hooks/useCatalog";
 import { api } from "../services/api";
 import type { ExperimentFilters as ApiFilters } from "../types/api";
 import { controllerName as nameOf } from "../utils/controllers";
-import { RUN_COMMAND, RUN_COMMAND_ONE_LINE } from "../utils/experiments";
+import { matchedComparisonGroups, RUN_COMMAND, RUN_COMMAND_ONE_LINE } from "../utils/experiments";
 
 const DEFAULT_REFERENCE = "fixed_time";
 
@@ -26,6 +26,7 @@ export function ExperimentsPage({ catalog }: { catalog: Catalog }) {
     groupId: "",
     scenarioId: "",
     controllerId: "",
+    seed: "",
     priority: "all",
     reference: DEFAULT_REFERENCE,
   });
@@ -43,9 +44,10 @@ export function ExperimentsPage({ catalog }: { catalog: Catalog }) {
     () => ({
       scenario_id: filters.scenarioId || null,
       controller_id: filters.controllerId || null,
+      seed: filters.seed === "" ? null : Number(filters.seed),
       ambulance_priority: filters.priority === "all" ? null : filters.priority === "on",
     }),
-    [filters.scenarioId, filters.controllerId, filters.priority],
+    [filters.scenarioId, filters.controllerId, filters.priority, filters.seed],
   );
   const filterKey = JSON.stringify(apiFilters);
 
@@ -111,19 +113,29 @@ export function ExperimentsPage({ catalog }: { catalog: Catalog }) {
       )}
 
       {summaryBody &&
-        scenarioIds.map((scenarioId) => (
+        scenarioIds.map((scenarioId) => {
+          const records = detail.data?.successful.filter((r) => r.scenario_id === scenarioId) ?? [];
+          const matched = matchedComparisonGroups(summaryBody.groups.filter((g) => g.scenario_id === scenarioId), records);
+          return (
           <section key={scenarioId} className="scenario-section">
             <h2 className="section-title">
               {scenarioTitle(scenarioId)} <span className="muted">· {scenarioId}</span>
             </h2>
-            <ComparisonCharts rows={summaryBody.groups.filter((g) => g.scenario_id === scenarioId && g.n_success > 0)} controllerName={controllerName} />
-            <AlgorithmComparison rows={summaryBody.groups.filter((g) => g.scenario_id === scenarioId && g.n_success > 0)} controllerName={controllerName} />
+            {matched.length > 0 ? matched.map((cohort) => <div className="scenario-section"
+              key={cohort.map((r) => `${r.controller_id}-${r.duration_s}-${r.ambulance_priority}`).join("|")}>
+              <p className="muted small">{cohort[0].duration_s} s · seed {cohort[0].seeds.join(", ")} · ambulans önceliği {cohort[0].ambulance_priority ? "açık" : "kapalı"}</p>
+              <ComparisonCharts rows={cohort} controllerName={controllerName} />
+              <AlgorithmComparison rows={cohort} controllerName={controllerName} />
+            </div>) : !detail.loading && <Card><EmptyState title="Ortak talep kümesi yok">
+              En az iki algoritmanın aynı seed, süre, ambulans ayarı ve doğrulanmış taleple tamamlandığı kayıtlar gerekir.
+            </EmptyState></Card>}
             <PairedComparison rows={summaryBody.paired.filter((p) => p.scenario_id === scenarioId)} reference={summaryBody.reference_controller} controllerName={controllerName} />
             {detail.data && (
               <PriorityComparison records={detail.data.successful.filter((r) => r.scenario_id === scenarioId)} controllerName={controllerName} />
             )}
           </section>
-        ))}
+          );
+        })}
 
       {detail.data && detail.data.successful.length > 0 && <RunsTable records={detail.data.successful} controllerName={controllerName} />}
       {detail.data && <FailedRuns records={detail.data.failed} controllerName={controllerName} />}

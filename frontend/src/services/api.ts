@@ -64,6 +64,7 @@ async function request<T>(path: string, options: RequestOptions = {}): Promise<T
 
 function filterQuery(filters: ExperimentFilters): Query {
   return {
+    seed: filters.seed,
     scenario_id: filters.scenario_id,
     controller_id: filters.controller_id,
     ambulance_priority: filters.ambulance_priority,

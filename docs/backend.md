@@ -236,6 +236,21 @@ dosyasıdır (ElementTree ile okunur ve önbelleklenir).
   alır.
 - **Deneyler:** API deney kayıtlarını yalnızca okur; yeni deney başlatma
   servisi yoktur (CLI kullanılır).
-- **DQN modları:** Model entegre edilene kadar `409 controller_unavailable`
-  döner. Sude'nin kaydı (`TRAFFICMIND_CONTROLLER_MODULES`) yapıldığında
-  endpoint'lerin değişmesi gerekmez.
+- **DQN modları:** Kart, ağırlık veya bağımlılık sorunlarında katalog
+  gerekçeyi bildirir ve başlatma `409 controller_unavailable` döndürür.
+  Klasik controller'lar model bağımlılığı olmadan çalışır.
+
+## S08 REST ve WebSocket alanları
+
+`/api/controllers` mevcut DQN paketlerinde kompakt `model` bilgisi döndürür.
+`/api/simulation/state` ve WebSocket v1 `frame` mesajlarına isteğe bağlı
+`policy_decision` ve koşu içi `fairness_interventions` eklendi. Model olayı
+karar zamanını, önerilen ve sinyale sunulan aksiyonu, karar anındaki fazı,
+hedefi, güvenli geçiş durumunu ve müdahalenin kaynağını taşır. Ambulans
+devraldığında öneri boştur. Güncel fiziksel sinyal durumu `signal` alanındadır.
+
+DQN başlatma isteğinde ambulans önceliği belirtilmezse eğitim ayarı olan
+açık kullanılır. Açıkça verilen değerler ve klasik controller varsayılanları
+korunur. Deney sonuçları ve özetleri `seed` sorgu parametresiyle filtrelenir.
+Yüzde farkına yalnız talep parmak izi ve rota özeti eşleşen çiftler girer.
+[Model yükleme](rl_integration.md)

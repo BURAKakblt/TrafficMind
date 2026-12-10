@@ -5,6 +5,8 @@ const PATHS = {
   pause: "M8 5v14M16 5v14",
   stop: "M6 6h12v12H6z",
   reset: "M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5",
+  plus: "M5 12h14M12 5v14",
+  minus: "M5 12h14",
   restart: "M20 12a8 8 0 1 1-2.4-5.7M20 4v4.5h-4.5M10 9v6l5-3z",
   lock: "M7 11V8a5 5 0 0 1 10 0v3M5.5 11h13v9h-13z",
   car: "M5 16V11l2-5h10l2 5v5M5 16h14M5 16v2h3v-2M16 16v2h3v-2M7.5 13h1M15.5 13h1",

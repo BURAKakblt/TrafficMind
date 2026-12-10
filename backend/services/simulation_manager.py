@@ -253,6 +253,7 @@ class SimulationManager:
         if self._state is not SimulationState.RUNNING:
             raise ConflictError(f"cannot pause in state {self._state.value}")
         self._set(state=SimulationState.PAUSED)
+        self._publish_frame(force=True)
         return self._emit_status("paused")
 
     def _cmd_resume(self) -> SimulationStatus:
@@ -398,6 +399,8 @@ class SimulationManager:
                 for a in intersection.ambulances
             ],
             priority_vehicle=priority_vehicle,
+            policy_decision=session.last_policy_decision.to_dict() if session.last_policy_decision else None,
+            fairness_interventions=len(session.fairness_interventions),
             throughput=ThroughputFrame(
                 crossed_vehicles=throughput.vehicles_total, crossed_passengers=throughput.passengers_total,
                 crossed_vehicles_by_approach=dict(throughput.vehicles_by_approach),

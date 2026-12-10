@@ -22,7 +22,7 @@ the controller registry, the experiment runner and (later) the API:
 from __future__ import annotations
 
 import json
-from dataclasses import asdict, dataclass, field, fields
+from dataclasses import asdict, dataclass, field, fields, replace
 from pathlib import Path
 from typing import Any, ClassVar, Protocol, Sequence
 
@@ -141,6 +141,7 @@ class LearnedPolicyController(TrafficController):
     controller_id = "learned_policy"
     # Subclasses pin the profile they were trained with (e.g. "standard_v1").
     expected_profile: ClassVar[str | None] = None
+    model_version: str | None = None
 
     def __init__(self, model: PolicyModel, card: ModelCard, decision_interval_s: float | None = None,
                  *, fairness: FairnessConfig | None = None) -> None:
@@ -201,8 +202,25 @@ class LearnedPolicyController(TrafficController):
         action = self.model.predict(vector)
         if not self.action_space.is_valid(action):
             raise InvalidActionError(f"model returned invalid action {action!r}")
-        return self.fairness.decide(Action(action), observation, now)
+        return replace(self.fairness.decide(Action(action), observation, now), proposed_action=action)
+
+    def public_model_details(self) -> dict:
+        training = self.card.training
+        hyper = training.get("hyperparameters", {})
+        return {
+            "algorithm": self.card.algorithm, "version": self.model_version,
+            "observation_profile": self.schema.profile, "observation_size": self.schema.size,
+            "action_schema": self.card.action_space_id, "decision_interval_s": self.decision_interval_s,
+            "device": training.get("device"), "network": hyper.get("net_arch"),
+            "training_seed": training.get("training_seed"), "checkpoint": training.get("steps"),
+            "training_budget": hyper.get("total_steps"), "reward": training.get("reward"),
+            "fairness": asdict(self.fairness.config), "soft_threshold_s": hyper.get("waiting_threshold_s"),
+        }
 
     def parameters(self) -> dict[str, Any]:
-        return {"model_card": asdict(self.card), "decision_interval_s": self.decision_interval_s,
+        # Keep API/run provenance compact. Full validation traces stay in the package.
+        training = {key: value for key, value in self.card.training.items()
+                    if key not in ("validation", "independent_validation")}
+        card = asdict(replace(self.card, training=training))
+        return {"model_card": card, "decision_interval_s": self.decision_interval_s,
                 "fairness": asdict(self.fairness.config)}

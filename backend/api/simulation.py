@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from fastapi import APIRouter, Body, Depends
+from starlette.concurrency import run_in_threadpool
 
 from backend.api.deps import get_manager
 from backend.core.errors import NotFoundError
@@ -23,7 +24,7 @@ CONFLICT = {409: {"description": "not allowed in the current state, or controlle
 @router.post("/start", response_model=SimulationStatus, responses={**CONFLICT, 422: {"description": "invalid parameters"}})
 async def start(request: SimulationStartRequest, manager: SimulationManager = Depends(get_manager)) -> SimulationStatus:
     """Start a new run; refused (409) while another run is running or paused."""
-    plan = build_plan(request)
+    plan = await run_in_threadpool(build_plan, request)
     return await manager.call("start", plan=plan)
 
 

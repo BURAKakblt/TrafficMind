@@ -1,7 +1,7 @@
 import { Bar, BarChart, CartesianGrid, Legend, Tooltip, XAxis, YAxis } from "recharts";
 import type { ExperimentRecord } from "../../types/api";
 import { fmtNumber, fmtPct } from "../../utils/format";
-import { changePct, recordMean } from "../../utils/experiments";
+import { changePct, recordMean, sameDemand } from "../../utils/experiments";
 import { Card } from "../common/Card";
 import { ChartFrame } from "../common/ChartFrame";
 import { COLORS, axisLabel, axisProps, gridProps, legendProps, tooltipProps } from "../common/chartTheme";
@@ -36,9 +36,9 @@ export function PriorityComparison({ records, controllerName }: Props) {
   const keys = [...new Set(records.map((r) => `${r.scenario_id}|${r.controller_id}|${r.duration_s}`))].sort();
   for (const key of keys) {
     const members = records.filter((r) => `${r.scenario_id}|${r.controller_id}|${r.duration_s}` === key);
-    const offSeeds = new Set(members.filter((r) => !r.ambulance_priority).map((r) => r.seed));
-    const onSeeds = new Set(members.filter((r) => r.ambulance_priority).map((r) => r.seed));
-    const shared = [...offSeeds].filter((s) => onSeeds.has(s));
+    const off = members.filter((r) => !r.ambulance_priority);
+    const on = members.filter((r) => r.ambulance_priority);
+    const shared = off.filter((a) => on.some((b) => sameDemand(a, b))).map((r) => r.seed);
     if (shared.length === 0) continue;
     const [scenario, controller, duration] = key.split("|");
     blocks.push({

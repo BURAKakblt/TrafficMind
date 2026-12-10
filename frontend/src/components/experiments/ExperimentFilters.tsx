@@ -6,6 +6,7 @@ export interface FilterValues {
   groupId: string;
   scenarioId: string;
   controllerId: string;
+  seed: string;
   priority: "all" | "on" | "off";
   reference: string;
 }
@@ -25,12 +26,18 @@ export function ExperimentFilters({ groups, group, values, onChange, scenarioTit
     <div className="filter-bar">
       <Field label="Deney grubu" htmlFor="f-group">
         <select id="f-group" className="input" value={values.groupId}
-          onChange={(e) => onChange({ ...values, groupId: e.target.value, scenarioId: "", controllerId: "" })}>
+          onChange={(e) => onChange({ ...values, groupId: e.target.value, scenarioId: "", controllerId: "", seed: "" })}>
           {groups.map((g) => (
             <option key={g.group_id} value={g.group_id}>
               {g.group_id} ({g.successful}/{g.runs} başarılı{g.created_at ? ` · ${fmtDateTime(g.created_at)}` : ""})
             </option>
           ))}
+        </select>
+      </Field>
+      <Field label="Trafik seed’i" htmlFor="f-seed">
+        <select id="f-seed" className="input" value={values.seed} onChange={(e) => set("seed", e.target.value)}>
+          <option value="">Tüm seed’ler</option>
+          {group?.seeds.map((seed) => <option key={seed} value={seed}>{seed}</option>)}
         </select>
       </Field>
       <Field label="Senaryo" htmlFor="f-scenario">

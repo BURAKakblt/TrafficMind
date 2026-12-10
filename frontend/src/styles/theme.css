@@ -3,33 +3,33 @@
  * them in components/common/chartTheme.ts).
  */
 :root {
-  color-scheme: dark;
-
-  /* Surfaces */
-  --bg: #0b1120;          /* page */
-  --surface: #111c2d;     /* panels / cards */
-  --surface-2: #172338;   /* metric cards, rows */
-  --surface-3: #1e2b42;   /* hover, pressed, chips */
-  --bg-elev: #0d1626;     /* inputs, code */
-  --border: #263449;
-  --border-strong: #34445e;
-
-  /* Text */
-  --text: #f1f5f9;
-  --text-2: #cbd5e1;
-  --muted: #94a3b8;
-
-  /* Accents and status */
-  --blue: #3b82f6;        /* primary accent, vehicle data */
+  color-scheme: light;
+  --bg: #f1f5f9;
+  --surface: #ffffff;
+  --surface-2: #f8fafc;
+  --surface-3: #eef4fa;
+  --bg-elev: #ffffff;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --text: #1e293b;
+  --text-2: #334155;
+  --muted: #526277;
+  --blue: #2563eb;
   --blue-strong: #2563eb;
-  --teal: #2dd4bf;        /* human-centred metrics */
-  --green: #22c55e;       /* success, green light */
-  --amber: #fbbf24;       /* warning, yellow light */
-  --red: #ef4444;         /* error, red light */
-  --violet: #a78bfa;
-
-  --good: var(--green);
-  --bad: #f87171;
+  --teal: #0d9488;
+  --teal-text: #0f766e;
+  --green: #16a34a;
+  --amber: #f59e0b;
+  --red: #dc2626;
+  --violet: #7c3aed;
+  --good: #166534;
+  --warn-text: #92400e;
+  --bad: #b91c1c;
+  --shadow-card: 0 2px 5px rgb(30 41 59 / .045), 0 10px 28px rgb(30 41 59 / .035);
+  --stage-surface: #e7eee5;
+  --road: #697684;
+  --road-aux: #72808e;
+  --curb: #cdd4d9;
 
   /* Shape and rhythm */
   --radius: 12px;
@@ -101,7 +101,7 @@ code {
 .text-good { color: var(--good); }
 .text-bad { color: var(--bad); }
 .text-danger { color: var(--bad); }
-.text-human { color: var(--teal); }
+.text-human { color: var(--teal-text); }
 .lead { font-size: 15px; color: var(--text-2); max-width: 85ch; }
 .sr-only {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;

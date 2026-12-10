@@ -109,6 +109,7 @@ class ControlDecision(SerializableMixin):
     phase: str | None
     reason: str
     fairness_intervention: FairnessIntervention | None = None
+    proposed_action: int | None = None
 
     @classmethod
     def keep(cls, reason: str) -> ControlDecision:

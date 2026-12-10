@@ -10,8 +10,9 @@ kavşağı ve çalıştırıcı (B02), TraCI adaptörü ile güvenli sinyal kont
 algoritmaları (B05), ambulans öncelik mekanizması (B06), metrik/deney
 kayıt sistemi (B07), yapay zekâ entegrasyon altyapısı (B08), FastAPI
 backend'i (B09), React kontrol merkezi (B10), son testler (B11) ve teslim
-belgeleri (B12). DQN modelleri Sude tarafından geliştirilecektir;
-başlangıç belgesi [docs/handoff.md](docs/handoff.md).
+belgeleri (B12). S08–S09 ile iki eğitilmiş DQN modeli CPU üzerinde canlı
+simülasyonda ve deney çalıştırıcısında kullanılabilir.
+[Canlı demo](docs/demo_guide.md) · [RL entegrasyonu](docs/rl_integration.md)
 
 ## Sorumluluklar
 
@@ -42,7 +43,7 @@ reinforcement_learning/     Sude'nin RL bileşenleri için ayrılmış paket
   environments/ agents/ rewards/ training/
 backend/                    FastAPI backend'i (REST + WebSocket)
 frontend/                   React + TypeScript kontrol merkezi (B10)
-models/                     Yerel model çıktıları (ağır dosyalar Git dışıdır)
+models/                     İki nihai model paketi ve Git dışındaki eğitim çıktıları
 experiments/                Tekrarlanabilir deney tanımları
 tests/                      Ortam ve altyapı doğrulama testleri
 docs/                       Mimari ve süreç belgeleri
@@ -408,10 +409,10 @@ bir arayüz sunar: `reset(seed)`, `step(action)`, `get_observation()`,
   yeşili. Aksiyonlar yalnızca güvenlik katmanına talep olarak gider;
   varsayılan karar aralığı 5 s'dir.
 - **Ödül verileri:** Her adım `RewardSignals` (bekleme, kuyruk, geçiş, giriş
-  gecikmesi, faz ve ambulans farkları) verir. Ödül fonksiyonu tanımlanmamıştır.
+  gecikmesi, faz ve ambulans farkları) verir. Ödüller [ayrı belgelenir](docs/reward_design.md).
 - **Controller kaydı:** `fixed_time`, `density_based`, `standard_dqn`,
-  `human_centric_dqn`. DQN modları model entegre edilene kadar
-  *unavailable*'dır ve seçildiklerinde açık bir hata verir.
+  `human_centric_dqn`. DQN modlarının kullanılabilirliği nihai paketin ve
+  RL bağımlılıklarının doğrulanmasıyla belirlenir.
 
 Ayrıntılar: [docs/simulation_interface.md](docs/simulation_interface.md),
 [docs/ai_integration.md](docs/ai_integration.md).
@@ -467,7 +468,7 @@ kullanır (`httpx`, `requirements.txt`'e eklendi).
 ## B10 React frontend
 
 `frontend/` altındaki React + TypeScript + Vite uygulaması, B09 API'si ve
-`/ws/simulation` üzerinden çalışan Türkçe, koyu temalı bir kontrol merkezidir:
+`/ws/simulation` üzerinden çalışan Türkçe, açık temalı bir kontrol merkezidir:
 
 - **Canlı Simülasyon:** Gerçek SUMO geometrisinden çizilen SVG kavşak,
   gerçek araç konumları ve yönleri, canlı trafik ışıkları ve ambulans
@@ -481,20 +482,23 @@ kullanır (`httpx`, `requirements.txt`'e eklendi).
 - **Proje Hakkında:** Amaç, insan merkezli yaklaşım, teknolojiler, dört
   algoritma, varsayımlar ve sınırlamalar.
 
-Algoritmaların kullanılabilirliği backend'den okunur. DQN modları model
-kaydedilince frontend değişmeden etkinleşir.
+Algoritmaların kullanılabilirliği backend'den okunur. DQN paketlerini klondan
+yeniden eğitim olmadan kullanmak için `requirements-rl.txt` dosyasını kurun.
+Yayımlanan iki paket `models/<controller_id>/final/final-20261210-v1/`
+altında yer alır. Canlı panel model sürümünü, öneriyi, müdahaleleri ve gerçek
+sinyal fazını gösterir.
 
 Kurulum ve çalıştırma (iki terminal):
 
 ```bash
-# 1) Backend (proje kökü). websockets, requirements.txt ile kurulur.
-.venv/bin/python -m pip install -r requirements.txt
+# 1) Backend (proje kökü)
+.venv/bin/python -m pip install -r requirements.txt -r requirements-rl.txt
 .venv/bin/python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
 
 # 2) Frontend
 cd frontend
-npm install
-npm run dev        # http://127.0.0.1:5173
+npm ci
+npm run dev -- --host 127.0.0.1
 ```
 
 Üretim derlemesi ve önizleme:
@@ -549,9 +553,9 @@ Ayrıntılar: [docs/testing.md](docs/testing.md).
 | [docs/metrics.md](docs/metrics.md) | Metrik formülleri ve istatistik |
 | [docs/backend.md](docs/backend.md), [docs/frontend.md](docs/frontend.md) | Web uygulaması |
 | [docs/testing.md](docs/testing.md) | Test kapsamı ve doğrulanan akışlar |
+| [docs/rl_integration.md](docs/rl_integration.md) · [docs/demo_guide.md](docs/demo_guide.md) | S08–S09 modeli, canlı demo ve sorun giderme |
 
 ## Geliştirme sınırı
 
-Burak'ın kapsamı (B01–B12) tamamlanmıştır. DQN algoritmaları, ödül
-fonksiyonları, eğitim, model yükleyici ve kayıt modülü (S01–S11), nihai dört
-algoritmalı karşılaştırma ve akademik raporlama Sude'nin aşamasıdır.
+B01–B12 altyapısı ile S01–S09 RL geliştirmeleri tamamlandı. Nihai karşılaştırma
+ve akademik değerlendirme S10 aşamasına ayrıldı.

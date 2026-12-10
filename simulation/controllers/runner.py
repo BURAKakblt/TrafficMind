@@ -18,10 +18,27 @@ from simulation.adapters.models import PhaseKind, SerializableMixin, SimulationS
 from simulation.adapters.traci_adapter import SimulationSettings, SumoSimulation
 from simulation.controllers.base import ControlContext, FairnessIntervention, StepContext, TrafficController
 from simulation.controllers.emergency import EmergencyPriority, EmergencyPriorityConfig, PriorityAwareController
+from simulation.controllers.learned import LearnedPolicyController
+from simulation.environment.actions import ActionSpace
 from simulation.metrics.collector import MetricsCollector, MetricsConfig, MetricsReport, PlannedVehicle
 
 # Label used when SUMO's static program drives the lights (B02 behaviour).
 SUMO_PROGRAM = "sumo_program"
+
+
+@dataclass(frozen=True)
+class PolicyDecisionEvent(SerializableMixin):
+    time_s: float
+    controller_id: str
+    model_version: str | None
+    proposed_action: int | None
+    applied_action: int | None
+    current_phase: str
+    requested_phase: str | None
+    request_status: str | None
+    fairness_intervention: FairnessIntervention | None
+    ambulance_priority: bool
+    reason: str
 
 
 @dataclass(frozen=True)
@@ -93,6 +110,7 @@ class ControlledSession:
         self.statuses: Counter[str] = Counter()
         self.switches = 0
         self.fairness_interventions: list[FairnessIntervention] = []
+        self.last_policy_decision: PolicyDecisionEvent | None = None
         self.sim: SumoSimulation | None = None
         self.snapshot: SimulationSnapshot | None = None
         self.collector: MetricsCollector | None = None
@@ -107,6 +125,7 @@ class ControlledSession:
         if self.sim is not None:
             raise RuntimeError("session already started")
         self.fairness_interventions.clear()
+        self.last_policy_decision = None
         self._started = time.perf_counter()
         self.sim = SumoSimulation(self.settings)
         try:
@@ -137,10 +156,28 @@ class ControlledSession:
         if self.controller is not None:
             self.controller.on_step(StepContext(snapshot, collector, sim.signals.timings))
             decision = self.controller.decide(snapshot.intersection, snapshot.time_s)
-            if decision.phase is not None:
-                self.statuses[sim.request_phase(decision.phase).status.value] += 1
+            request = sim.request_phase(decision.phase) if decision.phase is not None else None
+            if request is not None:
+                self.statuses[request.status.value] += 1
             if decision.fairness_intervention is not None:
                 self.fairness_interventions.append(decision.fairness_intervention)
+            base = self.controller.base
+            priority = self.controller.last_decision
+            overridden = priority is not None and priority.active
+            if isinstance(base, LearnedPolicyController) and (overridden or decision.proposed_action is not None):
+                applied = decision.proposed_action
+                if decision.fairness_intervention is not None:
+                    applied = decision.fairness_intervention.applied_action
+                if overridden:
+                    applied = int(ActionSpace.action_for_phase(decision.phase)) if decision.phase in (
+                        "north-south-green", "east-west-green",
+                    ) else None
+                self.last_policy_decision = PolicyDecisionEvent(
+                    snapshot.time_s, base.controller_id, base.model_version, decision.proposed_action, applied,
+                    snapshot.intersection.signal.phase_name, decision.phase,
+                    request.status.value if request is not None else None,
+                    decision.fairness_intervention, overridden, decision.reason,
+                )
         else:
             self.tracker.update(snapshot.intersection, snapshot.time_s)
         previous_time = snapshot.time_s

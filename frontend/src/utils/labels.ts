@@ -81,6 +81,7 @@ export const METRIC_INFO: Record<string, { label: string; unit: string; digits?:
   "emissions.co2_g": { label: "Tahmini CO₂", unit: "g", digits: 0 },
   "emergency.total_ambulance_waiting_s": { label: "Toplam ambulans beklemesi", unit: "s" },
   "emergency.mean_ambulance_crossing_s": { label: "Ortalama ambulans geçiş süresi", unit: "s" },
+  "control.fairness_interventions": { label: "Adalet müdahalesi", unit: "olay" },
 };
 
 export function metricLabel(path: string): string {

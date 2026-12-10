@@ -55,6 +55,23 @@ export interface ScenarioList {
 
 export type ControllerParamValue = number | string | number[] | null;
 
+export interface ModelInfo {
+  algorithm: string;
+  version: string | null;
+  observation_profile: string;
+  observation_size: number;
+  action_schema: string;
+  decision_interval_s: number;
+  device: string | null;
+  network: number[] | null;
+  training_seed: number | null;
+  checkpoint: number | null;
+  training_budget: number | null;
+  reward: { scale?: number; fairness_weight?: number; vehicle_weight?: number } | null;
+  fairness: { enabled: boolean; max_unserved_s: number };
+  soft_threshold_s: number | null;
+}
+
 export interface ControllerInfo {
   controller_id: string;
   display_name: string;
@@ -63,6 +80,7 @@ export interface ControllerInfo {
   unavailable_reason: string | null;
   /** parameter names with default values */
   parameters: Record<string, ControllerParamValue>;
+  model?: ModelInfo | null;
 }
 
 export interface ControllerList {
@@ -211,6 +229,20 @@ export interface CumulativeMetrics {
   green_switches: number;
 }
 
+export interface PolicyDecision {
+  time_s: number;
+  controller_id: string;
+  model_version: string | null;
+  proposed_action: number | null;
+  applied_action: number | null;
+  current_phase: string;
+  requested_phase: string | null;
+  request_status: string | null;
+  fairness_intervention: { reason: string; target_phase: string; unserved_s: number } | null;
+  ambulance_priority: boolean;
+  reason: string;
+}
+
 export interface SimulationFrame {
   time_s: number;
   step: number;
@@ -224,6 +256,8 @@ export interface SimulationFrame {
   throughput: ThroughputFrame;
   instant: InstantMetrics;
   cumulative: CumulativeMetrics;
+  policy_decision?: PolicyDecision | null;
+  fairness_interventions?: number;
 }
 
 // -- B07 metric report (simulation/metrics, docs/metrics.md) --------------------
@@ -466,6 +500,7 @@ export interface ExperimentRecord {
 }
 
 export interface ExperimentFilters {
+  seed?: number | null;
   scenario_id?: string | null;
   controller_id?: string | null;
   ambulance_priority?: boolean | null;

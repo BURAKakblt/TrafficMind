@@ -43,3 +43,28 @@ export function lerpAngle(a: number, b: number, alpha: number): number {
 export function lerp(a: number, b: number, alpha: number): number {
   return a + (b - a) * alpha;
 }
+
+export interface Camera {
+  x: number;
+  y: number;
+  halfHeight: number;
+}
+
+export function cameraBounds(camera: Camera, viewport: { width: number; height: number }) {
+  const mpp = camera.halfHeight * 2 / viewport.height;
+  const width = viewport.width * mpp;
+  const height = viewport.height * mpp;
+  return { x: camera.x - width / 2, y: camera.y - height / 2, width, height, mpp };
+}
+
+export function zoomCamera(camera: Camera, multiplier: number, maxHalfHeight: number): Camera {
+  return { ...camera, halfHeight: Math.min(maxHalfHeight, Math.max(19, camera.halfHeight * multiplier)) };
+}
+
+export function panCamera(camera: Camera, dx: number, dy: number, mpp: number, bounds: { width: number; height: number }): Camera {
+  return {
+    ...camera,
+    x: Math.max(0, Math.min(bounds.width, camera.x - dx * mpp)),
+    y: Math.max(0, Math.min(bounds.height, camera.y - dy * mpp)),
+  };
+}

@@ -65,7 +65,7 @@ function MetricBars({ rows, names, bars, units }: { rows: SummaryGroupRow[]; nam
       <Legend {...legendProps} />
       {bars.map((b, i) => (
         <Bar key={b.metric} yAxisId={b.axis ?? "left"} dataKey={`m${i}`} name={b.name} fill={b.color} radius={[3, 3, 0, 0]} isAnimationActive={false} maxBarSize={56}>
-          <ErrorBar dataKey={`s${i}`} width={6} stroke="#e2e8f0" strokeWidth={1.2} />
+          <ErrorBar dataKey={`s${i}`} width={6} stroke="#334155" strokeWidth={1.2} />
         </Bar>
       ))}
     </BarChart>
@@ -82,7 +82,7 @@ export function ComparisonCharts({ rows, controllerName }: Props) {
         className="exp-chart--primary"
         title="Ortalama insan beklemesi"
         subtitle={`Birincil ölçüt: kişi başına bekleme (s/kişi) · ${note}`}
-        height={260}
+        height={225}
         chart={chart([{ metric: "waiting.mean_person_waiting_s", name: "Ortalama insan beklemesi (s/kişi)", color: COLORS.person }], ["s/kişi"])}
       />
       <ChartCard

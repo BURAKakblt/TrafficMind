@@ -1,6 +1,7 @@
 import type { Catalog } from "../hooks/useCatalog";
 import type { LiveSimulation } from "../hooks/useLiveSimulation";
 import { AmbulanceStatus } from "../components/live/AmbulanceStatus";
+import { DecisionMonitor } from "../components/live/DecisionMonitor";
 import { ControlPanel } from "../components/live/controls/ControlPanel";
 import { IntersectionView } from "../components/live/intersection/IntersectionView";
 import { KpiStrip } from "../components/live/KpiStrip";
@@ -20,32 +21,45 @@ interface Props {
 
 export function LivePage({ catalog, live, connected }: Props) {
   const frame = live.current?.frame ?? null;
-  const config = live.status?.config ?? null;
+  const config = live.status?.state !== "idle" ? live.status?.config ?? null : null;
   const running = live.status?.state === "running";
   const scenarioTitle = catalog.scenarios.data?.find((s) => s.scenario_id === config?.scenario_id)?.title;
+  const controller = catalog.controllers.data?.find((c) => c.controller_id === config?.controller_id);
 
   return (
     <div className="page page--live">
       <KpiStrip frame={frame} report={live.report} />
 
       <div className="live-layout">
-        <Card
-          title="Canlı kavşak"
-          subtitle={
-            config
-              ? `${scenarioTitle ?? config.scenario_id} · ${controllerName(catalog.controllers.data ?? undefined, config.controller_id)} · seed ${config.seed}${frame ? ` · t = ${fmtClock(frame.time_s)}` : ""}`
-              : "SUMO ağının gerçek geometrisi"
-          }
-          className="intersection-card"
-        >
-          {catalog.network.error ? (
-            <ErrorMessage error={catalog.network.error} onRetry={catalog.network.reload} />
-          ) : catalog.network.data ? (
-            <IntersectionView network={catalog.network.data} current={live.current} previous={live.previous} running={running} />
-          ) : (
-            <Loading label="Kavşak geometrisi yükleniyor…" />
-          )}
-        </Card>
+        <div className="live-layout__main">
+          <Card
+            title="Canlı kavşak"
+            subtitle={
+              config
+                ? `${scenarioTitle ?? config.scenario_id} · ${controllerName(catalog.controllers.data ?? undefined, config.controller_id)} · seed ${config.seed}${frame ? ` · t = ${fmtClock(frame.time_s)}` : ""}`
+                : "SUMO ağının gerçek geometrisi"
+            }
+            className="intersection-card"
+          >
+            {catalog.network.error ? (
+              <ErrorMessage error={catalog.network.error} onRetry={catalog.network.reload} />
+            ) : catalog.network.data ? (
+              <IntersectionView network={catalog.network.data} current={live.current} previous={live.previous}
+                running={running && live.socket.state === "open"} />
+            ) : (
+              <Loading label="Kavşak geometrisi yükleniyor…" />
+            )}
+          </Card>
+          <div className="live-status-row">
+            <SignalStatus signal={frame?.signal ?? null} network={catalog.network.data} />
+            <AmbulanceStatus
+              ambulances={frame?.ambulances ?? []}
+              priorityVehicle={frame?.priority_vehicle ?? null}
+              priorityEnabled={config?.ambulance_priority ?? null}
+              report={live.report}
+            />
+          </div>
+        </div>
         <aside className="live-layout__side">
           {Boolean(catalog.scenarios.error || catalog.controllers.error) && (
             <ErrorMessage error={catalog.scenarios.error || catalog.controllers.error}
@@ -58,17 +72,8 @@ export function LivePage({ catalog, live, connected }: Props) {
             connected={connected}
             onStatus={live.applyStatus}
           />
+          {config && <DecisionMonitor controller={controller} frame={frame} />}
         </aside>
-      </div>
-
-      <div className="live-status-row">
-        <SignalStatus signal={frame?.signal ?? null} network={catalog.network.data} />
-        <AmbulanceStatus
-          ambulances={frame?.ambulances ?? []}
-          priorityVehicle={frame?.priority_vehicle ?? null}
-          priorityEnabled={config?.ambulance_priority ?? null}
-          report={live.report}
-        />
       </div>
 
       <LiveCharts series={live.series} means={live.means} frame={frame} />

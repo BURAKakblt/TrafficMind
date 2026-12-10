@@ -14,23 +14,24 @@
 /* Height follows the viewport so map, KPIs and controls share the first screen. */
 .intersection__stage {
   position: relative;
-  height: clamp(360px, calc(100vh - 318px), 920px);
+  height: clamp(550px, calc(100vh - 248px), 690px);
   border-radius: var(--radius-sm);
   border: 1px solid var(--border);
   overflow: hidden;
-  background: #0a1322;
+  background: var(--stage-surface);
 }
 .intersection__svg { width: 100%; height: 100%; display: block; }
 .intersection.is-fullscreen { background: var(--bg); padding: 16px; }
 .intersection.is-fullscreen .intersection__stage { height: auto; flex: 1; }
+.intersection.is-presentation { position: fixed; inset: 0; z-index: 100; height: 100dvh; }
 
-.intersection__bg { fill: #0a1322; }
+.intersection__bg { fill: var(--stage-surface); }
 .intersection__overlay {
   position: absolute;
   left: 50%;
   bottom: 16px;
   transform: translateX(-50%);
-  background: rgba(11, 17, 32, 0.9);
+  background: rgb(255 255 255 / .96);
   border: 1px solid var(--border);
   border-radius: 999px;
   padding: 6px 14px;
@@ -42,21 +43,21 @@
   text-overflow: ellipsis;
   pointer-events: none;
 }
-.intersection__label { fill: #8b9bb4; font-weight: 700; letter-spacing: 0.14em; }
-.intersection__scale line { stroke: #94a3b8; }
-.intersection__scale text, .intersection__compass text { fill: #94a3b8; font-weight: 600; }
+.intersection__label { fill: #344b40; font-weight: 700; letter-spacing: 0.14em; }
+.intersection__scale line { stroke: #53665b; }
+.intersection__scale text, .intersection__compass text { fill: #53665b; font-weight: 600; }
 .intersection__compass path { fill: var(--teal); }
 
 /* Road: light under-stroke shows through 0.16 m gaps as lane lines. */
-.net__junction { fill: #1a2436; }
-.net__junction--tls { fill: #1f2a3e; }
-.net__lane-under { fill: none; stroke: #e2e8f0; stroke-opacity: 0.75; stroke-linecap: butt; }
-.net__lane { fill: none; stroke: #243045; stroke-linecap: butt; }
-.net__lane--feeder_in, .net__lane--feeder_out { stroke: #1e293b; }
-.net__internal { fill: none; stroke: #3b4a66; stroke-width: 0.16; stroke-dasharray: 0.8 0.8; }
+.net__junction { fill: var(--road-aux); }
+.net__junction--tls { fill: var(--road); }
+.net__lane-under { fill: none; stroke: #fbfdff; stroke-opacity: 0.88; stroke-linecap: butt; }
+.net__lane { fill: none; stroke: var(--road); stroke-linecap: butt; }
+.net__lane--feeder_in, .net__lane--feeder_out { stroke: var(--road-aux); }
+.net__internal { fill: none; stroke: #c0cad3; stroke-width: 0.16; stroke-dasharray: 0.8 0.8; }
 .net__stopline { stroke: #f8fafc; stroke-width: 0.5; }
 .net__arrow { fill: none; stroke: #cbd5e1; stroke-opacity: 0.75; stroke-width: 0.28; stroke-linecap: round; stroke-linejoin: round; }
-.net__center { fill: #3b4a66; }
+.net__center { fill: #c0cad3; }
 
 .light { stroke: #050a14; }
 .light--green { fill: var(--green); }
@@ -66,15 +67,15 @@
 .light--off { fill: #475569; }
 
 .veh__body { stroke: #050a14; stroke-width: 0.15; }
-.veh--car .veh__body { fill: var(--blue); }
+.veh--car .veh__body { fill: var(--vehicle-paint, var(--blue)); }
 .veh--bus .veh__body { fill: var(--amber); }
-.veh--other .veh__body { fill: #94a3b8; }
+.veh--other .veh__body { fill: #53665b; }
 .veh--ambulance .veh__body { fill: #f8fafc; stroke: var(--red); stroke-width: 0.35; }
-.veh__glass { fill: rgba(5, 10, 20, 0.6); }
-.veh--ambulance .veh__glass { fill: rgba(239, 68, 68, 0.45); }
+.veh__glass { fill: #173044; fill-opacity: .89; }
+.veh--ambulance .veh__glass { fill: #416579; }
 .veh__lamp { fill: #fef9c3; }
-.veh__tail { fill: rgba(5, 10, 20, 0.55); }
-.veh--ambulance .veh__tail { fill: var(--red); }
+.veh__tail { fill: none; stroke: #ef4444; stroke-width: .25; stroke-linecap: round; }
+.veh__side-glass { stroke: #153040; stroke-width: .19; stroke-linecap: round; }
 .veh__cross { stroke: var(--red); stroke-width: 0.6; stroke-linecap: round; }
 .veh__halo { fill: rgba(239, 68, 68, 0.12); stroke: var(--red); }
 .veh__halo.is-priority { fill: rgba(45, 212, 191, 0.22); stroke: var(--teal); }
@@ -113,7 +114,7 @@
 .ctrl-option:disabled:not(.is-unavailable):not(.is-selected) { opacity: 0.6; }
 .ctrl-option__head { display: flex; align-items: center; gap: 6px; }
 .ctrl-option__name { font-weight: 600; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.ctrl-option__lock { color: var(--amber); margin-left: auto; }
+.ctrl-option__lock { color: var(--warn-text); margin-left: auto; }
 .ctrl-option__check { color: var(--teal); margin-left: auto; }
 .ctrl-option__desc {
   font-size: 11.5px;
@@ -124,7 +125,16 @@
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
-.ctrl-option.is-unavailable .ctrl-option__desc { color: #d6b25e; }
+.ctrl-option.is-unavailable .ctrl-option__desc { color: var(--warn-text); }
+.ctrl-option.is-unavailable .ctrl-option__desc { display: block; overflow-wrap: anywhere; }
+
+.policy-layout { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 16px; scroll-margin-top: 78px; }
+.policy-layout .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.policy-layout .stat__value { overflow-wrap: anywhere; font-size: 0.92rem; }
+.policy-card { border-top: 2px solid var(--teal); }
+@media (max-width: 900px) {
+  .policy-layout { grid-template-columns: minmax(0, 1fr); }
+}
 
 /* ---------- Status cards ---------- */
 .status-card .card__body { gap: 10px; }
@@ -134,9 +144,9 @@
 .signal-axis { font-weight: 650; font-size: 15px; }
 .signal-time { font-weight: 600; font-variant-numeric: tabular-nums; }
 .signal-kind { margin-left: auto; font-weight: 600; padding: 3px 10px; border-radius: 999px; font-size: 12px; border: 1px solid; }
-.signal-kind--green { color: #4ade80; background: rgba(34, 197, 94, 0.1); border-color: rgba(34, 197, 94, 0.35); }
-.signal-kind--yellow { color: var(--amber); background: rgba(251, 191, 36, 0.1); border-color: rgba(251, 191, 36, 0.4); }
-.signal-kind--red { color: #f87171; background: rgba(239, 68, 68, 0.1); border-color: rgba(239, 68, 68, 0.4); }
+.signal-kind--green { color: var(--good); background: rgba(34, 197, 94, 0.1); border-color: rgba(34, 197, 94, 0.35); }
+.signal-kind--yellow { color: var(--warn-text); background: rgba(251, 191, 36, 0.1); border-color: rgba(251, 191, 36, 0.4); }
+.signal-kind--red { color: var(--bad); background: rgba(239, 68, 68, 0.1); border-color: rgba(239, 68, 68, 0.4); }
 .signal-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
 .signal-row { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 7px 9px; }
 .signal-row__name { font-size: 12.5px; color: var(--text-2); font-weight: 500; }
@@ -158,9 +168,49 @@
 .kv-row strong { font-variant-numeric: tabular-nums; }
 
 @media (max-width: 1100px) {
-  .intersection__stage { height: clamp(320px, 70vw, 640px); }
+  .intersection__stage { height: clamp(450px, 57vw, 600px); }
 }
 @media (max-width: 600px) {
   .signal-grid, .kv-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .intersection__legend { margin-left: 0; }
+}
+
+/* Camera chrome and decorative terrain. The roadway and vehicles share metre coordinates. */
+.intersection__actions { display: inline-flex; align-items: center; gap: 4px; }
+.intersection__actions .icon-btn { border: 1px solid var(--border); background: var(--surface); }
+.intersection__actions .icon-btn:disabled { opacity: .42; }
+.intersection__toolbar { gap: 7px 9px; }
+.intersection__legend { gap: 7px 10px; font-size: 11px; margin-left: auto; }
+.intersection__stage { cursor: grab; touch-action: pan-y; }
+.intersection__stage.is-dragging { cursor: grabbing; user-select: none; }
+.intersection__scenery-note { position: absolute; right: 12px; bottom: 10px; padding: 3px 7px; border-radius: 5px; background: #fffffff0; color: var(--muted); font-size: 11px; pointer-events: none; }
+.intersection__telemetry { position: absolute; z-index: 1; inset: 12px auto auto 12px; display: flex; flex-wrap: wrap; gap: 6px; max-width: calc(100% - 64px); pointer-events: none; }
+.intersection__telemetry span { display: inline-flex; gap: 6px; align-items: center; padding: 5px 9px; background: var(--surface); border: 1px solid var(--border); border-radius: 7px; font-size: 12px; font-weight: 600; box-shadow: 0 2px 6px #24384b18; }
+.intersection__telemetry .intersection__clock { font-variant-numeric: tabular-nums; }
+.intersection__telemetry .intersection__phase--green { color: var(--good); background: #f0fdf4; }
+.intersection__telemetry .intersection__phase--yellow { color: var(--warn-text); background: #fffbeb; }
+.intersection__telemetry .intersection__phase--all_red, .intersection__telemetry .intersection__priority { color: var(--bad); background: #fff1f2; }
+.net__scenery { pointer-events: none; }
+.scenery__plot { fill: #d7e7d7; stroke: #cee0d0; stroke-width: .44; }
+.scenery__walk { fill: none; stroke: #f6f7ec; stroke-width: 1.15; stroke-linejoin: round; }
+.scenery__roof { fill: #f5f4ef; stroke: #b8c6bf; stroke-width: .36; }
+.scenery__roof-detail { stroke: #d9ddd2; stroke-width: .5; }
+.scenery__garden { fill: #bcd9be; }
+.scenery__tree-shadow { fill: #697f61; opacity: .22; }
+.scenery__tree { fill: #79a579; stroke: #679369; stroke-width: .17; }
+.net__curb { fill: none; stroke: var(--curb); stroke-linecap: butt; }
+.veh__occupancy { fill: #292312; font-size: .95px; font-weight: 750; paint-order: stroke; stroke: #fff4bf; stroke-width: .18; }
+.veh__lightbar { fill: #dc2626; stroke: #fff; stroke-width: .08; }
+.veh__lightbar.is-priority { fill: #ef4444; }
+.live-layout__side .policy-layout { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.live-layout__side .policy-layout .stat { min-width: 0; }
+.live-layout__side .policy-layout .stat__value { font-size: .85rem; }
+.live-layout__side .policy-layout .stat__value { white-space: normal; }
+.live-layout__side .policy-layout .stat-grid { gap: 5px; }
+.control-panel .card__body { gap: 9px; }
+.control-panel .field { gap: 4px; }
+.ctrl-option[data-controller="human_centric_dqn"] .ctrl-option__name { color: var(--teal-text); }
+@media (max-width: 600px) {
+  .intersection__stage { height: clamp(310px, 72vw, 440px); }
+  .intersection__telemetry span { font-size: 11px; }
 }

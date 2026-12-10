@@ -6,12 +6,15 @@ import { Card } from "../common/Card";
 const TABLE_METRICS = [
   "waiting.mean_person_waiting_s",
   "waiting.mean_vehicle_waiting_s",
+  "demand.mean_demand_delay_person_s",
   "fairness.p95_vehicle_waiting_s",
   "fairness.max_vehicle_waiting_s",
   "queue.mean_queue_vehicles",
   "queue.max_queue_length_m",
   "throughput.crossed_vehicles",
   "throughput.crossed_passengers",
+  "emergency.total_ambulance_waiting_s",
+  "control.fairness_interventions",
   "emissions.co2_g",
 ];
 

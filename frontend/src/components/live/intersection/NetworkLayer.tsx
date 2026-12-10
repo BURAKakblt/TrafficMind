@@ -41,12 +41,38 @@ export const NetworkLayer = memo(function NetworkLayer({ network, t, showArrows 
   }, [network]);
   return (
     <g className="net">
+      {center && (
+        <g transform={`translate(${t.x(center.x)} ${t.y(center.y)})`} className="net__scenery" aria-hidden="true">
+          {[[1, 1], [-1, 1], [-1, -1], [1, -1]].map(([x, y], index) => (
+            <g key={index} transform={`scale(${x} ${y})`}>
+              <rect x={12.7} y={12.7} width={42} height={29} rx={4} className="scenery__plot" />
+              <path d="M15 35V17h36" className="scenery__walk" />
+              {index % 2 === 0 ? (
+                <>
+                  <rect x={23} y={20} width={18} height={11} rx={1.2} className="scenery__roof" />
+                  <path d="M25 23h14M25 25h8" className="scenery__roof-detail" />
+                  <rect x={43} y={26} width={7} height={7} rx={1} className="scenery__roof" />
+                </>
+              ) : <path d="M23 26h16v12H23z" className="scenery__garden" />}
+              {[[18, 20], [18, 27], [18, 34], [27, 35], [44, 19], [49, 37]].map(([tx, ty]) => (
+                <g key={tx + "," + ty}>
+                  <circle cx={tx + 0.45} cy={ty + 0.55} r={1.65} className="scenery__tree-shadow" />
+                  <circle cx={tx} cy={ty} r={1.55} className="scenery__tree" />
+                </g>
+              ))}
+            </g>
+          ))}
+        </g>
+      )}
       {network.junctions
         .filter((j) => j.shape.length > 2)
         .map((j) => (
           <path key={j.id} d={toPath(j.shape, t, true)} className={j.type === "traffic_light" ? "net__junction net__junction--tls" : "net__junction"} />
         ))}
 
+      {network.edges.flatMap((edge) => edge.lanes.map((lane) => (
+        <path key={`curb-${lane.id}`} d={toPath(lane.shape, t)} className="net__curb" strokeWidth={lane.width_m + 1.55} />
+      )))}
       {network.edges.map((edge) =>
         edge.lanes.map((lane) => (
           <path
@@ -120,7 +146,6 @@ export const NetworkLayer = memo(function NetworkLayer({ network, t, showArrows 
             }),
           )}
 
-      {center && <circle cx={t.x(center.x)} cy={t.y(center.y)} r={0.9} className="net__center" />}
     </g>
   );
 });

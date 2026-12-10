@@ -41,8 +41,16 @@ KEY_METRICS: tuple[tuple[str, str], ...] = (
     ("emissions.co2_g", LOWER),
     ("emergency.total_ambulance_waiting_s", LOWER),
     ("emergency.mean_ambulance_crossing_s", LOWER),
+    ("control.fairness_interventions", LOWER),
 )
 DIRECTIONS = dict(KEY_METRICS)
+
+
+def _run_metric(record: dict[str, Any], path: str) -> float | None:
+    if path == "control.fairness_interventions":
+        events = (record.get("control") or {}).get("fairness_interventions")
+        return len(events) if isinstance(events, list) else None
+    return metric_value(record.get("metrics"), path)
 
 
 def metric_value(metrics: dict[str, Any] | None, path: str) -> float | None:
@@ -107,7 +115,7 @@ def summarize(records: Iterable[dict[str, Any]], reference: str = "fixed_time") 
             "n_failed": failed_counts.get(key, 0),
             "seeds": sorted(r["seed"] for r in members),
             "metrics": {
-                path: describe([v for r in members if (v := metric_value(r["metrics"], path)) is not None])
+                path: describe([v for r in members if (v := _run_metric(r, path)) is not None])
                 for path, _ in KEY_METRICS
             },
         })
@@ -136,10 +144,11 @@ def _paired(groups: dict[tuple, list[dict[str, Any]]], reference: str) -> list[d
             better = worse = ties = 0
             for record in sorted(groups[key], key=lambda r: r["seed"]):
                 ref = reference_runs.get(record["seed"])
-                if ref is None or ref.get("demand_fingerprint") != record.get("demand_fingerprint") \
+                if ref is None or not record.get("demand_fingerprint") or not record.get("route_file_sha256") \
+                        or ref.get("demand_fingerprint") != record.get("demand_fingerprint") \
                         or ref.get("route_file_sha256") != record.get("route_file_sha256"):
                     continue
-                value, ref_value = metric_value(record["metrics"], path), metric_value(ref["metrics"], path)
+                value, ref_value = _run_metric(record, path), _run_metric(ref, path)
                 if value is None or ref_value is None:
                     continue
                 improvement = improvement_pct(value, ref_value, direction)
