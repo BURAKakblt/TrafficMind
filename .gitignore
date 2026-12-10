@@ -75,3 +75,5 @@ models/**/*.pth
 models/**/*.ckpt
 models/**/*.onnx
 models/**/*.zip
+models/**/pilot/
+models/**/training_runs/

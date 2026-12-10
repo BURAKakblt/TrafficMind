@@ -77,3 +77,21 @@ Her aralıkta formüller bağımsız olarak denetlendi. Ağ içi araç ve kişi 
 ```bash
 .venv/bin/python -m pytest -q -s tests/test_s04_s05_rewards.py
 ```
+
+## Optimizasyon adayları
+
+Araç ödülü Standard DQN için referans olarak kullanılır. Yolcu bilgisinin tek başına katkısını ölçen ablation kolunda aynı araç ödülü human_centric_v2 gözlemiyle bağlanır. Diğer insan merkezli kollar kişi ödülünü kullanır.
+
+Mixed kolunda kişi maliyetine `1,25 kişi/araç × (ΔWᵥ + ΔBᵥ)` eklenir. Sonuç kişi·s cinsinden kalır ve kişi ölçeğine bölünür. Örneğin 10 araç·s ek araç beklemesi, ham maliyete 12,5 kişi·s ekler. Bu terim araştırma koluna özgüdür. Ayrı `vehicle_regularization` alanında saklanır. Giriş maliyeti her iki bekleme teriminde de ölçülür. Ayrı deneylerde araç throughput bonusu, faz değişimi cezası ve ek kuyruk cezası kullanılmadı. [Karşılaştırılan kollar](ablation_study.md)
+
+## Ödülün yan etkilerini izleme
+
+Girişte araç tutma, ağ içi beklemeyi yapay olarak düşürebilir. Giriş bekleme integrali bu davranışa maliyet verir. Bağımsız panelde Human-Centric hem ağ içi hem giriş dahil kişi beklemesinde ilk sırada. Bölüm sonunda girişte 4,53 araç kalırken bu sayı Fixed-Time için 5,07, Density-Based için 5,60 ve Standard için 5,67. Girişte oluşan araç beklemesi Human-Centric için ortalama 361,53 araç·s, Fixed-Time için 356,40, Density-Based için 434,80 ve Standard için 403,07. Kişi beklemesi avantajı bütün giriş metriklerinin iyileştiği anlamına gelmez.
+
+Ağda bölüm sonunda hâlâ aktif olan talep ayrı raporlandı. Aktif yolcu sayısı Human-Centric’te 154,67, Standard’da 149,40. Gecikme yalnızca gözlem ufkuna kadar birikir. Bölüm sonrası bekleme ve kuyruk boşalma süreleri ölçüme dahil edilmez. Yolcu ağırlıklandırmasının düşük yolculu yönleri ihmal etme riski, yön başına bekleme farkı, araç P95 ve maksimum ile izlenir. Sık geçiş riski için yeşil değişimi ve throughput yan yana raporlanır. Bağımsız panelde Human-Centric’in Standard’a göre daha az yeşil değişimi ve daha yüksek throughput’u, daha yüksek araç P95 ve yön farkıyla birlikte gözlendi. [Bağımsız panel metrikleri](model_selection.md)
+
+## v1 ile eşleşmiş üç seed ödül deneyi
+
+20.000 adımlık saf ve karma kollar aynı Human v1 gözlemine, ilk ağırlık özetine, steady tarifine, trafik düzenine ve 90 s hard eşiğe sahipti. Her seed için başlangıç ağırlık özetleri eşleşti. 525–539 panelinde karma ödül kişi beklemesini ortalamada 16,553’ten 15,468 s/kişiye, talep kişi gecikmesini 18,883’ten 18,073 s/kişiye, P95’i 45,22’den 43,85 s’ye indirdi. Ortalama maksimum 78,80’den 78,16 s’ye indi, 90 s aşım oranı yaklaşık %0,48’den %0,61’e yükseldi.
+
+Seed 7’de birleşik kişi skoru 16,522’den 17,233’e yükseldi. Bu %4,30 artış önceden sabitlenen %2 seed toleransını aştı. Saf kişi ödülü uzun koşularda korundu. [Ajan seed’i sonuçları](ablation_study.md) · [Nihai protokol](final_training.md)

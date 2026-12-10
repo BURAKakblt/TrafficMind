@@ -67,10 +67,13 @@ class EnvConfig:
     # Where generated route files go; None uses simulation/scenarios/generated.
     output_dir: Path | None = None
     fairness: FairnessConfig = field(default_factory=FairnessConfig)
+    connect_retry_interval_s: float | None = None
 
     def __post_init__(self) -> None:
         if not isfinite(self.decision_interval_s) or self.decision_interval_s <= 0:
             raise ValueError("decision_interval_s must be finite and > 0")
+        if self.connect_retry_interval_s is not None and not 0.01 <= self.connect_retry_interval_s <= 1:
+            raise ValueError("connect_retry_interval_s must be within [0.01, 1]")
         object.__setattr__(self, "invalid_action", InvalidActionPolicy(self.invalid_action))
         get_schema(self.observation_profile)  # validates the profile
 
@@ -162,7 +165,10 @@ class TrafficSignalEnv:
             overrides["duration_s"] = config.duration_s
         scenario = get_scenario(config.scenario_id).with_overrides(**overrides)
         files = materialize(scenario, config.output_dir)
-        settings = build_settings(scenario, config.output_dir, timings=config.timings)
+        settings = build_settings(
+            scenario, config.output_dir, timings=config.timings,
+            connect_retry_interval_s=config.connect_retry_interval_s,
+        )
 
         sim = SumoSimulation(settings)
         try:

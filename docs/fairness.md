@@ -49,3 +49,35 @@ Ambulans senaryosunda aynı seed ve betikli politika ile eğitim ve canlı çal�
 ```bash
 .venv/bin/python -m pytest -q -s tests/test_s06_fairness.py
 ```
+
+## Optimizasyon protokolü
+
+Öğrenilmiş politikanın etkisini ayırmak için kişi ödülüyle hard müdahalesiz soft katsayıları 0, 0,5 ve 1,0 ayrı koşul olarak tanımlandı. Soft katsayısı 1,0 ve 90 s hard eşiği tam referans koludur. Aynı ağırlıkla kapalı, 60, 90 ve 120 s çalışma anı probu, hard müdahalenin doğrudan etkisini ayrı ölçer. B07 adalet metriğindeki 90 s değerlendirme eşiği bütün kollarda sabittir. [Ablation tasarımı](ablation_study.md)
+
+### Sabit 20.000 adım ağırlıklarıyla 510–524 paneli
+
+| Hard eşik | Kişi s | Araç s | P95 s | Maks. s | >90 s | Yön farkı s | Yeşil değişimi | Müdahale toplamı | Geçen araç / yolcu | Ambulans s |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|
+| Kapalı | 15,279 | 16,028 | 49,54 | 90,93 | %1,06 | 13,85 | 11,80 | 0 | 145,27 / 604,27 | 5,00 |
+| 60 s | 15,046 | 15,638 | 47,24 | 82,27 | %0,73 | 11,50 | 12,07 | 3 | 145,67 / 604,67 | 5,00 |
+| 90 s | 15,080 | 16,009 | 49,71 | 89,20 | %0,94 | 13,07 | 11,87 | 1 | 145,07 / 604,07 | 5,00 |
+| 120 s | 15,279 | 16,028 | 49,54 | 90,93 | %1,06 | 13,85 | 11,80 | 0 | 145,27 / 604,27 | 5,00 |
+
+Müdahale sayısı 15 bölümün toplamı. Diğer sütunlar bölüm ortalamasıdır. Ambulans beklemesi ambulanslı üç bölümün ortalamasıdır. 60 s eşiğinin üç müdahalesi ve 90 s eşiğinin bir müdahalesi dengesiz trafik vakalarında oluştu. 120 s, bu panelde hiçbir müdahale üretmedi ve kapalı koşuyla aynı sonuçları verdi. 90 s, kapalı koşuya göre maksimumu kısaltırken P95’i 0,17 s yükseltti. 60 s, P95’i 2,30 s ve maksimumu 8,67 s düşürürken bölüm başına 0,27 ek yeşil değişimi üretti. Bu farklar aynı öğrenilmiş politikanın çalışma anındaki etkisidir. Ambulans önceliği açıktı ve bekleme bu probda değişmedi.
+
+30.000 adımlık Human-Centric modelindeki ayrı tanılamada 60 s eşik geliştirme panelinin P95 toleransını geri kazandırdı. Bu gözlem yeni doğrulama için aday oluşturur. Seçilen 20.000 adım modelinin 90 s ayarı araştırma artefaktında tutuldu. [30.000 adım tanılaması](rl_optimization_analysis.md)
+
+![Öğrenilmiş politikanın çalışma anı adalet eşiğine duyarlılığı](assets/rl_optimization_fairness.svg)
+
+## Nihai çalışma öncesi üç seed
+
+525–539 panelinde önceki Human-Centric 20.000 adım ağırlıklarıyla üç ajan seed’i ölçüldü. Her hard ayar için 45 bölüm. Soft katsayı, güvenlik ve ambulans önceliği sabitti. Sütunlar ortalama, son sütun bölüm başına müdahale.
+
+| Hard | Kişi s | Talep kişi s | Araç s | P95 s | Maks. s | >90 s | Yön farkı s | Araç / yolcu | Ambulans s | Yeşil | Müdahale |
+|---|---:|---:|---:|---:|---:|---:|---:|---|---:|---:|---:|
+| Kapalı | 15,535 | 17,452 | 16,572 | 47,37 | 83,78 | %0,82 | 13,02 | 147,98 / 603,64 | 0,67 | 13,53 | 0 |
+| 60 s | 15,525 | 17,442 | 16,502 | 46,61 | 83,16 | %0,67 | 12,58 | 148,11 / 602,04 | 0,67 | 13,58 | 0,089 |
+| 90 s | 15,522 | 17,439 | 16,564 | 47,22 | 83,78 | %0,76 | 12,98 | 148,00 / 603,67 | 0,67 | 13,56 | 0,022 |
+| 120 s | 15,535 | 17,452 | 16,572 | 47,37 | 83,78 | %0,82 | 13,02 | 147,98 / 603,64 | 0,67 | 13,53 | 0 |
+
+60 s P95 ve maksimumu düşürdü. Değişim seed 7’de oluştu. Seed 21 ve 42 sonuçları aynı kaldı. Üç seed’in birleşik kişi skoru 90 s’de 16,48022, 60 s’de 16,48364. Önceden sabitlenen skor artmama kuralı uyarınca nihai eğitime 90 s ile devam edildi. Sabit ağırlık probunda bazı çalışma eşikleri eğitimdekinden farklıydı. [Nihai protokol](final_training.md)
