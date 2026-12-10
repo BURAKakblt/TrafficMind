@@ -26,6 +26,7 @@ from dataclasses import asdict, dataclass, field, fields
 from pathlib import Path
 from typing import Any, ClassVar, Protocol, Sequence
 
+from simulation.adapters.models import IntersectionState
 from simulation.controllers.base import ControlDecision, StepContext, TrafficController
 from simulation.environment.actions import ACTION_SPACE_ID, Action, ActionSpace, InvalidActionError
 from simulation.environment.observation import ObservationSchema, build_observation, get_schema
@@ -167,12 +168,22 @@ class LearnedPolicyController(TrafficController):
     def on_step(self, context: StepContext) -> None:
         self._context = context
 
-    def decide(self, observation, now: float) -> ControlDecision:
+    def _consume_decision_slot(self, now: float) -> bool:
+        if self._last_decision is not None and now - self._last_decision < self.decision_interval_s - 1e-9:
+            return False
+        self._last_decision = now
+        return True
+
+    def observe(self, observation: IntersectionState, now: float) -> None:
+        # Ambulance priority skips policy inference, but the training decision
+        # interval still elapses. Resume on the same schedule as the environment.
+        self._consume_decision_slot(now)
+
+    def decide(self, observation: IntersectionState, now: float) -> ControlDecision:
         if self._context is None:
             raise RuntimeError(f"{self.controller_id} needs on_step() context before decide()")
-        if self._last_decision is not None and now - self._last_decision < self.decision_interval_s - 1e-9:
+        if not self._consume_decision_slot(now):
             return ControlDecision.keep("between decision points")
-        self._last_decision = now
         vector = build_observation(self.schema, self._context).normalized
         action = self.model.predict(vector)
         if not self.action_space.is_valid(action):

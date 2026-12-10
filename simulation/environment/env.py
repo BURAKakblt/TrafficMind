@@ -26,6 +26,7 @@ departed and left the network and nobody waits for insertion.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from math import isfinite
 from pathlib import Path
 from typing import Any, Mapping
 
@@ -66,8 +67,8 @@ class EnvConfig:
     output_dir: Path | None = None
 
     def __post_init__(self) -> None:
-        if not self.decision_interval_s > 0:
-            raise ValueError("decision_interval_s must be > 0")
+        if not isfinite(self.decision_interval_s) or self.decision_interval_s <= 0:
+            raise ValueError("decision_interval_s must be finite and > 0")
         object.__setattr__(self, "invalid_action", InvalidActionPolicy(self.invalid_action))
         get_schema(self.observation_profile)  # validates the profile
 
@@ -164,7 +165,7 @@ class TrafficSignalEnv:
             self._controller.reset()
             self._controller.attach(ControlContext.from_signals(sim.signals, settings.layout))
             sim.signals.take_control(snapshot.time_s)
-        except Exception:
+        except BaseException:
             sim.close()
             raise
         self._sim, self._snapshot, self._done = sim, snapshot, False

@@ -28,6 +28,7 @@ htmlcov/
 !.env.example
 
 # Node.js and frontend tooling
+.local-tools/
 node_modules/
 frontend/node_modules/
 frontend/dist/
