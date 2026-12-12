@@ -67,7 +67,8 @@ export interface ModelInfo {
   training_seed: number | null;
   checkpoint: number | null;
   training_budget: number | null;
-  reward: { scale?: number; fairness_weight?: number; vehicle_weight?: number } | null;
+  reward: { scale?: number; fairness_weight?: number; vehicle_weight?: number; mode?: string } | null;
+  weights_version?: string;
   fairness: { enabled: boolean; max_unserved_s: number };
   soft_threshold_s: number | null;
 }
@@ -230,6 +231,14 @@ export interface CumulativeMetrics {
 }
 
 export interface PolicyDecision {
+  adaptive?: {
+    strategy: string;
+    selector: string;
+    reason: string;
+    vehicle_max_wait_s: number;
+    vehicles_over90: number;
+    recent_changes: Array<{ time_s: number; strategy: string; reason: string }>;
+  } | null;
   time_s: number;
   controller_id: string;
   model_version: string | null;

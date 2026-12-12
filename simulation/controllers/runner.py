@@ -19,6 +19,7 @@ from simulation.adapters.traci_adapter import SimulationSettings, SumoSimulation
 from simulation.controllers.base import ControlContext, FairnessIntervention, StepContext, TrafficController
 from simulation.controllers.emergency import EmergencyPriority, EmergencyPriorityConfig, PriorityAwareController
 from simulation.controllers.learned import LearnedPolicyController
+from simulation.controllers.research_v2 import AdaptiveV2
 from simulation.environment.actions import ActionSpace
 from simulation.metrics.collector import MetricsCollector, MetricsConfig, MetricsReport, PlannedVehicle
 
@@ -39,6 +40,7 @@ class PolicyDecisionEvent(SerializableMixin):
     fairness_intervention: FairnessIntervention | None
     ambulance_priority: bool
     reason: str
+    adaptive: dict | None = None
 
 
 @dataclass(frozen=True)
@@ -164,7 +166,7 @@ class ControlledSession:
             base = self.controller.base
             priority = self.controller.last_decision
             overridden = priority is not None and priority.active
-            if isinstance(base, LearnedPolicyController) and (overridden or decision.proposed_action is not None):
+            if isinstance(base, (LearnedPolicyController, AdaptiveV2)) and (overridden or decision.proposed_action is not None):
                 applied = decision.proposed_action
                 if decision.fairness_intervention is not None:
                     applied = decision.fairness_intervention.applied_action
@@ -172,11 +174,16 @@ class ControlledSession:
                     applied = int(ActionSpace.action_for_phase(decision.phase)) if decision.phase in (
                         "north-south-green", "east-west-green",
                     ) else None
+                adaptive = None
+                if isinstance(base, AdaptiveV2):
+                    adaptive = base.last_decision_data if not overridden else None
+                    if adaptive is not None:
+                        applied = adaptive["requested"]
                 self.last_policy_decision = PolicyDecisionEvent(
                     snapshot.time_s, base.controller_id, base.model_version, decision.proposed_action, applied,
                     snapshot.intersection.signal.phase_name, decision.phase,
                     request.status.value if request is not None else None,
-                    decision.fairness_intervention, overridden, decision.reason,
+                    decision.fairness_intervention, overridden, decision.reason, adaptive,
                 )
         else:
             self.tracker.update(snapshot.intersection, snapshot.time_s)

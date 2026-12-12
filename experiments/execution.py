@@ -62,6 +62,7 @@ def execute(spec: ExperimentSpec) -> dict[str, Any]:
     )
     return {
         "training_seed": training_seed if training_seed is not None else spec.training_seed,
+        "model_sha256": card.training.get("model_sha256") if card is not None else None,
         "scenario_parameters": scenario.to_dict(),
         "controller_parameters": metrics.controller_parameters,
         "priority_settings": None if priority is None else {**asdict(priority), "policy": priority.policy.value},

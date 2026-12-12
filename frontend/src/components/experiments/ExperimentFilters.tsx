@@ -7,7 +7,7 @@ export interface FilterValues {
   scenarioId: string;
   controllerId: string;
   seed: string;
-  priority: "all" | "on" | "off";
+  priority: "main" | "all" | "on" | "off";
   reference: string;
 }
 
@@ -26,7 +26,9 @@ export function ExperimentFilters({ groups, group, values, onChange, scenarioTit
     <div className="filter-bar">
       <Field label="Deney grubu" htmlFor="f-group">
         <select id="f-group" className="input" value={values.groupId}
-          onChange={(e) => onChange({ ...values, groupId: e.target.value, scenarioId: "", controllerId: "", seed: "" })}>
+          onChange={(e) => onChange({ ...values, groupId: e.target.value, scenarioId: "", controllerId: "", seed: "",
+            priority: ["s10-final-v1", "v2-final-v1"].includes(e.target.value) ? "main" : "all",
+            reference: e.target.value === "v2-final-v1" ? "human_centric_dqn" : "fixed_time" })}>
           {groups.map((g) => (
             <option key={g.group_id} value={g.group_id}>
               {g.group_id} ({g.successful}/{g.runs} başarılı{g.created_at ? ` · ${fmtDateTime(g.created_at)}` : ""})
@@ -54,6 +56,7 @@ export function ExperimentFilters({ groups, group, values, onChange, scenarioTit
       </Field>
       <Field label="Ambulans önceliği" htmlFor="f-priority">
         <select id="f-priority" className="input" value={values.priority} onChange={(e) => set("priority", e.target.value as FilterValues["priority"])}>
+          {group && ["s10-final-v1", "v2-final-v1"].includes(group.group_id) && <option value="main">Ana deney paneli</option>}
           <option value="all">Açık ve kapalı</option>
           <option value="on">Yalnızca açık</option>
           <option value="off">Yalnızca kapalı</option>

@@ -1,10 +1,10 @@
 from __future__ import annotations
 
-from fastapi import APIRouter, Body, Depends
+from fastapi import APIRouter, Body, Depends, Request
 from starlette.concurrency import run_in_threadpool
 
-from backend.api.deps import get_manager
-from backend.core.errors import NotFoundError
+from backend.api.deps import browser_origin_allowed, get_manager
+from backend.core.errors import NotFoundError, OriginNotAllowedError
 from backend.schemas.simulation import (
     MetricsResponse,
     ResetRequest,
@@ -16,7 +16,12 @@ from backend.schemas.simulation import (
 from backend.services.catalog import build_plan
 from backend.services.simulation_manager import SimulationManager
 
-router = APIRouter(prefix="/api/simulation", tags=["simulation"])
+async def require_control_origin(request: Request) -> None:
+    if request.method in {"POST", "PATCH"} and not browser_origin_allowed(request):
+        raise OriginNotAllowedError("browser origin is not allowed to control the simulation")
+
+
+router = APIRouter(prefix="/api/simulation", tags=["simulation"], dependencies=[Depends(require_control_origin)])
 
 CONFLICT = {409: {"description": "not allowed in the current state, or controller unavailable"}}
 

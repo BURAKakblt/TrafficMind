@@ -433,3 +433,49 @@ th.cell-human { color: var(--teal-text); }
 .page--live > .kpi-strip .kpi__top { gap: 6px; }
 .page--live > .kpi-strip .kpi__icon { width: 24px; height: 24px; }
 .page--live > .kpi-strip .kpi__value { margin-top: 3px; font-size: clamp(19px, 2vw, 26px); }
+
+/* Scientific results and the interactive wait example. */
+.scientific-toolbar, .scientific-downloads {
+  display: flex;
+  align-items: end;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.scientific-toolbar { justify-content: space-between; margin-bottom: 1rem; }
+.scientific-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 0.75rem;
+}
+.scientific-tile {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.8rem;
+  border: 1px solid #d8e3eb;
+  border-radius: 0.6rem;
+  background: #f6f9fc;
+}
+.scientific-tile strong { font-size: 1.35rem; }
+.scientific-positive { color: #08765d; }
+.scientific-negative { color: #a1293d; }
+.scientific-bars { display: grid; gap: 0.55rem; margin-block: 0.75rem; }
+.scientific-bar {
+  display: grid;
+  grid-template-columns: minmax(8.5rem, 1fr) minmax(3rem, 3fr) minmax(8rem, 1fr);
+  gap: 0.25rem 0.7rem;
+  align-items: center;
+}
+.scientific-bar small { grid-column: 2 / -1; }
+.scientific-track { height: 0.7rem; border-radius: 1rem; background: #e5edf3; overflow: hidden; }
+.scientific-track i { display: block; height: 100%; background: #4778b4; border-radius: inherit; }
+.scientific-track i.is-human { background: #008477; }
+.scientific-details { margin-block: 0.75rem; }
+.scientific-details summary { cursor: pointer; font-weight: 600; }
+.scientific-road-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+.scientific-road-fields label { font-size: 0.85rem; }
+.scientific-road-fields input { width: 100%; margin-block-start: 0.25rem; }
+.compare fieldset { min-width: 0; }
+@media (max-width: 540px) {
+  .scientific-bar { grid-template-columns: minmax(7rem, 1fr) minmax(2rem, 2fr); }
+  .scientific-bar small { grid-column: auto; }
+}

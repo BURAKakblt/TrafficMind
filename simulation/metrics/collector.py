@@ -335,12 +335,15 @@ class MetricsCollector:
         planned_vehicles = planned_passengers = not_departed = not_yet_due = None
         insertion_vehicle = insertion_person = None
         due_passengers: int | None = None
+        blocked_passengers: int | None = 0 if not blocked_ids else None
         if self._planned is not None:
             planned_vehicles = len(self._planned)
             planned_passengers = sum(v.passengers for v in self._planned.values())
             not_departed = planned_vehicles - final.departed_vehicles
             not_yet_due = not_departed - len(blocked_ids)
             blocked = [self._planned[i] for i in blocked_ids if i in self._planned]
+            if len(blocked) == len(blocked_ids):
+                blocked_passengers = sum(v.passengers for v in blocked)
             if inserted_vehicle is not None and len(blocked) == len(blocked_ids):
                 # Still blocked at the end: delay so far, censored at the end.
                 insertion_vehicle = inserted_vehicle + sum(final.time_s - v.depart_s for v in blocked)
@@ -370,6 +373,7 @@ class MetricsCollector:
                 None if insertion_person is None or due_passengers is None
                 else safe_div(insertion_person + person_wait, due_passengers)
             ),
+            blocked_at_end_passengers=blocked_passengers,
         )
 
     @staticmethod

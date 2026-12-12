@@ -40,6 +40,7 @@ class DemandMetrics(SerializableMixin):
     # Demand-based delay: insertion delay + road waiting, per due vehicle/person.
     mean_demand_delay_vehicle_s: float | None
     mean_demand_delay_person_s: float | None
+    blocked_at_end_passengers: int | None = None
 
 
 @dataclass(frozen=True)

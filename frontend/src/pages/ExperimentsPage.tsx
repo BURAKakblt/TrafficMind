@@ -3,6 +3,8 @@ import { AlgorithmComparison } from "../components/experiments/AlgorithmComparis
 import { ComparisonCharts } from "../components/experiments/ComparisonCharts";
 import { ExperimentFilters, type FilterValues } from "../components/experiments/ExperimentFilters";
 import { FailedRuns } from "../components/experiments/FailedRuns";
+import { ScientificResults } from "../components/experiments/ScientificResults";
+import { V2Results } from "../components/experiments/V2Results";
 import { GroupOverview } from "../components/experiments/GroupOverview";
 import { PairedComparison } from "../components/experiments/PairedComparison";
 import { PriorityComparison } from "../components/experiments/PriorityComparison";
@@ -35,28 +37,33 @@ export function ExperimentsPage({ catalog }: { catalog: Catalog }) {
   useEffect(() => {
     const list = groups.data;
     if (!list?.length || list.some((g) => g.group_id === filters.groupId)) return;
-    const newest = [...list].sort((a, b) => (b.created_at ?? b.group_id).localeCompare(a.created_at ?? a.group_id))[0];
-    setFilters((f) => ({ ...f, groupId: newest.group_id, scenarioId: newest.scenarios[0] ?? "" }));
+    const published = list.find((g) => g.group_id === "v2-final-v1") ?? list.find((g) => g.group_id === "s10-final-v1");
+    const newest = published ?? [...list].sort((a, b) => (b.created_at ?? b.group_id).localeCompare(a.created_at ?? a.group_id))[0];
+    setFilters((f) => ({ ...f, groupId: newest.group_id, scenarioId: published ? "" : newest.scenarios[0] ?? "",
+      priority: published ? "main" : "all",
+      reference: published?.group_id === "v2-final-v1" ? "human_centric_dqn" : DEFAULT_REFERENCE }));
   }, [groups.data, filters.groupId]);
 
   const group = groups.data?.find((g) => g.group_id === filters.groupId);
+  const isV2 = group?.group_id === "v2-final-v1";
+  const isFinal = isV2 || group?.group_id === "s10-final-v1";
   const apiFilters: ApiFilters = useMemo(
     () => ({
       scenario_id: filters.scenarioId || null,
       controller_id: filters.controllerId || null,
       seed: filters.seed === "" ? null : Number(filters.seed),
-      ambulance_priority: filters.priority === "all" ? null : filters.priority === "on",
+      ambulance_priority: filters.priority === "on" ? true : filters.priority === "off" ? false : null,
     }),
     [filters.scenarioId, filters.controllerId, filters.priority, filters.seed],
   );
   const filterKey = JSON.stringify(apiFilters);
 
   const detail = useApiResource(
-    group ? (s) => api.experiments.group(group.group_id, apiFilters, s) : null,
+    group && !isV2 ? (s) => api.experiments.group(group.group_id, apiFilters, s) : null,
     [group?.group_id, filterKey],
   );
   const summary = useApiResource(
-    group ? (s) => api.experiments.summary(group.group_id, apiFilters, filters.reference, s) : null,
+    group && !isFinal ? (s) => api.experiments.summary(group.group_id, apiFilters, filters.reference, s) : null,
     [group?.group_id, filterKey, filters.reference],
   );
 
@@ -93,6 +100,8 @@ export function ExperimentsPage({ catalog }: { catalog: Catalog }) {
 
   const summaryBody = summary.data?.summary ?? null;
   const scenarioIds = [...new Set((summaryBody?.groups ?? []).map((g) => g.scenario_id))];
+  const successful = detail.data?.successful.filter((row) =>
+    !isFinal || filters.priority !== "main" || row.ambulance_priority === (row.scenario_id === "ambulance_emergency"));
 
   return (
     <div className="page">
@@ -104,6 +113,8 @@ export function ExperimentsPage({ catalog }: { catalog: Catalog }) {
         )}
       </Card>
 
+      {group?.group_id === "s10-final-v1" && <ScientificResults filters={filters} controllerName={controllerName} />}
+      {isV2 && <V2Results filters={filters} controllerName={controllerName} />}
       {group && <GroupOverview group={group} summary={summaryBody} controllerName={controllerName} />}
       <ErrorMessage error={detail.error || summary.error} onRetry={() => { detail.reload(); summary.reload(); }} />
       {(detail.loading || summary.loading) && <Loading label="Sonuçlar yükleniyor…" />}
@@ -137,7 +148,7 @@ export function ExperimentsPage({ catalog }: { catalog: Catalog }) {
           );
         })}
 
-      {detail.data && detail.data.successful.length > 0 && <RunsTable records={detail.data.successful} controllerName={controllerName} />}
+      {successful && successful.length > 0 && <RunsTable records={successful} controllerName={controllerName} />}
       {detail.data && <FailedRuns records={detail.data.failed} controllerName={controllerName} />}
     </div>
   );

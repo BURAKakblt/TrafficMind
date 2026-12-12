@@ -72,6 +72,17 @@ export function LivePage({ catalog, live, connected }: Props) {
             connected={connected}
             onStatus={live.applyStatus}
           />
+          <Card title="Kontrol algoritmaları">
+            <details className="scientific-details"><summary>Fixed-Time</summary>
+              <p>Önceden belirlenmiş yeşil sürelerini döngüyle uygular. Öğrenme yapmaz.</p></details>
+            <details className="scientific-details"><summary>Density-Based</summary>
+              <p>Araç yoğunluğu ve kuyruğu kurallarla değerlendirir. Yolcu sayısını optimizasyon hedefinde kullanmaz.</p></details>
+            <details className="scientific-details"><summary>Standard DQN</summary>
+              <p>36 giriş özelliğiyle araç beklemesini azaltmaya odaklanan pekiştirmeli öğrenme modeli.</p></details>
+            <details className="scientific-details"><summary>Human-Centric DQN</summary>
+              <p>44 giriş özelliği ve yolcu ağırlıklı maliyet kullanır. Yumuşak adalet cezası eğitimde, deterministik adalet müdahalesi çalıştırmada uygulanır.</p></details>
+            <p className="muted small">Ambulans önceliği dört algoritmada kullanılabilen ortak bir mekanizmadır.</p>
+          </Card>
           {config && <DecisionMonitor controller={controller} frame={frame} />}
         </aside>
       </div>

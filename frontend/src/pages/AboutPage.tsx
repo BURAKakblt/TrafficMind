@@ -1,4 +1,5 @@
 import { Badge } from "../components/common/Badge";
+import { useState } from "react";
 import { Card } from "../components/common/Card";
 import { Icon } from "../components/common/Icon";
 import type { Catalog } from "../hooks/useCatalog";
@@ -78,6 +79,7 @@ const LIMITATIONS = [
 
 export function AboutPage({ catalog }: { catalog: Catalog }) {
   const controllers = catalog.controllers.data ?? [];
+  const [roads, setRoads] = useState([[5, 5, 30], [1, 40, 30]]);
   return (
     <div className="page page--about">
       <Card title="Projenin amacı" className="about-hero">
@@ -90,29 +92,24 @@ export function AboutPage({ catalog }: { catalog: Catalog }) {
       </Card>
 
       <Card title="Araç odaklı ve insan odaklı yönetim">
-        <div className="compare">
-          <div className="compare__col">
-            <div className="compare__head"><Icon name="car" /> Araç odaklı</div>
-            <ul className="bullets">
-              <li>Her aracı eşit sayar: 40 yolculu otobüs ile tek kişilik otomobil aynı ağırlıktadır.</li>
-              <li>Ölçüt: kuyruktaki araç sayısı ve araç başına bekleme.</li>
-              <li>Örnek: 30 s bekleyen otobüs ve otomobil, iki araç × 30 s = 60 araç·saniye.</li>
-            </ul>
-          </div>
-          <div className="compare__col compare__col--human">
-            <div className="compare__head"><Icon name="users" /> İnsan odaklı (TrafficMind)</div>
-            <ul className="bullets">
-              <li>Bekleyen her aracı içindeki kişi sayısıyla ağırlıklandırır.</li>
-              <li>Ölçüt: toplam ve kişi başına insan beklemesi.</li>
-              <li>Aynı örnek: 40 × 30 + 1 × 30 = 1 230 kişi·saniye; otobüsü bekletmenin gerçek maliyeti görünür.</li>
-            </ul>
-          </div>
-        </div>
-        <pre className="code">toplam insan beklemesi = Σ araçlar (yolcu sayısı × birikimli bekleme)</pre>
-        <p className="muted">
-          Adalet (P95 ve maksimum bekleme), kuyruk, geçiş, giriş gecikmesi ve ambulans önceliği de birlikte izlenir; böylece insan
-          beklemesini azaltırken tek bir yönü aşırı bekleten veya araçları ağa almayan bir yöntem gizlenmez.
-        </p>
+        <div className="compare">{roads.map(([vehicles, people, wait], road) =>
+          <fieldset className={`compare__col ${road ? "compare__col--human" : ""}`} key={road}>
+            <legend>{road === 0 ? "Otomobil yaklaşımı" : "Otobüs yaklaşımı"}</legend>
+            <div className="scientific-road-fields">
+              {["Araç", "Kişi", "Bekleme (s)"].map((label, field) => <label key={label}>
+                {label}<input className="input" type="number" min="0" max="10000" step="1" value={roads[road][field]}
+                  onChange={(event) => {
+                    const value = Math.min(10000, Math.max(0, Math.round(event.target.valueAsNumber || 0)));
+                    setRoads((previous) => previous.map((row, index) =>
+                      index === road ? row.map((old, column) => column === field ? value : old) : row));
+                  }} />
+              </label>)}
+            </div>
+            <p aria-live="polite"><strong>{(vehicles * wait).toLocaleString("tr-TR")} araç·s</strong>
+              {" · "}<strong>{(people * wait).toLocaleString("tr-TR")} kişi·s</strong></p>
+          </fieldset>)}</div>
+        <p className="muted">Araç·s, bekleyen araç sayısını süreyle çarpar. Kişi·s, her aracı içindeki kişi sayısıyla ağırlıklandırır.
+          Bu basitleştirilmiş ödül örneği model tahmini içermez. Gerçek karar gözlemlere, adalet ve güvenlik kurallarına bağlıdır.</p>
       </Card>
 
       <Card title="Dört kontrol algoritması" subtitle="Kullanılabilirlik durumu backend'den canlı okunur.">
@@ -128,7 +125,7 @@ export function AboutPage({ catalog }: { catalog: Catalog }) {
                 <div className="algo__focus">{a.focus}</div>
                 <p>{a.text}</p>
                 {info && !info.available && (
-                  <p className="algo__reason">{unavailableText(info)} Bu nedenle henüz performans sonucu yoktur.</p>
+                  <p className="algo__reason">{unavailableText(info)}</p>
                 )}
                 {info && Object.keys(info.parameters).length > 0 && (
                   <div className="param-list">

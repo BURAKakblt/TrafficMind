@@ -6,6 +6,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from fastapi.testclient import TestClient
+from starlette.websockets import WebSocketDisconnect
 
 from backend.core.config import Settings
 from backend.main import create_app
@@ -133,6 +134,21 @@ class SimulationControlTests(BackendTestCase):
 
 
 class WebSocketTests(BackendTestCase):
+    def test_browser_origin_restricts_control_and_live_stream(self) -> None:
+        unknown = {"Origin": "https://example.invalid"}
+        response = self.client.post("/api/simulation/reset", headers=unknown)
+        self.assertEqual(response.status_code, 403)
+        self.assertEqual(response.json()["error"]["code"], "origin_not_allowed")
+        with self.assertRaises(WebSocketDisconnect) as rejected:
+            with self.client.websocket_connect("/ws/simulation", headers=unknown):
+                self.fail("The unknown browser origin was accepted")
+        self.assertEqual(rejected.exception.code, 1008)
+
+        trusted = {"Origin": "http://127.0.0.1:5173"}
+        self.assertEqual(self.client.post("/api/simulation/reset", headers=trusted).status_code, 200)
+        with self.client.websocket_connect("/ws/simulation", headers=trusted) as websocket:
+            self.assertEqual(websocket.receive_json()["type"], "hello")
+
     def test_live_frames_from_the_simulation(self) -> None:
         with self.client.websocket_connect("/ws/simulation") as ws:
             hello = ws.receive_json()

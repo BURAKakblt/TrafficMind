@@ -1,5 +1,8 @@
 # TrafficMind devir belgesi: kurulumdan DQN entegrasyonuna
 
+Bu belge tarihsel geliştirme devrini kaydeder. Nihai dal, model paketleri ve
+güncel çalıştırma komutları [kurulum rehberinde](installation.md) yer alır.
+
 Bu belge Sude'nin RL ve DQN çalışması (S01–S11) içindir. Simülasyon,
 klasik algoritmalar, metrikler, deney sistemi, backend ve frontend
 tamamlanmıştır (B01–B12). Bu belge projenin nasıl kurulacağını, nelerin
@@ -254,7 +257,7 @@ models/human_centric_dqn/final/model.zip
 models/human_centric_dqn/final/model_card.json
 ```
 
-`model_card.json`, [ai_integration.md](ai_integration.md#modeli-eğitimden-sonra-bağlama)
+`model_card.json`, [ai_integration.md](ai_integration.md#özel-controller-eklentisi-için-örnek-kart)
 içindeki `ModelCard` örneğiyle yazılır. Gözlem şeması, aksiyon uzayı veya
 karar aralığı koddakiyle uyuşmazsa model yüklenmez ve hata farkları
 listeler.
@@ -270,7 +273,7 @@ listeler.
 ## 8. S08 – Controller kaydına entegrasyon
 
 Kayıt modülü: `reinforcement_learning/agents/registration.py`.
-[ai_integration.md](ai_integration.md#controllerı-kayıt-sistemine-ekleme)
+[ai_integration.md](ai_integration.md#yerleşik-dqn-kaydı)
 içindeki örneği kullanın ve ona şu üç noktayı ekleyin:
 
 1. **Varsayılan model klasörü:** Config sınıfında bir varsayılan

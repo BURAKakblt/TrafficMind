@@ -53,9 +53,11 @@ def _policy(archive: bytes, profile_size: int) -> CpuPolicy:
 
 
 def _directory(controller_id: str, requested: str) -> Path:
-    expected = MODELS_ROOT / controller_id / "final" / RELEASE
-    path = Path(requested) if requested else expected
     try:
+        # Canonicalize platform aliases in the parent (such as macOS /var).
+        # Keep the model root and bundle path lexical so symlinks fail validation.
+        expected = MODELS_ROOT.parent.resolve() / MODELS_ROOT.name / controller_id / "final" / RELEASE
+        path = Path(requested) if requested else expected
         if (PROJECT_ROOT / path).resolve() != expected or expected.resolve() != expected:
             raise ValueError("Yalnız ilgili controller’ın onaylı nihai model dizini kullanılabilir.")
     except (OSError, RuntimeError) as exc:

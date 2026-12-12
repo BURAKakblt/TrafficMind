@@ -11,12 +11,14 @@ from experiments.store import RESULTS_ROOT
 API_VERSION = "0.9.0"
 WS_SCHEMA_VERSION = "1"
 
-# Vite and Create React App development servers.
+# Frontend development servers and the local OpenAPI UI.
 DEFAULT_CORS_ORIGINS = (
     "http://localhost:5173",
     "http://127.0.0.1:5173",
     "http://localhost:3000",
     "http://127.0.0.1:3000",
+    "http://localhost:8000",
+    "http://127.0.0.1:8000",
 )
 
 

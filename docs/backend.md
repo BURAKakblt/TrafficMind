@@ -220,11 +220,12 @@ dosyasıdır (ElementTree ile okunur ve önbelleklenir).
    mesajı olarak da gelir.
 4. **Sonuçlar:** `GET /api/simulation/metrics` (canlı veya son rapor) ile
    `/api/experiments...` uç noktaları.
-5. **CORS:** Varsayılan izinli kaynaklar `http://localhost:5173`,
-   `http://127.0.0.1:5173`, `http://localhost:3000` ve
-   `http://127.0.0.1:3000`. Değiştirmek için
-   `TRAFFICMIND_CORS_ORIGINS="http://localhost:5173,..."`. Sonuç klasörü
-   `TRAFFICMIND_RESULTS_ROOT` ile değiştirilebilir.
+5. **Tarayıcı kaynakları:** `localhost` ve `127.0.0.1` için varsayılan
+   portlar 5173, 3000 ve 8000’dir. CORS, simülasyonu değiştiren REST
+   istekleri ve WebSocket aynı kaynak listesini kullanır. Değiştirmek için
+   `TRAFFICMIND_CORS_ORIGINS="http://localhost:5173,..."` kullanın.
+   Origin başlığı göndermeyen komut satırı istemcileri çalışmaya devam eder.
+   Sonuç klasörü `TRAFFICMIND_RESULTS_ROOT` ile değiştirilebilir.
 
 ## Sınırlamalar
 

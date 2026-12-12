@@ -16,6 +16,8 @@ import type {
   SimulationStartRequest,
   SimulationStatus,
 } from "../types/api";
+import type { ScientificResponse } from "../types/scientific";
+import type { V2ResearchResponse } from "../types/v2";
 import { API_BASE_URL } from "./config";
 import { fromErrorBody, networkError } from "./errors";
 
@@ -94,6 +96,12 @@ export const api = {
   },
 
   experiments: {
+    researchV2: (filters: Query, signal?: AbortSignal) =>
+      request<V2ResearchResponse>("/api/experiments/v2-final-v1/v2", { query: filters, signal }),
+    scientific: (groupId: string, filters: Query, signal?: AbortSignal) =>
+      request<ScientificResponse>(`/api/experiments/${encodeURIComponent(groupId)}/scientific`, { query: filters, signal }),
+    download: (groupId: string, file: string) =>
+      buildUrl(`/api/experiments/${encodeURIComponent(groupId)}/download/${encodeURIComponent(file)}`),
     groups: (signal?: AbortSignal) => request<ExperimentGroupList>("/api/experiments", { signal }),
     group: (groupId: string, filters: ExperimentFilters, signal?: AbortSignal) =>
       request<ExperimentGroupDetail>(`/api/experiments/${encodeURIComponent(groupId)}`, {

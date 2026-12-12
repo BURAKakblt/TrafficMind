@@ -213,8 +213,9 @@ class LearnedPolicyController(TrafficController):
             "action_schema": self.card.action_space_id, "decision_interval_s": self.decision_interval_s,
             "device": training.get("device"), "network": hyper.get("net_arch"),
             "training_seed": training.get("training_seed"), "checkpoint": training.get("steps"),
-            "training_budget": hyper.get("total_steps"), "reward": training.get("reward"),
-            "fairness": asdict(self.fairness.config), "soft_threshold_s": hyper.get("waiting_threshold_s"),
+            "training_budget": hyper.get("total_steps", hyper.get("steps")), "reward": training.get("reward"),
+            "fairness": asdict(self.fairness.config),
+            "soft_threshold_s": hyper.get("waiting_threshold_s", 90 if (training.get("reward") or {}).get("mode") else None),
         }
 
     def parameters(self) -> dict[str, Any]:
