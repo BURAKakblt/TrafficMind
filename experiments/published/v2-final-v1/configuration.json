@@ -1,0 +1,5769 @@
+{
+  "group": "v2-final-v1",
+  "cases": [
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "fixed_time",
+      "seed": 6000,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "density_based",
+      "seed": 6000,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "standard_dqn",
+      "seed": 6000,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "human_centric_dqn",
+      "seed": 6000,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6000,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "v2_residual",
+      "seed": 6000,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "fixed_time",
+      "seed": 6001,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "density_based",
+      "seed": 6001,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "standard_dqn",
+      "seed": 6001,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "human_centric_dqn",
+      "seed": 6001,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6001,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "v2_residual",
+      "seed": 6001,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "fixed_time",
+      "seed": 6002,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "density_based",
+      "seed": 6002,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "standard_dqn",
+      "seed": 6002,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "human_centric_dqn",
+      "seed": 6002,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6002,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "v2_residual",
+      "seed": 6002,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "fixed_time",
+      "seed": 6003,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "density_based",
+      "seed": 6003,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "standard_dqn",
+      "seed": 6003,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "human_centric_dqn",
+      "seed": 6003,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6003,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "v2_residual",
+      "seed": 6003,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "fixed_time",
+      "seed": 6004,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "density_based",
+      "seed": 6004,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "standard_dqn",
+      "seed": 6004,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "human_centric_dqn",
+      "seed": 6004,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6004,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "v2_residual",
+      "seed": 6004,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "fixed_time",
+      "seed": 6005,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "density_based",
+      "seed": 6005,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "standard_dqn",
+      "seed": 6005,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "human_centric_dqn",
+      "seed": 6005,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6005,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "v2_residual",
+      "seed": 6005,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "fixed_time",
+      "seed": 6006,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "density_based",
+      "seed": 6006,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "standard_dqn",
+      "seed": 6006,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "human_centric_dqn",
+      "seed": 6006,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6006,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "v2_residual",
+      "seed": 6006,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "fixed_time",
+      "seed": 6007,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "density_based",
+      "seed": 6007,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "standard_dqn",
+      "seed": 6007,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "human_centric_dqn",
+      "seed": 6007,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6007,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "v2_residual",
+      "seed": 6007,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "fixed_time",
+      "seed": 6008,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "density_based",
+      "seed": 6008,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "standard_dqn",
+      "seed": 6008,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "human_centric_dqn",
+      "seed": 6008,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6008,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "v2_residual",
+      "seed": 6008,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "fixed_time",
+      "seed": 6009,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "density_based",
+      "seed": 6009,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "standard_dqn",
+      "seed": 6009,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "human_centric_dqn",
+      "seed": 6009,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6009,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "v2_residual",
+      "seed": 6009,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "fixed_time",
+      "seed": 6010,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "density_based",
+      "seed": 6010,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "standard_dqn",
+      "seed": 6010,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "human_centric_dqn",
+      "seed": 6010,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6010,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "v2_residual",
+      "seed": 6010,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "fixed_time",
+      "seed": 6011,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "density_based",
+      "seed": 6011,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "standard_dqn",
+      "seed": 6011,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "human_centric_dqn",
+      "seed": 6011,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6011,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "v2_residual",
+      "seed": 6011,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "fixed_time",
+      "seed": 6012,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "density_based",
+      "seed": 6012,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "standard_dqn",
+      "seed": 6012,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "human_centric_dqn",
+      "seed": 6012,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6012,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "v2_residual",
+      "seed": 6012,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "fixed_time",
+      "seed": 6013,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "density_based",
+      "seed": 6013,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "standard_dqn",
+      "seed": 6013,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "human_centric_dqn",
+      "seed": 6013,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6013,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "v2_residual",
+      "seed": 6013,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "fixed_time",
+      "seed": 6014,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "density_based",
+      "seed": 6014,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "standard_dqn",
+      "seed": 6014,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "human_centric_dqn",
+      "seed": 6014,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6014,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "v2_residual",
+      "seed": 6014,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "fixed_time",
+      "seed": 6015,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "density_based",
+      "seed": 6015,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "standard_dqn",
+      "seed": 6015,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "human_centric_dqn",
+      "seed": 6015,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6015,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "v2_residual",
+      "seed": 6015,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "fixed_time",
+      "seed": 6016,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "density_based",
+      "seed": 6016,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "standard_dqn",
+      "seed": 6016,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "human_centric_dqn",
+      "seed": 6016,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6016,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "v2_residual",
+      "seed": 6016,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "fixed_time",
+      "seed": 6017,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "density_based",
+      "seed": 6017,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "standard_dqn",
+      "seed": 6017,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "human_centric_dqn",
+      "seed": 6017,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6017,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "v2_residual",
+      "seed": 6017,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "fixed_time",
+      "seed": 6018,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "density_based",
+      "seed": 6018,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "standard_dqn",
+      "seed": 6018,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "human_centric_dqn",
+      "seed": 6018,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6018,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "v2_residual",
+      "seed": 6018,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "fixed_time",
+      "seed": 6019,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "density_based",
+      "seed": 6019,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "standard_dqn",
+      "seed": 6019,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "human_centric_dqn",
+      "seed": 6019,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6019,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "balanced_traffic",
+      "controller_id": "v2_residual",
+      "seed": 6019,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "fixed_time",
+      "seed": 6000,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "density_based",
+      "seed": 6000,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "standard_dqn",
+      "seed": 6000,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "human_centric_dqn",
+      "seed": 6000,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6000,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "v2_residual",
+      "seed": 6000,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "fixed_time",
+      "seed": 6001,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "density_based",
+      "seed": 6001,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "standard_dqn",
+      "seed": 6001,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "human_centric_dqn",
+      "seed": 6001,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6001,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "v2_residual",
+      "seed": 6001,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "fixed_time",
+      "seed": 6002,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "density_based",
+      "seed": 6002,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "standard_dqn",
+      "seed": 6002,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "human_centric_dqn",
+      "seed": 6002,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6002,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "v2_residual",
+      "seed": 6002,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "fixed_time",
+      "seed": 6003,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "density_based",
+      "seed": 6003,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "standard_dqn",
+      "seed": 6003,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "human_centric_dqn",
+      "seed": 6003,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6003,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "v2_residual",
+      "seed": 6003,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "fixed_time",
+      "seed": 6004,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "density_based",
+      "seed": 6004,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "standard_dqn",
+      "seed": 6004,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "human_centric_dqn",
+      "seed": 6004,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6004,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "v2_residual",
+      "seed": 6004,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "fixed_time",
+      "seed": 6005,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "density_based",
+      "seed": 6005,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "standard_dqn",
+      "seed": 6005,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "human_centric_dqn",
+      "seed": 6005,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6005,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "v2_residual",
+      "seed": 6005,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "fixed_time",
+      "seed": 6006,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "density_based",
+      "seed": 6006,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "standard_dqn",
+      "seed": 6006,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "human_centric_dqn",
+      "seed": 6006,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6006,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "v2_residual",
+      "seed": 6006,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "fixed_time",
+      "seed": 6007,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "density_based",
+      "seed": 6007,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "standard_dqn",
+      "seed": 6007,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "human_centric_dqn",
+      "seed": 6007,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6007,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "v2_residual",
+      "seed": 6007,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "fixed_time",
+      "seed": 6008,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "density_based",
+      "seed": 6008,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "standard_dqn",
+      "seed": 6008,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "human_centric_dqn",
+      "seed": 6008,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6008,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "v2_residual",
+      "seed": 6008,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "fixed_time",
+      "seed": 6009,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "density_based",
+      "seed": 6009,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "standard_dqn",
+      "seed": 6009,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "human_centric_dqn",
+      "seed": 6009,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6009,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "v2_residual",
+      "seed": 6009,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "fixed_time",
+      "seed": 6010,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "density_based",
+      "seed": 6010,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "standard_dqn",
+      "seed": 6010,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "human_centric_dqn",
+      "seed": 6010,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6010,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "v2_residual",
+      "seed": 6010,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "fixed_time",
+      "seed": 6011,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "density_based",
+      "seed": 6011,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "standard_dqn",
+      "seed": 6011,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "human_centric_dqn",
+      "seed": 6011,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6011,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "v2_residual",
+      "seed": 6011,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "fixed_time",
+      "seed": 6012,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "density_based",
+      "seed": 6012,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "standard_dqn",
+      "seed": 6012,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "human_centric_dqn",
+      "seed": 6012,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6012,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "v2_residual",
+      "seed": 6012,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "fixed_time",
+      "seed": 6013,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "density_based",
+      "seed": 6013,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "standard_dqn",
+      "seed": 6013,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "human_centric_dqn",
+      "seed": 6013,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6013,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "v2_residual",
+      "seed": 6013,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "fixed_time",
+      "seed": 6014,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "density_based",
+      "seed": 6014,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "standard_dqn",
+      "seed": 6014,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "human_centric_dqn",
+      "seed": 6014,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6014,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "v2_residual",
+      "seed": 6014,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "fixed_time",
+      "seed": 6015,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "density_based",
+      "seed": 6015,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "standard_dqn",
+      "seed": 6015,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "human_centric_dqn",
+      "seed": 6015,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6015,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "v2_residual",
+      "seed": 6015,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "fixed_time",
+      "seed": 6016,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "density_based",
+      "seed": 6016,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "standard_dqn",
+      "seed": 6016,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "human_centric_dqn",
+      "seed": 6016,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6016,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "v2_residual",
+      "seed": 6016,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "fixed_time",
+      "seed": 6017,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "density_based",
+      "seed": 6017,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "standard_dqn",
+      "seed": 6017,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "human_centric_dqn",
+      "seed": 6017,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6017,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "v2_residual",
+      "seed": 6017,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "fixed_time",
+      "seed": 6018,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "density_based",
+      "seed": 6018,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "standard_dqn",
+      "seed": 6018,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "human_centric_dqn",
+      "seed": 6018,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6018,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "v2_residual",
+      "seed": 6018,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "fixed_time",
+      "seed": 6019,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "density_based",
+      "seed": 6019,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "standard_dqn",
+      "seed": 6019,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "human_centric_dqn",
+      "seed": 6019,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6019,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "unbalanced_traffic",
+      "controller_id": "v2_residual",
+      "seed": 6019,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "fixed_time",
+      "seed": 6000,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "density_based",
+      "seed": 6000,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "standard_dqn",
+      "seed": 6000,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "human_centric_dqn",
+      "seed": 6000,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6000,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "v2_residual",
+      "seed": 6000,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "fixed_time",
+      "seed": 6001,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "density_based",
+      "seed": 6001,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "standard_dqn",
+      "seed": 6001,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "human_centric_dqn",
+      "seed": 6001,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6001,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "v2_residual",
+      "seed": 6001,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "fixed_time",
+      "seed": 6002,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "density_based",
+      "seed": 6002,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "standard_dqn",
+      "seed": 6002,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "human_centric_dqn",
+      "seed": 6002,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6002,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "v2_residual",
+      "seed": 6002,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "fixed_time",
+      "seed": 6003,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "density_based",
+      "seed": 6003,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "standard_dqn",
+      "seed": 6003,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "human_centric_dqn",
+      "seed": 6003,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6003,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "v2_residual",
+      "seed": 6003,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "fixed_time",
+      "seed": 6004,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "density_based",
+      "seed": 6004,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "standard_dqn",
+      "seed": 6004,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "human_centric_dqn",
+      "seed": 6004,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6004,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "v2_residual",
+      "seed": 6004,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "fixed_time",
+      "seed": 6005,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "density_based",
+      "seed": 6005,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "standard_dqn",
+      "seed": 6005,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "human_centric_dqn",
+      "seed": 6005,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6005,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "v2_residual",
+      "seed": 6005,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "fixed_time",
+      "seed": 6006,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "density_based",
+      "seed": 6006,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "standard_dqn",
+      "seed": 6006,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "human_centric_dqn",
+      "seed": 6006,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6006,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "v2_residual",
+      "seed": 6006,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "fixed_time",
+      "seed": 6007,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "density_based",
+      "seed": 6007,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "standard_dqn",
+      "seed": 6007,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "human_centric_dqn",
+      "seed": 6007,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6007,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "v2_residual",
+      "seed": 6007,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "fixed_time",
+      "seed": 6008,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "density_based",
+      "seed": 6008,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "standard_dqn",
+      "seed": 6008,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "human_centric_dqn",
+      "seed": 6008,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6008,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "v2_residual",
+      "seed": 6008,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "fixed_time",
+      "seed": 6009,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "density_based",
+      "seed": 6009,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "standard_dqn",
+      "seed": 6009,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "human_centric_dqn",
+      "seed": 6009,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6009,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "v2_residual",
+      "seed": 6009,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "fixed_time",
+      "seed": 6010,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "density_based",
+      "seed": 6010,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "standard_dqn",
+      "seed": 6010,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "human_centric_dqn",
+      "seed": 6010,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6010,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "v2_residual",
+      "seed": 6010,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "fixed_time",
+      "seed": 6011,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "density_based",
+      "seed": 6011,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "standard_dqn",
+      "seed": 6011,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "human_centric_dqn",
+      "seed": 6011,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6011,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "v2_residual",
+      "seed": 6011,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "fixed_time",
+      "seed": 6012,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "density_based",
+      "seed": 6012,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "standard_dqn",
+      "seed": 6012,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "human_centric_dqn",
+      "seed": 6012,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6012,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "v2_residual",
+      "seed": 6012,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "fixed_time",
+      "seed": 6013,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "density_based",
+      "seed": 6013,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "standard_dqn",
+      "seed": 6013,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "human_centric_dqn",
+      "seed": 6013,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6013,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "v2_residual",
+      "seed": 6013,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "fixed_time",
+      "seed": 6014,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "density_based",
+      "seed": 6014,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "standard_dqn",
+      "seed": 6014,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "human_centric_dqn",
+      "seed": 6014,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6014,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "v2_residual",
+      "seed": 6014,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "fixed_time",
+      "seed": 6015,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "density_based",
+      "seed": 6015,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "standard_dqn",
+      "seed": 6015,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "human_centric_dqn",
+      "seed": 6015,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6015,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "v2_residual",
+      "seed": 6015,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "fixed_time",
+      "seed": 6016,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "density_based",
+      "seed": 6016,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "standard_dqn",
+      "seed": 6016,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "human_centric_dqn",
+      "seed": 6016,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6016,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "v2_residual",
+      "seed": 6016,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "fixed_time",
+      "seed": 6017,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "density_based",
+      "seed": 6017,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "standard_dqn",
+      "seed": 6017,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "human_centric_dqn",
+      "seed": 6017,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6017,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "v2_residual",
+      "seed": 6017,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "fixed_time",
+      "seed": 6018,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "density_based",
+      "seed": 6018,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "standard_dqn",
+      "seed": 6018,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "human_centric_dqn",
+      "seed": 6018,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6018,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "v2_residual",
+      "seed": 6018,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "fixed_time",
+      "seed": 6019,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "density_based",
+      "seed": 6019,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "standard_dqn",
+      "seed": 6019,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "human_centric_dqn",
+      "seed": 6019,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6019,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "public_transport_heavy",
+      "controller_id": "v2_residual",
+      "seed": 6019,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "fixed_time",
+      "seed": 6000,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "density_based",
+      "seed": 6000,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "standard_dqn",
+      "seed": 6000,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "human_centric_dqn",
+      "seed": 6000,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6000,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "v2_residual",
+      "seed": 6000,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "fixed_time",
+      "seed": 6001,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "density_based",
+      "seed": 6001,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "standard_dqn",
+      "seed": 6001,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "human_centric_dqn",
+      "seed": 6001,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6001,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "v2_residual",
+      "seed": 6001,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "fixed_time",
+      "seed": 6002,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "density_based",
+      "seed": 6002,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "standard_dqn",
+      "seed": 6002,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "human_centric_dqn",
+      "seed": 6002,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6002,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "v2_residual",
+      "seed": 6002,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "fixed_time",
+      "seed": 6003,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "density_based",
+      "seed": 6003,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "standard_dqn",
+      "seed": 6003,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "human_centric_dqn",
+      "seed": 6003,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6003,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "v2_residual",
+      "seed": 6003,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "fixed_time",
+      "seed": 6004,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "density_based",
+      "seed": 6004,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "standard_dqn",
+      "seed": 6004,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "human_centric_dqn",
+      "seed": 6004,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6004,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "v2_residual",
+      "seed": 6004,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "fixed_time",
+      "seed": 6005,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "density_based",
+      "seed": 6005,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "standard_dqn",
+      "seed": 6005,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "human_centric_dqn",
+      "seed": 6005,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6005,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "v2_residual",
+      "seed": 6005,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "fixed_time",
+      "seed": 6006,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "density_based",
+      "seed": 6006,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "standard_dqn",
+      "seed": 6006,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "human_centric_dqn",
+      "seed": 6006,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6006,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "v2_residual",
+      "seed": 6006,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "fixed_time",
+      "seed": 6007,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "density_based",
+      "seed": 6007,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "standard_dqn",
+      "seed": 6007,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "human_centric_dqn",
+      "seed": 6007,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6007,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "v2_residual",
+      "seed": 6007,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "fixed_time",
+      "seed": 6008,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "density_based",
+      "seed": 6008,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "standard_dqn",
+      "seed": 6008,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "human_centric_dqn",
+      "seed": 6008,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6008,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "v2_residual",
+      "seed": 6008,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "fixed_time",
+      "seed": 6009,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "density_based",
+      "seed": 6009,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "standard_dqn",
+      "seed": 6009,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "human_centric_dqn",
+      "seed": 6009,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6009,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "v2_residual",
+      "seed": 6009,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "fixed_time",
+      "seed": 6010,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "density_based",
+      "seed": 6010,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "standard_dqn",
+      "seed": 6010,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "human_centric_dqn",
+      "seed": 6010,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6010,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "v2_residual",
+      "seed": 6010,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "fixed_time",
+      "seed": 6011,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "density_based",
+      "seed": 6011,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "standard_dqn",
+      "seed": 6011,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "human_centric_dqn",
+      "seed": 6011,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6011,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "v2_residual",
+      "seed": 6011,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "fixed_time",
+      "seed": 6012,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "density_based",
+      "seed": 6012,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "standard_dqn",
+      "seed": 6012,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "human_centric_dqn",
+      "seed": 6012,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6012,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "v2_residual",
+      "seed": 6012,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "fixed_time",
+      "seed": 6013,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "density_based",
+      "seed": 6013,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "standard_dqn",
+      "seed": 6013,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "human_centric_dqn",
+      "seed": 6013,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6013,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "v2_residual",
+      "seed": 6013,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "fixed_time",
+      "seed": 6014,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "density_based",
+      "seed": 6014,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "standard_dqn",
+      "seed": 6014,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "human_centric_dqn",
+      "seed": 6014,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6014,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "v2_residual",
+      "seed": 6014,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "fixed_time",
+      "seed": 6015,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "density_based",
+      "seed": 6015,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "standard_dqn",
+      "seed": 6015,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "human_centric_dqn",
+      "seed": 6015,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6015,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "v2_residual",
+      "seed": 6015,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "fixed_time",
+      "seed": 6016,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "density_based",
+      "seed": 6016,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "standard_dqn",
+      "seed": 6016,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "human_centric_dqn",
+      "seed": 6016,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6016,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "v2_residual",
+      "seed": 6016,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "fixed_time",
+      "seed": 6017,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "density_based",
+      "seed": 6017,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "standard_dqn",
+      "seed": 6017,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "human_centric_dqn",
+      "seed": 6017,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6017,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "v2_residual",
+      "seed": 6017,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "fixed_time",
+      "seed": 6018,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "density_based",
+      "seed": 6018,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "standard_dqn",
+      "seed": 6018,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "human_centric_dqn",
+      "seed": 6018,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6018,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "v2_residual",
+      "seed": 6018,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "fixed_time",
+      "seed": 6019,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "density_based",
+      "seed": 6019,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "standard_dqn",
+      "seed": 6019,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "human_centric_dqn",
+      "seed": 6019,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6019,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "rush_hour",
+      "controller_id": "v2_residual",
+      "seed": 6019,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "fixed_time",
+      "seed": 6000,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "density_based",
+      "seed": 6000,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "standard_dqn",
+      "seed": 6000,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "human_centric_dqn",
+      "seed": 6000,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6000,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "v2_residual",
+      "seed": 6000,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "fixed_time",
+      "seed": 6000,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "density_based",
+      "seed": 6000,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "standard_dqn",
+      "seed": 6000,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "human_centric_dqn",
+      "seed": 6000,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6000,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "v2_residual",
+      "seed": 6000,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "fixed_time",
+      "seed": 6001,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "density_based",
+      "seed": 6001,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "standard_dqn",
+      "seed": 6001,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "human_centric_dqn",
+      "seed": 6001,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6001,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "v2_residual",
+      "seed": 6001,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "fixed_time",
+      "seed": 6001,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "density_based",
+      "seed": 6001,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "standard_dqn",
+      "seed": 6001,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "human_centric_dqn",
+      "seed": 6001,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6001,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "v2_residual",
+      "seed": 6001,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "fixed_time",
+      "seed": 6002,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "density_based",
+      "seed": 6002,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "standard_dqn",
+      "seed": 6002,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "human_centric_dqn",
+      "seed": 6002,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6002,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "v2_residual",
+      "seed": 6002,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "fixed_time",
+      "seed": 6002,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "density_based",
+      "seed": 6002,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "standard_dqn",
+      "seed": 6002,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "human_centric_dqn",
+      "seed": 6002,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6002,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "v2_residual",
+      "seed": 6002,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "fixed_time",
+      "seed": 6003,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "density_based",
+      "seed": 6003,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "standard_dqn",
+      "seed": 6003,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "human_centric_dqn",
+      "seed": 6003,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6003,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "v2_residual",
+      "seed": 6003,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "fixed_time",
+      "seed": 6003,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "density_based",
+      "seed": 6003,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "standard_dqn",
+      "seed": 6003,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "human_centric_dqn",
+      "seed": 6003,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6003,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "v2_residual",
+      "seed": 6003,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "fixed_time",
+      "seed": 6004,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "density_based",
+      "seed": 6004,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "standard_dqn",
+      "seed": 6004,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "human_centric_dqn",
+      "seed": 6004,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6004,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "v2_residual",
+      "seed": 6004,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "fixed_time",
+      "seed": 6004,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "density_based",
+      "seed": 6004,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "standard_dqn",
+      "seed": 6004,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "human_centric_dqn",
+      "seed": 6004,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6004,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "v2_residual",
+      "seed": 6004,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "fixed_time",
+      "seed": 6005,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "density_based",
+      "seed": 6005,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "standard_dqn",
+      "seed": 6005,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "human_centric_dqn",
+      "seed": 6005,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6005,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "v2_residual",
+      "seed": 6005,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "fixed_time",
+      "seed": 6005,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "density_based",
+      "seed": 6005,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "standard_dqn",
+      "seed": 6005,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "human_centric_dqn",
+      "seed": 6005,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6005,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "v2_residual",
+      "seed": 6005,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "fixed_time",
+      "seed": 6006,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "density_based",
+      "seed": 6006,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "standard_dqn",
+      "seed": 6006,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "human_centric_dqn",
+      "seed": 6006,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6006,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "v2_residual",
+      "seed": 6006,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "fixed_time",
+      "seed": 6006,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "density_based",
+      "seed": 6006,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "standard_dqn",
+      "seed": 6006,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "human_centric_dqn",
+      "seed": 6006,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6006,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "v2_residual",
+      "seed": 6006,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "fixed_time",
+      "seed": 6007,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "density_based",
+      "seed": 6007,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "standard_dqn",
+      "seed": 6007,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "human_centric_dqn",
+      "seed": 6007,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6007,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "v2_residual",
+      "seed": 6007,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "fixed_time",
+      "seed": 6007,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "density_based",
+      "seed": 6007,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "standard_dqn",
+      "seed": 6007,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "human_centric_dqn",
+      "seed": 6007,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6007,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "v2_residual",
+      "seed": 6007,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "fixed_time",
+      "seed": 6008,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "density_based",
+      "seed": 6008,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "standard_dqn",
+      "seed": 6008,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "human_centric_dqn",
+      "seed": 6008,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6008,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "v2_residual",
+      "seed": 6008,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "fixed_time",
+      "seed": 6008,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "density_based",
+      "seed": 6008,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "standard_dqn",
+      "seed": 6008,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "human_centric_dqn",
+      "seed": 6008,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6008,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "v2_residual",
+      "seed": 6008,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "fixed_time",
+      "seed": 6009,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "density_based",
+      "seed": 6009,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "standard_dqn",
+      "seed": 6009,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "human_centric_dqn",
+      "seed": 6009,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6009,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "v2_residual",
+      "seed": 6009,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "fixed_time",
+      "seed": 6009,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "density_based",
+      "seed": 6009,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "standard_dqn",
+      "seed": 6009,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "human_centric_dqn",
+      "seed": 6009,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6009,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "v2_residual",
+      "seed": 6009,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "fixed_time",
+      "seed": 6010,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "density_based",
+      "seed": 6010,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "standard_dqn",
+      "seed": 6010,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "human_centric_dqn",
+      "seed": 6010,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6010,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "v2_residual",
+      "seed": 6010,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "fixed_time",
+      "seed": 6010,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "density_based",
+      "seed": 6010,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "standard_dqn",
+      "seed": 6010,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "human_centric_dqn",
+      "seed": 6010,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6010,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "v2_residual",
+      "seed": 6010,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "fixed_time",
+      "seed": 6011,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "density_based",
+      "seed": 6011,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "standard_dqn",
+      "seed": 6011,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "human_centric_dqn",
+      "seed": 6011,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6011,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "v2_residual",
+      "seed": 6011,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "fixed_time",
+      "seed": 6011,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "density_based",
+      "seed": 6011,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "standard_dqn",
+      "seed": 6011,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "human_centric_dqn",
+      "seed": 6011,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6011,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "v2_residual",
+      "seed": 6011,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "fixed_time",
+      "seed": 6012,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "density_based",
+      "seed": 6012,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "standard_dqn",
+      "seed": 6012,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "human_centric_dqn",
+      "seed": 6012,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6012,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "v2_residual",
+      "seed": 6012,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "fixed_time",
+      "seed": 6012,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "density_based",
+      "seed": 6012,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "standard_dqn",
+      "seed": 6012,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "human_centric_dqn",
+      "seed": 6012,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6012,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "v2_residual",
+      "seed": 6012,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "fixed_time",
+      "seed": 6013,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "density_based",
+      "seed": 6013,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "standard_dqn",
+      "seed": 6013,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "human_centric_dqn",
+      "seed": 6013,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6013,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "v2_residual",
+      "seed": 6013,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "fixed_time",
+      "seed": 6013,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "density_based",
+      "seed": 6013,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "standard_dqn",
+      "seed": 6013,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "human_centric_dqn",
+      "seed": 6013,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6013,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "v2_residual",
+      "seed": 6013,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "fixed_time",
+      "seed": 6014,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "density_based",
+      "seed": 6014,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "standard_dqn",
+      "seed": 6014,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "human_centric_dqn",
+      "seed": 6014,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6014,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "v2_residual",
+      "seed": 6014,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "fixed_time",
+      "seed": 6014,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "density_based",
+      "seed": 6014,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "standard_dqn",
+      "seed": 6014,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "human_centric_dqn",
+      "seed": 6014,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6014,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "v2_residual",
+      "seed": 6014,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "fixed_time",
+      "seed": 6015,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "density_based",
+      "seed": 6015,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "standard_dqn",
+      "seed": 6015,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "human_centric_dqn",
+      "seed": 6015,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6015,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "v2_residual",
+      "seed": 6015,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "fixed_time",
+      "seed": 6015,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "density_based",
+      "seed": 6015,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "standard_dqn",
+      "seed": 6015,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "human_centric_dqn",
+      "seed": 6015,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6015,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "v2_residual",
+      "seed": 6015,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "fixed_time",
+      "seed": 6016,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "density_based",
+      "seed": 6016,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "standard_dqn",
+      "seed": 6016,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "human_centric_dqn",
+      "seed": 6016,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6016,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "v2_residual",
+      "seed": 6016,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "fixed_time",
+      "seed": 6016,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "density_based",
+      "seed": 6016,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "standard_dqn",
+      "seed": 6016,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "human_centric_dqn",
+      "seed": 6016,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6016,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "v2_residual",
+      "seed": 6016,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "fixed_time",
+      "seed": 6017,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "density_based",
+      "seed": 6017,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "standard_dqn",
+      "seed": 6017,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "human_centric_dqn",
+      "seed": 6017,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6017,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "v2_residual",
+      "seed": 6017,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "fixed_time",
+      "seed": 6017,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "density_based",
+      "seed": 6017,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "standard_dqn",
+      "seed": 6017,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "human_centric_dqn",
+      "seed": 6017,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6017,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "v2_residual",
+      "seed": 6017,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "fixed_time",
+      "seed": 6018,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "density_based",
+      "seed": 6018,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "standard_dqn",
+      "seed": 6018,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "human_centric_dqn",
+      "seed": 6018,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6018,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "v2_residual",
+      "seed": 6018,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "fixed_time",
+      "seed": 6018,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "density_based",
+      "seed": 6018,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "standard_dqn",
+      "seed": 6018,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "human_centric_dqn",
+      "seed": 6018,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6018,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "v2_residual",
+      "seed": 6018,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "fixed_time",
+      "seed": 6019,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "density_based",
+      "seed": 6019,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "standard_dqn",
+      "seed": 6019,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "human_centric_dqn",
+      "seed": 6019,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6019,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "v2_residual",
+      "seed": 6019,
+      "duration_s": 300,
+      "ambulance_priority": true,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "fixed_time",
+      "seed": 6019,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "density_based",
+      "seed": 6019,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "standard_dqn",
+      "seed": 6019,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "human_centric_dqn",
+      "seed": 6019,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "v2_pressure_person_flow",
+      "seed": 6019,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    },
+    {
+      "scenario_id": "ambulance_emergency",
+      "controller_id": "v2_residual",
+      "seed": 6019,
+      "duration_s": 300,
+      "ambulance_priority": false,
+      "variants": true
+    }
+  ],
+  "v1_model_sha256": {
+    "standard_dqn": "b81f61beb09ea2a2e6b5ae06bc3d65f483d4fd951a400b7e8166545ae684772d",
+    "human_centric_dqn": "9294569e8759ac4628d9da1d0c51991439c847b9619e854b9ba50fb5cf5af54d"
+  }
+}

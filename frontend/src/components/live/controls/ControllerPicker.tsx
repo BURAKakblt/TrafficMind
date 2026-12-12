@@ -23,6 +23,7 @@ export function ControllerPicker({ controllers, value, onChange, disabled }: Pro
         return (
           <button
             key={c.controller_id}
+              data-controller={c.controller_id}
             type="button"
             role="radio"
             aria-checked={selected}
@@ -37,7 +38,7 @@ export function ControllerPicker({ controllers, value, onChange, disabled }: Pro
               {!c.available && <Icon name="lock" size={13} className="ctrl-option__lock" />}
               {selected && c.available && <Icon name="check" size={14} className="ctrl-option__check" />}
             </span>
-            <span className="ctrl-option__desc">{c.available ? c.description : unavailableShort(c)}</span>
+            <span className="ctrl-option__desc">{c.available ? c.description : c.unavailable_reason || unavailableShort(c)}</span>
           </button>
         );
       })}

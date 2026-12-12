@@ -53,10 +53,35 @@ export function comparedControllers(rows: Pick<SummaryGroupRow, "controller_id" 
   return [...new Set(rows.filter((r) => r.n_success > 0).map((r) => r.controller_id))].sort();
 }
 
+export function sameDemand(a: ExperimentRecord, b: ExperimentRecord): boolean {
+  return a.seed === b.seed && a.scenario_id === b.scenario_id && a.duration_s === b.duration_s
+    && Boolean(a.demand_fingerprint && a.route_file_sha256)
+    && a.demand_fingerprint === b.demand_fingerprint && a.route_file_sha256 === b.route_file_sha256;
+}
+
+/** Show aggregate comparisons only for cohorts with equal verified demand sets. */
+export function matchedComparisonGroups(rows: SummaryGroupRow[], records: ExperimentRecord[]): SummaryGroupRow[][] {
+  const cohorts = new Map<string, SummaryGroupRow[]>();
+  for (const row of rows) {
+    const members = records.filter((r) => r.scenario_id === row.scenario_id &&
+      r.controller_id === row.controller_id && r.duration_s === row.duration_s &&
+      r.ambulance_priority === row.ambulance_priority).sort((a, b) => a.seed - b.seed);
+    if (!members.length || members.length !== row.n_success ||
+        members.some((r) => !r.demand_fingerprint || !r.route_file_sha256)) continue;
+    const key = JSON.stringify([row.scenario_id, row.duration_s, row.ambulance_priority,
+      members.map((r) => [r.seed, r.demand_fingerprint, r.route_file_sha256])]);
+    const group = cohorts.get(key) ?? [];
+    group.push(row);
+    cohorts.set(key, group);
+  }
+  return [...cohorts.values()].filter((group) => group.length > 1);
+}
+
 export const RUN_COMMAND =
   ".venv/bin/python -m experiments.run_experiments \\\n" +
   "    --scenarios balanced_traffic unbalanced_traffic public_transport_heavy \\\n" +
-  "    --controllers fixed_time density_based --seeds 42 43 44 45 46 --duration 300";
+  "    --controllers fixed_time density_based standard_dqn human_centric_dqn \\\n" +
+  "    --seeds 610 --duration 300 --ambulance-priority on --group demo-610";
 
 /** RUN_COMMAND without shell line continuations (for the copy button). */
 export const RUN_COMMAND_ONE_LINE = RUN_COMMAND.replace(/\\\n\s*/g, "");

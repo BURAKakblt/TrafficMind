@@ -1,557 +1,301 @@
 # TrafficMind
 
-TrafficMind, araç yoğunluğuna ek olarak araçlardaki kişi sayısını ve insanların
-toplam bekleme süresini dikkate alan, SUMO ve pekiştirmeli öğrenme (RL) tabanlı
-bir akıllı trafik yönetimi projesidir.
+**Adaptive Human-Centric Traffic Intelligence**
 
-Bu depo B01–B12 aşamalarını içerir: paket yapısı (B01), dört kollu SUMO
-kavşağı ve çalıştırıcı (B02), TraCI adaptörü ile güvenli sinyal kontrol katmanı
-(B03), yeniden üretilebilir trafik senaryoları (B04), klasik kontrol
-algoritmaları (B05), ambulans öncelik mekanizması (B06), metrik/deney
-kayıt sistemi (B07), yapay zekâ entegrasyon altyapısı (B08), FastAPI
-backend'i (B09), React kontrol merkezi (B10), son testler (B11) ve teslim
-belgeleri (B12). DQN modelleri Sude tarafından geliştirilecektir;
-başlangıç belgesi [docs/handoff.md](docs/handoff.md).
+TrafficMind compares six traffic-signal controllers at a live SUMO intersection. It measures delay in people as well as vehicles, so a bus full of passengers counts differently from a car carrying one person.
 
-## Sorumluluklar
+[English](README.md) · [Türkçe](README_TR.md)
 
-- **Burak:** SUMO simülasyonu, klasik kontrol algoritmaları, backend ve frontend
-  altyapısı.
-- **Sude:** RL ortamı, ödül tasarımı ve DQN algoritması.
+![TrafficMind live dashboard with passenger and vehicle delay metrics, signal phases and controller selection](docs/assets/release-dashboard.png)
 
-## Teknolojiler
+![Python 3.12, Eclipse SUMO 1.29, PyTorch CPU, FastAPI REST and WebSocket, React and TypeScript](docs/assets/technology-badges.svg)
 
-- Python 3.12
-- Eclipse SUMO 1.29.0, TraCI ve sumolib
-- FastAPI, Uvicorn ve websockets
-- React, TypeScript, Vite ve Recharts (Node.js 22, npm)
-- NumPy ve Pandas
-- Pytest
+## Contents
 
-## Dizin yapısı
+- [Project overview](#project-overview) · [Application screenshots](#application-screenshots)
+- [System architecture](#system-architecture) · [Technology stack](#technology-stack) · [Control algorithms](#traffic-control-algorithms)
+- [RL architecture](#reinforcement-learning-architecture) · [Reward design](#human-centric-reward-design) · [Fairness](#fairness-mechanism) · [Emergency priority](#emergency-vehicle-priority)
+- [V1 and V2](#trafficmind-v1-and-v2) · [Training](#training-and-optimization) · [Methodology](#experimental-methodology) · [Results](#performance-results) · [Statistics](#statistical-evaluation)
+- [Installation](#installation) · [Quick start](#quick-start) · [Project structure](#project-structure) · [Testing](#testing) · [Reproducibility](#reproducibility)
+- [Limitations](#limitations) · [Future work](#future-work) · [Contributors](#contributors) · [Documentation](#documentation)
 
-```text
-simulation/                 SUMO entegrasyonu ve simülasyon katmanı
-  adapters/                 SUMO/TraCI sınırındaki adaptörler
-  controllers/              Klasik kontrol stratejileri
-  metrics/                  İnsan-merkezli metrikler
-  networks/                 Sürüm kontrollü SUMO ağ kaynakları
-  routes/                   Sürüm kontrollü rota kaynakları
-  scenarios/                Senaryo yapılandırmaları
-reinforcement_learning/     Sude'nin RL bileşenleri için ayrılmış paket
-  environments/ agents/ rewards/ training/
-backend/                    FastAPI backend'i (REST + WebSocket)
-frontend/                   React + TypeScript kontrol merkezi (B10)
-models/                     Yerel model çıktıları (ağır dosyalar Git dışıdır)
-experiments/                Tekrarlanabilir deney tanımları
-tests/                      Ortam ve altyapı doğrulama testleri
-docs/                       Mimari ve süreç belgeleri
+## Project Overview
+
+### Problem Statement
+
+Vehicle counts hide occupancy. Thirty seconds at a red light delays the rider in one car by 30 person-seconds and the 40 people on a bus by 1,200 person-seconds. A passenger-weighted objective can improve total person delay while worsening waits for some individual vehicles.
+
+### Our Approach
+
+Run fixed, rule-based and reinforcement-learning controllers on matched traffic demand. Compare in-network person delay, delay including blocked entry, vehicle tail waits and throughput. **Human-Centric DQN V1 is the recommended controller. Residual RL V2 is a research candidate.**
+
+### Key Features
+
+- Live intersection with vehicle types, signal phases, playback and a full-screen view.
+- AI Decision Monitor showing the DQN proposal, the request sent to the signal layer and runtime interventions. The Residual view also shows strategy and recent changes.
+- Shared ambulance-priority and safe signal transitions. Read-only experiment dashboards with filters and data downloads.
+- Interactive reward demonstration and two released CPU model packages for local inference.
+
+## Application Screenshots
+
+Real Chrome captures of the Turkish interface connected to FastAPI and SUMO.
+
+| Full-screen intersection | Cars and buses in a transit-heavy scenario |
+| --- | --- |
+| [![Full-screen SUMO intersection showing lane and signal states](docs/assets/light-fullscreen.png)](docs/assets/light-fullscreen.png) | [![Live public transport scenario with cars and buses](docs/assets/release-transit.png)](docs/assets/release-transit.png) |
+| **Ambulance priority** | **AI Decision Monitor** |
+| [![Ambulance highlighted during a priority phase](docs/assets/light-ambulance.png)](docs/assets/light-ambulance.png) | [![V1 monitor showing the agent suggestion, requested action and safety response](docs/assets/release-decision.png)](docs/assets/release-decision.png) |
+| **Residual RL hybrid decisions** | **Filtered algorithm comparison** |
+| [![Residual decision panel with strategy and reasons](docs/assets/release-residual.png)](docs/assets/release-residual.png) | [![Independent panel filtered by scenario, seed and vehicle P95](docs/assets/v2-filtered.png)](docs/assets/v2-filtered.png) |
+| **Historical V1 results** | **Interactive reward example** |
+| [![Historical V1 experiment dashboard](docs/assets/s10-dashboard.png)](docs/assets/s10-dashboard.png) | [![Interactive vehicle and person waiting-cost example](docs/assets/v2-about.png)](docs/assets/v2-about.png) |
+
+The independent six-controller V1/V2 dashboard is shown under [Performance results](#performance-results).
+
+## System Architecture
+
+```mermaid
+flowchart LR
+    UI["React + TypeScript dashboard"] <-->|"REST: catalog, controls, results"| API["FastAPI"]
+    API -->|"WebSocket: live frames and events"| UI
+    API --> Session["Simulation manager / controlled session"]
+    Registry["Controller registry"] --> Session
+    Obs["Traffic observations"] --> Session
+    Session --> Controls["Fixed-time, density, DQN, approach pressure, Residual RL"]
+    Controls --> Fair["Policy fairness / service rules"]
+    Session --> Emergency["Ambulance priority"]
+    Fair --> Safe["Safe signal layer"]
+    Emergency --> Safe
+    Safe -->|"phase requests"| TraCI["TraCI adapter"]
+    TraCI <--> SUMO["Eclipse SUMO"]
+    TraCI --> Obs
+    Obs --> Metrics["Metrics collector"]
+    Metrics --> API
+    Runner["Experiment runner and analysis"] --> Session
+    Runner --> Archive["Published CSV / JSON / JSONL"]
+    Archive --> API
 ```
 
-## Kurulum
+The live service and experiment runner use a shared controlled session. The Gymnasium traffic environment uses the SUMO adapter for agent training. Emergency priority can take precedence over the base controller. The signal layer enforces phase conflicts, minimum green and yellow/all-red clearance. [Architecture notes](docs/architecture.md) · [Backend](docs/backend.md) · [RL integration](docs/rl_integration.md)
 
-Bu komutlar proje kök dizininde çalıştırılmalıdır. Projeyi iCloud, OneDrive
-veya Dropbox ile eşitlenen bir klasöre koymayın. SUMO 1.29 ayrıca kurulmaz,
-`eclipse-sumo` pip paketiyle gelir.
+## Technology Stack
 
-macOS / Linux:
+| Layer | Technology |
+| --- | --- |
+| Simulation and data | Python, Eclipse SUMO, TraCI, sumolib, NumPy, pandas |
+| Learning and inference | Gymnasium, Stable-Baselines3, PyTorch |
+| API and streaming | FastAPI, Uvicorn, REST, WebSocket |
+| Dashboard | React, TypeScript, Vite, Recharts |
+| Tests and source control | pytest, HTTPX, Node.js test runner, Git, GitHub |
+
+[Python dependencies](requirements.txt) · [RL dependencies](requirements-rl.txt) · [Frontend dependencies](frontend/package.json)
+
+## Traffic Control Algorithms
+
+All six use the shared signal-safety layer and can use ambulance priority. The two V2 modes are enabled by the registry setting in [Quick Start](#quick-start).
+
+| Controller | Learning | Objective | Occupancy | Fairness / service protection | Decision |
+| --- | --- | --- | --- | --- | --- |
+| Fixed-Time | None | Predictable phase service | No | Cyclic service | Alternates greens on a timer |
+| Density-Based | None | Serve vehicle queues | No | Max-red rule and green limits | Queue and moving-vehicle score with a switching margin |
+| Standard DQN | DQN | Network and entry vehicle delay | No | Shared safety rules | Greedy action from 36 inputs |
+| Human-Centric DQN V1 | DQN | Network and entry person delay | Yes | Soft tail cost in training, 90 s phase-service guard in inference | Greedy action from 44 inputs |
+| Passenger-Aware Approach Pressure | None | Serve vehicle and passenger queues | Yes | Minimum service and 55 s persistent red-queue rule | Passenger-aware pressure with hysteresis |
+| Residual RL V2 | Frozen V1 DQN | Person delay and vehicle-tail trade-off | Yes | Inherited V1 phase guard and pressure service rules | Rule-based override of a V1 proposal when pressure requests a change and the current approach has no ready vehicles or the pressure margin is large |
+
+[Controller code](simulation/controllers/) · [V2 hybrid and pressure design](docs/v2_hybrid_controller.md) · [Residual controller card](models/trafficmind_v2/v2_residual/controller_card.json)
+
+## Reinforcement Learning Architecture
+
+```mermaid
+flowchart LR
+    SUMO["SUMO via TraCI"] --> Env["Traffic environment / Gymnasium"]
+    Env --> Input["36 standard or 44 human-centric features"]
+    Input --> Q["DQN Q-network: 64 + 64 hidden units"]
+    Q --> Actions["Hold / request north-south / request east-west"]
+    Actions --> Policy["Phase-service guard where enabled"]
+    Policy --> Safety["Safe phase execution"]
+    Safety --> SUMO
+    Env --> Reward["Reward and transition"]
+    Reward --> Replay["Replay buffer"]
+    Replay --> Update["DQN loss with target network"]
+    Update --> Q
+```
+
+The released DQNs propose an action every five simulated seconds using deterministic CPU inference. V1 adds eight occupancy features across four approaches. Residual V2 reuses this V1 policy and applies a deterministic arbitration rule. The research training candidates are separate configurations. [Environment](docs/rl_environment.md) · [Model cards](docs/final_model_cards.md) · [V2 model selection](docs/v2_model_selection.md)
+
+## Human-Centric Reward Design
+
+Suppose both approaches wait 30 seconds.
+
+| Approach | Vehicle cost | Person cost |
+| --- | ---: | ---: |
+| Five cars, five people total | 5 × 30 = 150 vehicle·s | 5 × 30 = 150 person·s |
+| One bus, 40 people | 1 × 30 = 30 vehicle·s | 40 × 30 = 1,200 person·s |
+
+This simplified reward example illustrates the effect of occupancy. The DQN's actual proposal depends on its observations, and the applied action also depends on service, priority and safety rules. Standard DQN penalizes incremental vehicle delay. Human-Centric V1 penalizes incremental person delay plus a soft excess-wait cost. Both include delays from blocked entry. [Reward equations and worked examples](docs/reward_design.md)
+
+## Fairness Mechanism
+
+V1 combines a soft cost for cumulative vehicle wait above 90 seconds with a deterministic phase-service guard for an eligible unserved approach. Pressure uses its own red-queue service rule. The published Residual candidate retains the V1 policy's phase guard, and its optional vehicle-level guard is disabled. The 90-second threshold is a trigger or reporting threshold, depending on the metric. Longer individual waits are possible. [V1 fairness](docs/fairness.md) · [V2 fairness](docs/v2_fairness.md)
+
+## Emergency Vehicle Priority
+
+When enabled, the priority layer can request the detected ambulance's approach phase before normal policy selection. The same safe phase transitions still apply. In the V2 panel, V1 ambulance wait moved from 18.10 to 0.55 seconds with priority, while overall person wait in that scenario moved from 14.18 to 14.87 seconds per person. [Paired ambulance results](experiments/published/v2-final-v1/ambulance.json)
+
+## TrafficMind V1 and V2
+
+**V1 remains the recommended controller.** Residual V2 improved validation vehicle P95 from 49.43 to 47.13 seconds, while the combined person-delay score rose from 13.96 to 14.58 s/person. It missed the predeclared research validation criterion. That validation outcome determined the recommendation before the independent panel was opened. [Selection results](docs/v2_model_selection.md) · [Pretest lock](experiments/published/v2-final-v1/pretest_lock.json)
+
+## Training and Optimization
+
+V1 completed six CPU training runs across its two DQN families and three agent seeds (7, 21, 42), each reaching 100,000 decisions. Separate development traffic and tail-wait and throughput tolerances guided checkpoint choice. Both released checkpoints are from step 30,000. V2 archived 2,325 research runs across screening, tuning, validation, ablations and resilience studies. Its strongest short-run learning family was trained for 50,400 decisions per seed on three seeds. The deployed research candidate is the Residual hybrid with the V1 checkpoint. [V1 training](docs/final_training.md) · [V2 training](docs/v2_training.md) · [Research inventory](experiments/published/v2-research/groups.json)
+
+## Experimental Methodology
+
+| Panel | Traffic seeds | Controllers | Main panel | Extra ambulance runs | Total successful |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Historical V1 / S10 | 42–46 | 4 | 100 | 20 | 120/120 |
+| Independent V1/V2 | 6000–6019 | 6 | 600 | 120 | 720/720 |
+
+Each main panel uses 300-second runs across balanced, unbalanced, transit-heavy, rush-hour and ambulance traffic. Demands are paired by scenario, seed, duration, priority setting, demand fingerprint and route SHA-256. The added ambulance runs switch priority off while keeping demand paired. Tables below show equally weighted main-panel means. [V1 protocol](docs/final_experiment_protocol.md) · [V2 protocol](docs/v2_final_experiment_protocol.md)
+
+## Performance Results
+
+### Historical V1 / S10
+
+| Controller | Person wait (s/person) | Vehicle wait (s/vehicle) | Entry-inclusive delay (s/person) | Vehicle P95 (s) |
+| --- | ---: | ---: | ---: | ---: |
+| Fixed-Time | 19.83 | 20.03 | 21.72 | 61.53 |
+| Density-Based | 14.88 | 14.45 | 16.31 | 41.06 |
+| Standard DQN | 15.49 | 14.44 | 16.71 | 42.32 |
+| **Human-Centric V1** | **14.52** | 16.65 | **15.87** | 46.12 |
+
+V1 cut person waiting by **26.76% vs Fixed-Time** and **6.26% vs Standard DQN** overall, and by **36.72% vs Standard DQN** in the transit-heavy scenario. Its overall vehicle P95 was **9.00% higher** than Standard DQN's. Density-Based led on person wait in unbalanced traffic. [Historical results CSV](experiments/published/s10-final-v1/results.csv) · [Analysis report](docs/final_project_report.md)
+
+[![Historical V1 scenario-level person and vehicle waiting times](docs/assets/s10-scenarios.svg)](docs/assets/s10-scenarios.svg)
+
+### Independent V1/V2 panel
+
+| Controller | Person wait (s/person) | Vehicle wait (s/vehicle) | Entry-inclusive (s/person) | Vehicle P95 (s) | Mean run max (s) | Over 90 s (%) | Vehicles / people crossed |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Fixed-Time | 19.40 | 20.00 | 20.66 | 60.90 | 103.72 | 1.79 | 143.39 / 602.67 |
+| Density-Based | 14.23 | 14.28 | 15.54 | 41.21 | 74.93 | 0.53 | 146.29 / 608.70 |
+| Standard DQN | 14.65 | 14.17 | 15.77 | 41.17 | 78.02 | 0.64 | 148.03 / 614.45 |
+| **Human-Centric V1 · recommended** | 13.06 | 16.32 | 14.19 | 46.86 | 82.49 | 0.67 | 145.79 / 619.63 |
+| Passenger-Aware Approach Pressure | 12.87 | 13.79 | 14.14 | **38.62** | 72.10 | 0.49 | 147.37 / 610.95 |
+| **Residual RL V2 · research** | **12.84** | 15.70 | **14.10** | 43.79 | 77.59 | 0.61 | 145.45 / 616.27 |
+
+Relative to V1, Residual reduced mean person waiting by **1.69%** and mean run-level vehicle P95 by **6.55%**. Across all 120 runs per controller, the count of vehicles waiting over 90 seconds fell from **192 to 165**. Residual led in transit-heavy traffic (6.43 vs 6.96 s/person for V1), while V1 led in unbalanced traffic (8.17 vs 8.40) and crossed more people overall. Approach Pressure had lower P95 and higher vehicle throughput than Residual. V2 also missed the study's exploratory person-delay improvement targets against Fixed-Time, Density-Based and Standard DQN. [Full V2 results](docs/v2_final_results.md) · [Independent results CSV](experiments/published/v2-final-v1/results.csv)
+
+[![V1 and V2 results dashboard showing six controllers and 600 main-panel runs](docs/assets/v2-dashboard.png)](docs/assets/v2-dashboard.png)
+
+[![Independent panel person wait, vehicle P95 and paired confidence intervals](docs/assets/v2-genel-ve-guven-araliklari.svg)](docs/assets/v2-genel-ve-guven-araliklari.svg)
+
+<details>
+<summary>Independent panel by scenario and seed, including transit and ambulance results</summary>
+
+[![V2 scenario, seed, transit and ambulance metrics](docs/assets/v2-senaryo-seed-ambulans.svg)](docs/assets/v2-senaryo-seed-ambulans.svg)
+
+</details>
+
+<details>
+<summary>Long vehicle waits, ablation and resilience measurements</summary>
+
+[![V2 vehicle waiting distribution, ablation and longer-run results](docs/assets/v2-dagilim-ablasyon-dayaniklilik.svg)](docs/assets/v2-dagilim-ablasyon-dayaniklilik.svg)
+
+</details>
+
+## Statistical Evaluation
+
+V1 reports approximate paired 95% Student t intervals over five traffic seeds. The V2 report uses paired 95% bootstrap intervals with 1,000 resamples over 20 traffic seeds. Each overall seed value averages the five scenarios. The V2 dashboard uses 500 resamples for interactive filtering.
+
+For Residual minus V1, the paired person-wait difference was **−0.22 s/person** (95% CI **[−0.65, +0.16]**). The paired vehicle P95 difference was **−3.07 s** (95% CI **[−4.38, −1.81]**). The person-wait interval includes zero. The pressure comparison also includes zero for person wait, and the exploratory comparisons carry no multiple-comparison significance claim. [V1 analysis](experiments/published/s10-final-v1/summary.json) · [V2 analysis](experiments/published/v2-final-v1/summary.json)
+
+## Installation
+
+Use **Python 3.12** and **Node.js 22.18+ within the 22.x series**. The pinned Python dependencies install SUMO 1.29.0, TraCI and the RL packages. Tested on macOS ARM64. Follow the [platform setup guide](docs/installation.md) for Windows and Linux commands, wheel requirements and troubleshooting.
+
+## Quick Start
+
+On macOS or Linux, clone the repository and start the backend.
 
 ```bash
+git clone --branch feature/rl https://github.com/BURAKakblt/TrafficMind.git
+cd TrafficMind
 python3.12 -m venv .venv
-.venv/bin/python -m pip install --upgrade pip
-.venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python -m pip check
+source .venv/bin/activate
+python -m pip install -r requirements-rl.txt
+TRAFFICMIND_CONTROLLER_MODULES=simulation.controllers.v2_registration \
+  python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
 ```
 
-Windows (PowerShell; README'deki `.venv/bin/python` yerine, ortam
-etkinken `python` kullanın):
-
-```powershell
-py -3.12 -m venv .venv
-.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
-python -m pip check
-```
-
-Kurulumdan sonra temel altyapı ve B02 XML kontrollerini çalıştırın:
+Start the frontend from the repository root in a second terminal.
 
 ```bash
-.venv/bin/python -m unittest discover -s tests -p 'test_b02_simulation.py' -v
+cd frontend
+npm ci
+npm run dev
 ```
 
-## B02 SUMO senaryosu
+Open **http://127.0.0.1:5173**. Choose **Canlı Simülasyon** for the live view, **Deney Sonuçları** for the published panels and **Proje Hakkında** for the reward example. FastAPI loads the approved model ZIPs and validates their SHA-256 against the release definitions. Residual reuses the Human-Centric ZIP. The archived panels load without training or rerunning experiments. [Windows and troubleshooting](docs/installation.md) · [Demo guide](docs/demo_guide.md)
 
-Senaryo dosyaları aşağıdaki konumlardadır:
-
-```bash
-simulation/networks/basic_intersection.net.xml   # sürüm kontrollü ağ
-simulation/routes/basic_intersection.rou.xml     # araç tipleri, rotalar, akışlar
-simulation/scenarios/basic_intersection.sumocfg  # çalışma yapılandırması
-simulation/scenarios/basic_intersection.tll.xml  # güvenli TLS programı
-```
-
-Kavşakta kuzey, güney, doğu ve batı girişleri bulunur. Her giriş için düz, sağ
-ve sol dönüş rotaları tanımlıdır. Trafik ışığı programı 30 saniye yeşil, 4 saniye
-sarı ve 2 saniye all-red güvenlik aralıklarını doğu-batı ve kuzey-güney yönleri
-için sırayla uygular. Otomobil, otobüs ve ambulans vType'ları renk, boyut, hız
-ve varsayılan kişi sayılarıyla tanımlanmıştır (sırasıyla 1, 40, 2).
-
-Headless çalıştırma (önerilen):
-
-```bash
-.venv/bin/python -m simulation.run_simulation --duration 300 --seed 42
-```
-
-Süre, seed ve kişi varsayımları değiştirilebilir:
-
-```bash
-.venv/bin/python -m simulation.run_simulation \
-  --duration 600 --seed 7 \
-  --car-passengers 1 --bus-passengers 40 --ambulance-passengers 2
-```
-
-Grafik arayüz yalnızca yerel bir display zaten mevcutsa isteğe bağlıdır; bu proje
-XQuartz kurulumu gerektirmez:
-
-```bash
-.venv/bin/python -m simulation.run_simulation --duration 300 --seed 42 --gui
-```
-
-`simulation/networks/basic_intersection.nod.xml`, `.edg.xml`, `.con.xml` ve
-`.netccfg` dosyaları kavşağın kaynaklarıdır; `basic_intersection.net.xml` bu
-kaynaklardan `netconvert` ile üretilir ve depoya alınır. Kuzey +y, doğu +x
-yönündedir. Doğu ve batı girişleri 3 şeritli (sağ, düz, sol), kuzey ve güney
-girişleri 2 şeritlidir (sağ+düz, sol). Her kolda sınıra uzanan kısa bir besleme
-(`*_feeder_*`) kenarı bulunur. Kaynaklar değişirse ağı yeniden üretin:
-
-```bash
-.venv/bin/python -m simulation.build_network          # net.xml'i yeniden üretir
-.venv/bin/python -m simulation.build_network --check  # güncel mi kontrol eder
-```
-
-`run_simulation` her adımda araç bekleme süresini vType kişi sayısıyla çarpar ve
-`total_waiting_person_seconds` değerini JSON olarak yazdırır. `--seed` aynı
-tohumla aynı araç akışlarının yeniden üretilmesini sağlar.
-
-## B03 TraCI ve simülasyon kontrolü
-
-`simulation.adapters.SumoSimulation` SUMO yaşam döngüsünü (başlatma, adım,
-durum, sıfırlama, kapatma) yönetir ve JSON'a çevrilebilir `SimulationSnapshot`
-döndürür. Trafik ışığı değişiklikleri yalnızca
-`simulation.controllers.signal_controller.SafeSignalController` üzerinden talep
-edilir; minimum yeşil, sarı ve all-red geçişleri ile ağdaki `foes` matrisine
-dayalı çakışma kontrolü bu katmanda zorunludur.
-
-```python
-from simulation.adapters import SimulationSettings, SumoSimulation
-
-with SumoSimulation(SimulationSettings(seed=42)) as sim:
-    sim.start()
-    sim.step(15)
-    sim.request_phase("east-west-green")
-    print(sim.step(10).to_json(indent=2))
-```
-
-```bash
-.venv/bin/python -m simulation.run_traci_demo --duration 60 --seed 42
-.venv/bin/python -m unittest tests.test_b02_simulation tests.test_b03_traci -v
-```
-
-## Mimari ilkeleri
-
-- SUMO entegrasyonu `simulation` altında, HTTP sınırı `backend` altında tutulur.
-- RL/DQN geliştirmesi yalnızca `reinforcement_learning` altında yapılacaktır.
-- İnsan sayısı ve insan bekleme süresi `simulation.metrics` tarafından tek
-  kaynaktan hesaplanan temel değerlendirme ölçütleridir (bkz. docs/metrics.md).
-- Kaynak ağ ve rota dosyaları sürüm kontrolüne alınır; üretilen SUMO çıktıları,
-  deney sonuçları ve büyük model ağırlıkları alınmaz.
-
-## B04 trafik senaryoları
-
-Senaryolar `simulation/scenarios` paketinde tanımlanır ve merkezi kayıttan
-(`DEFAULT_REGISTRY`) benzersiz kimlikle seçilir.
-
-> **Not:** Geliş oranları, otobüs oranları, dönüş oranları ve yolcu sayıları
-> farklı trafik koşulları oluşturmak için seçilmiş **simülasyon
-> varsayımlarıdır**; gerçek şehir ölçümleri değildir.
-
-| Kimlik | Açıklama | Varsayılan talep (araç/saat) | Otobüs | Süre |
-|---|---|---|---|---|
-| `balanced_traffic` | Dört yönde dengeli, orta yoğunluk | K/G/D/B: 450 | %5 | 600 s |
-| `unbalanced_traffic` | Bir yönde yüksek, diğerlerinde düşük/orta | K 950, G 400, D 200, B 200 | %5 | 600 s |
-| `public_transport_heavy` | Doğu-batı aksı az araçlı ama otobüs ağırlıklı | K/G 500 (%4 otobüs), D/B 240 (%40 otobüs) | karışık | 600 s |
-| `rush_hour` | Dört yönde yüksek talep, uzun kuyruklar | K/G/D/B: 850 | %8 | 900 s |
-| `ambulance_emergency` | Orta-yoğun trafikte belirli anda ambulans | K/G/D/B: 600, ambulans batıdan t=180 s, düz | %5 | 600 s |
-
-Varsayılan dönüş oranları sağ/düz/sol = 0,2/0,6/0,2, yolcu sayıları
-otomobil 1, otobüs 40, ambulans 2, seed 42 ve yoğunluk çarpanı 1,0'dır.
-Ambulans önceliği uygulanmaz; bu B06 aşamasının konusudur.
-
-Araçlar her yön için ayrı, seed'li bir rastgele akıştan (Poisson gelişleri)
-tek tek üretilir ve `simulation/scenarios/generated/` altına yazılır (Git
-dışı). Aynı senaryo, parametreler ve seed her zaman bayt bayt aynı rota
-dosyasını üretir; dosya adı parametrelerin özetini (fingerprint) içerir. Bu
-sayede farklı kontrol algoritmaları aynı trafik talebiyle karşılaştırılabilir.
-
-```bash
-.venv/bin/python -m simulation.run_simulation --list-scenarios
-.venv/bin/python -m simulation.run_simulation --scenario balanced_traffic --duration 300 --seed 42
-.venv/bin/python -m simulation.run_simulation --scenario unbalanced_traffic --duration 300 --seed 42
-.venv/bin/python -m simulation.run_simulation --scenario public_transport_heavy --duration 300 --seed 42
-.venv/bin/python -m simulation.run_simulation --scenario rush_hour --duration 900 --seed 42
-.venv/bin/python -m simulation.run_simulation --scenario ambulance_emergency --duration 300 --seed 42 \
-  --ambulance-approach north --ambulance-time 90 --ambulance-turn left
-```
-
-Diğer parametreler: `--density 1.3`, `--bus-share 0.2`,
-`--turn-ratios 0.25,0.5,0.25`, `--arrival-rate north=900` (tekrarlanabilir),
-`--car-passengers`, `--bus-passengers`, `--ambulance-passengers`. Geçersiz
-değerler (ör. toplamı 1 olmayan dönüş oranları, [0,1] dışındaki otobüs oranı,
-süre dışındaki ambulans zamanı) hata mesajıyla reddedilir.
-
-Python'dan `SumoSimulation` ile:
-
-```python
-from simulation.adapters import SumoSimulation
-from simulation.scenarios import build_settings, get_scenario
-
-scenario = get_scenario("rush_hour").with_overrides(seed=7, density=1.2)
-with SumoSimulation(build_settings(scenario)) as sim:
-    sim.start()
-    snapshot = sim.step(120)
-```
-
-Testler:
-
-```bash
-.venv/bin/python -m unittest tests.test_b02_simulation tests.test_b03_traci tests.test_b04_scenarios -v
-```
-
-## B05 klasik trafik kontrol algoritmaları
-
-Tüm algoritmalar `simulation.controllers.base.TrafficController` arayüzünü
-uygular: gözlemi (`IntersectionState`) alır, `ControlDecision` (istenen yeşil
-faz veya "koru") döndürür. Algoritmalar TraCI'ye hiç erişmez; çalıştırıcı
-kararları `SafeSignalController.request_phase` üzerinden iletir. Böylece
-minimum yeşil, sarı (4 s), all-red (2 s) ve çakışma kuralları her algoritma
-için (ileride DQN dahil) zorunlu kalır.
-
-| Kimlik | Karar mekanizması | Parametreler (varsayılan) |
-|---|---|---|
-| `fixed_time` | KG ve DB sırayla yeşil alır; trafik ve yolcu sayısını dikkate almaz. Varsayılanlarla B02 SUMO programıyla birebir aynı sinyal dizisini ve sonuçları üretir (72 s döngü). | `green_s=30` (tek değer ya da grup başına `30,25`) |
-| `density_based` | Araç odaklı referans algoritma; yolcu sayısını kullanmaz. | `min_green_s=10`, `max_green_s=60`, `decision_interval_s=5`, `queue_weight=1.0`, `moving_weight=0.5`, `switch_margin=2.0`, `max_red_s=90` |
-
-`density_based` karar formülü, her faz grubu `g` için:
+## Project Structure
 
 ```text
-skor(g) = Σ (a ∈ g)  queue_weight × kuyruktaki_araç(a) + moving_weight × (araç(a) − kuyruktaki_araç(a))
+TrafficMind/
+├── backend/                  FastAPI service and WebSocket streaming
+├── frontend/                 React dashboard and frontend tests
+├── simulation/               SUMO network, scenarios, controllers and metrics
+├── reinforcement_learning/   Gymnasium adapter, rewards, training and inference
+├── experiments/
+│   └── published/            Versioned runs, analysis and research inventory
+├── models/                   Released CPU policies and controller cards
+├── tests/                    Python regression and SUMO integration tests
+└── docs/                     Reports, protocols, guides and screenshots
 ```
 
-Kuyruktaki araç, giriş yolunda 0,1 m/s altındaki araçtır. Karar yalnızca her
-`decision_interval_s` saniyede ve yeşil oturmuşken verilir. Kurallar sırasıyla:
+## Testing
 
-1. Yeşil süresi `min_green_s` altındaysa korunur.
-2. **Adalet:** Araç bekleyen ve en az `max_red_s` süredir yeşil almamış grup
-   yeşil alır.
-3. Yeşil süresi `max_green_s` değerine ulaştıysa ve başka grupta araç varsa
-   geçiş yapılır (iki gruplu programda kırmızı süre en fazla 60 + 6 s olur).
-4. Aktif grupta hiç araç yoksa ve başka grupta varsa geçiş yapılır.
-5. `skor(diğer) > skor(aktif) + switch_margin` ise geçiş yapılır (histerezis).
-6. Aksi hâlde korunur. Eşit skor aktif grubu değiştirmez; diğer gruplar
-   arasındaki eşitlikte program sırası belirleyicidir (deterministik).
+Use the Python environment from installation and run the backend checks from the project root. The headless SUMO integration tests open local sockets.
 
 ```bash
-.venv/bin/python -m simulation.run_simulation --list-controllers
-.venv/bin/python -m simulation.run_simulation --scenario balanced_traffic --controller fixed_time --duration 300 --seed 42
-.venv/bin/python -m simulation.run_simulation --scenario balanced_traffic --controller density_based --duration 300 --seed 42
-.venv/bin/python -m simulation.run_simulation --scenario rush_hour --controller density_based \
-  --controller-param max_green_s=50 --controller-param switch_margin=3
+python -m pip check
+python -m pytest -q
+python -c "from experiments.final_evaluation import verify_models; print(verify_models())"
+npm --prefix frontend test
+npm --prefix frontend run typecheck
+npm --prefix frontend run build
+git diff --check
 ```
 
-`--controller` verilmezse B02 davranışı (SUMO'nun sabit programı) sürer.
+[Testing guide](docs/testing.md) · [Model compatibility and checksums](docs/rl_integration.md)
 
-### Ön karşılaştırma
+## Reproducibility
 
-```bash
-.venv/bin/python -m simulation.compare_controllers --duration 300 --seed 42
-.venv/bin/python -m simulation.compare_controllers --scenarios public_transport_heavy --controllers sumo_program fixed_time density_based
-```
+The published archives carry the raw runs, run IDs, seed ranges, route hashes and model hashes. Use the raw data to verify reported effects without retraining. The experiment protocols describe the frozen comparison matrices. Keep generated simulation output in the ignored local output directories.
 
-Aynı senaryo, seed, süre ve rota dosyasıyla (aynı trafik talebi) çalışır.
-`not_departed` planlanıp ağa giremeyen araçlardır: `blocked` giriş yolu dolu
-olduğu için bekleyenler, `not_due` kalkış zamanı son (simüle edilmeyen) adıma
-denk gelenlerdir. **Bu tek seed'li bir ön değerlendirmedir;** nihai deney ve
-metrik altyapısı B07'de geliştirilecektir.
+| Archive | Raw runs | Summary and lock |
+| --- | --- | --- |
+| Historical V1 | [CSV](experiments/published/s10-final-v1/results.csv) · [JSON](experiments/published/s10-final-v1/results.json) | [Statistics](experiments/published/s10-final-v1/summary.json) · [Model hashes](experiments/published/s10-final-v1/model_hashes.json) |
+| Independent V1/V2 | [CSV](experiments/published/v2-final-v1/results.csv) · [JSONL](experiments/published/v2-final-v1/runs.jsonl) | [Statistics](experiments/published/v2-final-v1/summary.json) · [Lock](experiments/published/v2-final-v1/pretest_lock.json) |
+| V2 research | [Experiment inventory](experiments/published/v2-research/experiments.csv) | [Training records](experiments/published/v2-research/training.json) · [Environment](experiments/published/v2-research/environment.json) |
 
-Testler:
+## Limitations
 
-```bash
-.venv/bin/python -m unittest tests.test_b02_simulation tests.test_b03_traci tests.test_b04_scenarios tests.test_b05_controllers tests.test_b06_emergency -v
-```
+The experiments use one synthetic intersection with assumed passenger occupancies. Waits are right-censored at the episode horizon. Selection uses a limited set of training seeds. Signal-safety counters describe the simulated runs. In the V2 independent panel, zero signal violations and one SUMO emergency-braking warning were recorded.
 
-## B06 ambulans öncelik mekanizması
+## Future Work
 
-`simulation.controllers.emergency` algoritmalardan bağımsız bir katmandır.
-`PriorityAwareController` herhangi bir controller'ı (fixed_time,
-density_based, ileride DQN) sarar: normalde seçili algoritma karar verir;
-öncelik aktifken ambulansın fazını katman ister ve algoritma yalnızca
-zamanlayıcılarını günceller (`observe`). Her iki durumda da tüm talepler
-`SafeSignalController` üzerinden gider; minimum yeşil, sarı ve all-red asla
-atlanmaz. Bu nedenle kırmızı yöndeki ambulans, mevcut yeşil minimum süresini
-doldurup 4 s sarı + 2 s all-red geçtikten sonra yeşil alır.
+Calibrate traffic flows and occupancies from field measurements, extend evaluation to coordinated intersections, and test robustness on more independent traffic and longer episodes. A field deployment would require separate safety and operational validation.
 
-Bir ambulansın yaşam döngüsü:
+## Contributors
 
-1. **Algılama:** Giriş yolunda, durma çizgisine `detection_distance_m` kadar
-   yaklaşınca algılanır. Rotasından çıkış yönü bulunur; hareketin (giriş →
-   çıkış) tüm sinyal bağlantılarını yeşil yapan faz seçilir. Böyle bir faz
-   yoksa (ör. U dönüşü) öncelik verilmez (`unsupported`).
-2. **Öncelik:** Fazı her adımda talep edilir. Faz yeşilse korunur ve
-   algoritmanın kuyruğa aldığı başka bir geçiş iptal olur; kırmızıysa güvenli
-   geçiş başlatılır veya süren geçiş yönlendirilir.
-3. **Bırakma:** Ambulans çıkış yolunda `clearance_distance_m` ilerleyince
-   (`cleared`), simülasyondan kaybolunca (`lost`) ya da `max_priority_s`
-   dolunca (`timed_out`) öncelik biter ve normal algoritma devam eder. Geçmiş
-   ambulans yeniden öncelik oluşturmaz.
-4. **Birden fazla ambulans:** Öncelik, alan ambulans geçene kadar ondadır
-   (yapışkan). Sonraki ambulans politika ile seçilir: `nearest` (durma
-   çizgisine en yakın, eşitlikte araç kimliği) ya da `first_detected` (ilk
-   algılanan, eşitlikte mesafe ve kimlik).
+- **Selver Sude Özdemir** contributed the RL environment, reward and fairness design, DQN training and integration, and dashboard updates. [GitHub profile](https://github.com/SelverSudeOzdemir)
+- **Burak Akbulut** contributed the SUMO simulation, classical controllers, emergency priority, metrics and experiments infrastructure, FastAPI/WebSocket service and React dashboard. [GitHub profile](https://github.com/BURAKakblt)
 
-| Parametre | Varsayılan | CLI |
-|---|---|---|
-| `enabled` | kapalı (CLI) / açık (sınıf) | `--ambulance-priority` |
-| `detection_distance_m` | 150 m | `--priority-detection-distance` |
-| `max_priority_s` | 120 s | `--priority-max-time` |
-| `policy` | `nearest` | `--priority-policy` |
-| `clearance_distance_m` | 10 m (5,5 m'lik ambulansın arkası kavşaktan çıkar) | `--priority-clearance-distance` |
+## Documentation
 
-Varsayımlar: Ambulans vClass `emergency` olan araçtır. Bu programdaki tüm
-yeşiller izinli (`g`) olduğundan dönüş yapan ambulans SUMO'nun geçiş hakkı
-kurallarına göre çakışan akışa yol verir (`protected_movement: false`).
-Ambulansa özel SUMO ayrıcalıkları (bluelight cihazı) kullanılmaz.
-
-```bash
-.venv/bin/python -m simulation.run_simulation --scenario ambulance_emergency --controller fixed_time --duration 300 --seed 42 --ambulance-priority
-.venv/bin/python -m simulation.run_simulation --scenario ambulance_emergency --controller density_based --duration 300 --seed 42 --ambulance-priority
-# Öncelik kapalı karşılaştırma için aynı komut --ambulance-priority olmadan:
-.venv/bin/python -m simulation.run_simulation --scenario ambulance_emergency --controller fixed_time --duration 300 --seed 42
-# Dört deney (iki algoritma × öncelik kapalı/açık), aynı trafik talebiyle:
-.venv/bin/python -m simulation.compare_ambulance_priority --duration 300 --seed 42
-.venv/bin/python -m simulation.compare_ambulance_priority --duration 300 --seed 42 --ambulance-approach north --ambulance-time 40
-```
-
-Çıktıdaki `metrics.emergency` her ambulans için algılanma, öncelik talebi,
-yeşil, kavşağa giriş ve geçiş zamanlarını; öncelik süresini; toplam bekleme
-süresini ve sonucu içerir. `non_emergency_waiting_person_seconds` ambulans
-dışındaki herkesin beklemesini gösterir. Ambulanslar öncelik kapalıyken de
-izlenir. Bunlar tek seed'li ön sonuçlardır; nihai değerlendirme B07'dedir.
-
-## B07 metrik ve deney kayıt sistemi
-
-Tüm koşu metrikleri tek kaynaktan, `simulation.metrics.MetricsCollector`
-ile hesaplanır. Hesaplanan gruplar: bekleme (araç/insan; toplam/ortalama),
-adalet (maksimum, P95, eşik aşımı), yönlere göre bekleme ve kuyruk, geçen
-ve rotasını tamamlayan araç/yolcu, giriş gecikmesi ve talep bazlı gecikme,
-ambulans ve CO₂. Formüller, birimler ve sınırlamalar
-[docs/metrics.md](docs/metrics.md) dosyasındadır. Önceki `RunMetrics`
-alanları bu rapordan türetilir; B05/B06 sonuçları değişmemiştir.
-
-Deneyler `experiments` paketiyle çalıştırılır. Her koşu ayrı bir süreçte ve
-zaman aşımıyla yürür; başarısız koşu kaydedilir, diğerleri devam eder.
-Aynı senaryo ve seed için tüm controller'lar aynı rota dosyasını kullanır
-(fingerprint ve SHA-256 ile doğrulanır).
-
-```bash
-.venv/bin/python -m experiments.run_experiments \
-  --scenarios balanced_traffic unbalanced_traffic public_transport_heavy \
-  --controllers fixed_time density_based --seeds 42 43 44 45 46 --duration 300
-# Var olan bir gruba ekleme (başarılı koşular atlanır) ve ambulans önceliği:
-.venv/bin/python -m experiments.run_experiments --group b07-preliminary \
-  --scenarios rush_hour --seeds 42 43 44 --duration 300
-.venv/bin/python -m experiments.run_experiments --scenarios ambulance_emergency \
-  --seeds 42 43 --ambulance-priority both --group amb-check
-# Yalnızca özet dosyalarını yeniden üret:
-.venv/bin/python -m experiments.run_experiments --group b07-preliminary --summarize-only
-```
-
-Diğer seçenekler: `--waiting-threshold 90`, `--timeout 120`,
-`--reference fixed_time`, `--no-resume`.
-
-Çıktılar `experiments/results/<grup>/` altına yazılır (Git dışıdır):
-
-| Dosya | İçerik |
-|---|---|
-| `runs.jsonl` | Her deneme için tam JSON kaydı: kimlikler, zamanlar, durum/hata, senaryo/controller/öncelik parametreleri, yolcu varsayımları, talep fingerprint'i ve rota hash'i, Python/SUMO sürümleri, git commit'i ve çalışma ağacının temizliği, metrikler |
-| `results.csv` | Deney başına bir satır (en son deneme); metrikler `metrics.waiting.mean_person_waiting_s` gibi düzleştirilmiş sütunlardır, ölçülemeyen değer boş hücredir |
-| `summary.json` / `summary.csv` | Senaryo × controller için ortalama, standart sapma, min, maks, başarılı koşu sayısı ve `fixed_time`'a göre aynı seed'le eşleştirilmiş, yöne duyarlı iyileşme yüzdesi |
-| `experiment_notes.md` | Komutlar, parametreler, ortam, talep tutarlılığı, sonuç tabloları, araç/insan bekleme farkı ve sınırlamalar |
-| `group.json` | Grubun oluşturulma zamanı ve çağrı geçmişi |
-
-Testler:
-
-```bash
-.venv/bin/python -m unittest tests.test_b02_simulation tests.test_b03_traci tests.test_b04_scenarios tests.test_b05_controllers tests.test_b06_emergency tests.test_b07_metrics -v
-```
-
-## B08 yapay zekâ entegrasyon altyapısı
-
-`simulation.environment.TrafficSignalEnv`, algoritmadan bağımsız ve RL uyumlu
-bir arayüz sunar: `reset(seed)`, `step(action)`, `get_observation()`,
-`get_metrics()`, `close()`. Mevcut simülasyon, güvenlik katmanı, ambulans
-önceliği ve B07 metrikleri aynen kullanılır.
-
-- **Gözlem:** Sabit sıralı ve sürümlü iki profil vardır. `standard_v1` (36
-  özellik, araç odaklı) ve `human_centric_v1` (aynı 36 + 8 yolcu özelliği).
-- **Aksiyon:** `two_phase_v1`: 0 koru, 1 kuzey-güney yeşili, 2 doğu-batı
-  yeşili. Aksiyonlar yalnızca güvenlik katmanına talep olarak gider;
-  varsayılan karar aralığı 5 s'dir.
-- **Ödül verileri:** Her adım `RewardSignals` (bekleme, kuyruk, geçiş, giriş
-  gecikmesi, faz ve ambulans farkları) verir. Ödül fonksiyonu tanımlanmamıştır.
-- **Controller kaydı:** `fixed_time`, `density_based`, `standard_dqn`,
-  `human_centric_dqn`. DQN modları model entegre edilene kadar
-  *unavailable*'dır ve seçildiklerinde açık bir hata verir.
-
-Ayrıntılar: [docs/simulation_interface.md](docs/simulation_interface.md),
-[docs/ai_integration.md](docs/ai_integration.md).
-
-```bash
-.venv/bin/python -m simulation.run_simulation --list-controllers
-.venv/bin/python -m unittest tests.test_b02_simulation tests.test_b03_traci tests.test_b04_scenarios tests.test_b05_controllers tests.test_b06_emergency tests.test_b07_metrics tests.test_b08_environment -v
-```
-
-## B09 backend (FastAPI)
-
-`backend.main:create_app()` simülasyonu, controller'ları, canlı verileri ve
-deney sonuçlarını HTTP ve WebSocket üzerinden sunar. Yalnızca yerel kullanım
-içindir; kimlik doğrulama, veritabanı veya Docker yoktur.
-
-```bash
-.venv/bin/python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
-# Swagger UI: http://127.0.0.1:8000/docs   OpenAPI: /openapi.json
-```
-
-- **Simülasyon yönetimi:** Tek aktif simülasyon, tek bir worker thread'inde
-  çalışır; TraCI'ye yalnızca bu thread erişir ve event loop bloke olmaz.
-  Durumlar: `idle`, `running`, `paused`, `stopped`, `completed`, `error`.
-  `start`, `pause`, `resume`, `stop`, `reset` ve `speed` komutları vardır.
-  `speed` yalnızca oynatma hızını değiştirir; adım süresi ve metrikler aynı
-  kalır.
-- **Kontrol döngüsü:** `run_controlled`'ın döngüsü
-  `simulation.controllers.runner.ControlledSession` sınıfına çıkarıldı.
-  Backend ve deneyler aynı döngüyü kullanır; `run_controlled` sonuçları
-  değişmemiştir.
-- **REST:** `/api/health`, `/api/scenarios`, `/api/controllers`,
-  `/api/simulation/*` (kontrol, `status`, `state`, `metrics`),
-  `/api/experiments` (B07 sonuçlarını salt okunur verir, çoklu seed özeti
-  sunar) ve `/api/network` (kavşak geometrisi). B01'in `/health` uç noktası
-  uyumluluk için korunmuştur.
-- **WebSocket:** `/ws/simulation`, sürümlü zarfla `hello`, `status`,
-  `frame` (en fazla 10/s), `completed`, `error` ve `pong` mesajları gönderir.
-  Yavaş istemcilerin kuyruğu sınırlıdır.
-- **Hatalar:** Tek tip `{"error": {code, message, details}}` gövdesi
-  kullanılır. Duruma uymayan komutlar ve kullanılamayan DQN controller'ları
-  `409`, geçersiz istekler `422` döner.
-- **Yapılandırma:** `TRAFFICMIND_CORS_ORIGINS`, `TRAFFICMIND_RESULTS_ROOT`.
-
-Ayrıntılar, örnek istekler ve frontend entegrasyon notları:
-[docs/backend.md](docs/backend.md). API testleri FastAPI `TestClient`
-kullanır (`httpx`, `requirements.txt`'e eklendi).
-
-```bash
-.venv/bin/python -m pytest tests/test_b09_backend.py -v
-.venv/bin/python -m pytest -q   # B01–B09 tüm testler
-```
-
-## B10 React frontend
-
-`frontend/` altındaki React + TypeScript + Vite uygulaması, B09 API'si ve
-`/ws/simulation` üzerinden çalışan Türkçe, koyu temalı bir kontrol merkezidir:
-
-- **Canlı Simülasyon:** Gerçek SUMO geometrisinden çizilen SVG kavşak,
-  gerçek araç konumları ve yönleri, canlı trafik ışıkları ve ambulans
-  durumu. Kontrol paneli (senaryo, algoritma, seed, süre, yoğunluk, hız,
-  yolcu sayıları, ambulans önceliği; başlat, duraklat, devam, durdur,
-  sıfırla), anlık ve birikimli metrikler ile canlı Recharts grafikleri.
-- **Deney Sonuçları:** B07 deney grupları, çoklu seed ortalama ± standart
-  sapma, referansa göre eşleştirilmiş yüzde değişimler, ambulans önceliği
-  açık/kapalı karşılaştırması ve ayrı listelenen başarısız koşular. Sonuç
-  yoksa deney çalıştırma komutu gösterilir.
-- **Proje Hakkında:** Amaç, insan merkezli yaklaşım, teknolojiler, dört
-  algoritma, varsayımlar ve sınırlamalar.
-
-Algoritmaların kullanılabilirliği backend'den okunur. DQN modları model
-kaydedilince frontend değişmeden etkinleşir.
-
-Kurulum ve çalıştırma (iki terminal):
-
-```bash
-# 1) Backend (proje kökü). websockets, requirements.txt ile kurulur.
-.venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
-
-# 2) Frontend
-cd frontend
-npm install
-npm run dev        # http://127.0.0.1:5173
-```
-
-Üretim derlemesi ve önizleme:
-
-```bash
-cd frontend
-npm run build      # TypeScript kontrolü + frontend/dist/
-npm run preview    # http://127.0.0.1:5173
-```
-
-API adresi `frontend/.env` içinde `VITE_API_BASE_URL` (varsayılan
-`http://127.0.0.1:8000`) ve isteğe bağlı `VITE_WS_URL` ile değiştirilebilir;
-örnek: `frontend/.env.example`. `node_modules/` ve `dist/` Git dışıdır,
-`package-lock.json` sürüm kontrolündedir. Ayrıntılar:
-[docs/frontend.md](docs/frontend.md).
-
-## B11 son testler
-
-```bash
-.venv/bin/python -m pytest -q        # 92 passed, 1 skipped (XQuartz gerektiren GUI testi)
-cd frontend && npm test              # 23 frontend birim testi
-cd frontend && npm run build         # TypeScript kontrolü + derleme
-```
-
-B11'de eklenen testler şunları doğrular:
-
-- gerçek Uvicorn sunucusunda WebSocket bağlantısı,
-- Windows'ta SUMO dosya adlarının bulunması,
-- web formundan gelen algoritma parametrelerinin backend'de doğrulanması,
-- betikli bir sahte DQN kaydıyla model entegrasyon yolunun tamamı
-  (API → canlı koşu → deney alt süreçleri).
-
-Bu sırada düzeltilen hatalar:
-
-- Model dosyası yokken dönen düz 500 cevabı artık tek tip 409 hata
-  gövdesi.
-- Windows'ta SUMO ve `netconvert` bulunamıyordu.
-- Deney ekranında yanlış "karşılaştırılan algoritma" sayısı ve aynı
-  görünen grafik etiketleri.
-- Tam ekran ve kopyalama hata yönetimi; grafik penceresinde klavye odağı.
-
-Ayrıntılar: [docs/testing.md](docs/testing.md).
-
-## B12 teslim belgeleri
-
-| Belge | İçerik |
-|---|---|
-| [docs/handoff.md](docs/handoff.md) | Sude için kurulumdan DQN entegrasyonuna ve nihai karşılaştırmaya kadar adım adım rehber (S01–S11) |
-| [docs/architecture.md](docs/architecture.md) | Katmanlar, veri akışı, ilkeler, sahiplik |
-| [docs/simulation_interface.md](docs/simulation_interface.md) | RL ortamı, gözlem profilleri, aksiyonlar |
-| [docs/ai_integration.md](docs/ai_integration.md) | Model kartı, yükleyici, controller kaydı, hata davranışı |
-| [docs/metrics.md](docs/metrics.md) | Metrik formülleri ve istatistik |
-| [docs/backend.md](docs/backend.md), [docs/frontend.md](docs/frontend.md) | Web uygulaması |
-| [docs/testing.md](docs/testing.md) | Test kapsamı ve doğrulanan akışlar |
-
-## Geliştirme sınırı
-
-Burak'ın kapsamı (B01–B12) tamamlanmıştır. DQN algoritmaları, ödül
-fonksiyonları, eğitim, model yükleyici ve kayıt modülü (S01–S11), nihai dört
-algoritmalı karşılaştırma ve akademik raporlama Sude'nin aşamasıdır.
+- [Final academic report](docs/final_project_report.md) · [V2 research report](docs/v2_final_results.md)
+- [Architecture](docs/architecture.md) · [Model cards](docs/final_model_cards.md) · [Reward design](docs/reward_design.md)
+- [Installation](docs/installation.md) · [Demo guide](docs/demo_guide.md) · [Presentation guide](docs/presentation_guide.md)

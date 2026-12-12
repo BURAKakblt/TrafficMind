@@ -1,0 +1,194 @@
+[
+  {
+    "group": "v2-a-screen",
+    "records": 300,
+    "statuses": {
+      "success": 300
+    },
+    "cpu_wall_s": 175.33
+  },
+  {
+    "group": "v2-a-tune",
+    "records": 300,
+    "statuses": {
+      "success": 300
+    },
+    "cpu_wall_s": 172.6
+  },
+  {
+    "group": "v2-learned-references",
+    "records": 60,
+    "statuses": {
+      "success": 60
+    },
+    "cpu_wall_s": 38.34
+  },
+  {
+    "group": "v2-c-multi-seed",
+    "records": 240,
+    "statuses": {
+      "success": 240
+    },
+    "cpu_wall_s": 140.27
+  },
+  {
+    "group": "v2-d-fixed-validation",
+    "records": 640,
+    "statuses": {
+      "success": 640
+    },
+    "cpu_wall_s": 361.77
+  },
+  {
+    "group": "v2-d-learned-validation",
+    "records": 120,
+    "statuses": {
+      "success": 120
+    },
+    "cpu_wall_s": 70.03
+  },
+  {
+    "group": "v2-f-ablation",
+    "records": 200,
+    "statuses": {
+      "success": 200
+    },
+    "cpu_wall_s": 118.91
+  },
+  {
+    "group": "v2-f-resilience-600",
+    "records": 120,
+    "statuses": {
+      "success": 120
+    },
+    "cpu_wall_s": 115.38
+  },
+  {
+    "group": "v2-f-resilience-900",
+    "records": 120,
+    "statuses": {
+      "success": 120
+    },
+    "cpu_wall_s": 167.96
+  },
+  {
+    "group": "v2_learned_ppo_s7_t10080-development",
+    "records": 15,
+    "statuses": {
+      "success": 15
+    },
+    "cpu_wall_s": 9.71
+  },
+  {
+    "group": "v2_learned_double_dueling_s7_t10080-development",
+    "records": 15,
+    "statuses": {
+      "success": 15
+    },
+    "cpu_wall_s": 9.05
+  },
+  {
+    "group": "v2_learned_mixed_v1_s7_t10080-development",
+    "records": 15,
+    "statuses": {
+      "success": 15
+    },
+    "cpu_wall_s": 9.3
+  },
+  {
+    "group": "v2_learned_curriculum_s7_t10080-development",
+    "records": 15,
+    "statuses": {
+      "success": 15
+    },
+    "cpu_wall_s": 9.29
+  },
+  {
+    "group": "v2_learned_mixed_v3_s7_t10080-development",
+    "records": 15,
+    "statuses": {
+      "success": 15
+    },
+    "cpu_wall_s": 9.51
+  },
+  {
+    "group": "v2_learned_person_v1_s7_t10080-development",
+    "records": 15,
+    "statuses": {
+      "success": 15
+    },
+    "cpu_wall_s": 9.23
+  },
+  {
+    "group": "v2_learned_compact_s7_t10080-development",
+    "records": 15,
+    "statuses": {
+      "success": 15
+    },
+    "cpu_wall_s": 9.27
+  },
+  {
+    "group": "v2_learned_constrained_s7_t10080-development",
+    "records": 15,
+    "statuses": {
+      "success": 15
+    },
+    "cpu_wall_s": 9.38
+  },
+  {
+    "group": "v2_learned_double_s7_t10080-development",
+    "records": 15,
+    "statuses": {
+      "success": 15
+    },
+    "cpu_wall_s": 9.39
+  },
+  {
+    "group": "v2_learned_tail_s7_t10080-development",
+    "records": 15,
+    "statuses": {
+      "success": 15
+    },
+    "cpu_wall_s": 9.25
+  },
+  {
+    "group": "v2_learned_dynamic_s7_t10080-development",
+    "records": 15,
+    "statuses": {
+      "success": 15
+    },
+    "cpu_wall_s": 9.27
+  },
+  {
+    "group": "v2_learned_per_s7_t10080-development",
+    "records": 15,
+    "statuses": {
+      "success": 15
+    },
+    "cpu_wall_s": 9.44
+  },
+  {
+    "group": "v2_learned_pressure_warm_s7_t10080-development",
+    "records": 15,
+    "statuses": {
+      "success": 15
+    },
+    "cpu_wall_s": 9.1
+  },
+  {
+    "group": "v2_learned_dueling_s7_t10080-development",
+    "records": 15,
+    "statuses": {
+      "success": 15
+    },
+    "cpu_wall_s": 8.97
+  },
+  {
+    "group": "v2_learned_randomized_s7_t10080-development",
+    "records": 15,
+    "statuses": {
+      "success": 15
+    },
+    "cpu_wall_s": 9.46
+  }
+]

@@ -1,6 +1,6 @@
 # TrafficMind frontend (B10)
 
-React + TypeScript + Vite + Recharts + düz CSS. Türkçe arayüz, koyu temalı
+React + TypeScript + Vite + Recharts + düz CSS. Türkçe arayüz, açık temalı
 kontrol merkezi. Bütün veriler B09 backend'inden gelir. Frontend sahte
 simülasyon, grafik ya da deney sonucu üretmez.
 
@@ -129,10 +129,11 @@ SUMO:  metre, x doğu, y kuzey (yukarı)
 SVG:   ekranX = x − min_x,   ekranY = max_y − y      (1 SVG birimi = 1 m)
 ```
 
-- **Ölçekleme:** `viewBox` ile yapılır. Görüş alanı, kabın en-boy oranına
-  göre (ResizeObserver) genişletilir; böylece boş kenar kalmaz. "Kavşak"
-  dikeyde ±34 m, "Yaklaşımlar" (varsayılan) ±72 m gösterir. "Tüm ağ" ise
-  400 × 400 m ağın tamamını sığdırır.
+- **Kamera:** Varsayılan "Kavşak" görünümü merkez çevresinde dikey ±38 m,
+  "Yaklaşımlar" ±65 m gösterir. "Tüm ağ" ağ sınırlarının tamamını sığdırır.
+  Artı ve eksi düğmeleri kamerayı yakınlaştırır ve uzaklaştırır. Harita
+  fareyle sürüklenebilir ve sıfırlama varsayılan merkeze döner.
+  `ResizeObserver`, `viewBox` oranını görünüm alanına uyarlar.
 - **Ekran sabit boyutlar:** `mpp` (metre / CSS piksel) hesaplanır. Etiketler,
   ölçek çubuğu, pusula, sinyal başları ve ambulans halkası bu değerle
   ölçeklenir, böylece her yakınlaştırmada okunur kalır. Araç gövdeleri
@@ -143,14 +144,19 @@ SVG:   ekranX = x − min_x,   ekranY = max_y − y      (1 SVG birimi = 1 m)
   (`SignalHead.turn`) okunur. Oklar çok küçüleceği için "Tüm ağ"
   görünümünde gizlenir.
 - **Tam ekran:** Kavşak kartı Fullscreen API ile tam ekran yapılabilir. Aynı
-  bileşen bağlı kaldığı için canlı akış kesilmez. Tarayıcı izin vermezse
-  uyarı gösterilir.
+  bileşen bağlı kaldığı için canlı akış kesilmez. Tarayıcı yerel tam ekrana
+  izin vermezse görünüm pencereyi dolduran sunum modunda açılır. Esc veya
+  tam ekrandan çık düğmesiyle geri dönülür.
 - **Şeritler:** Her şerit gerçek `shape` çoklu çizgisi boyunca gerçek
   `width_m` genişliğinde çizilir. Şeritler 0,16 m dar çizildiği için alttaki
   açık renkli katman şerit çizgisi olarak görünür.
 - **Kavşak ögeleri:** Kavşak çokgeni `junctions[].shape`, dönüş yolları
   `internal_lanes`, durma çizgileri ise giriş şeritlerinin sonundan, yöne dik
   olarak çizilir.
+- **Şematik çevre:** Ağaçlar, yeşil parseller ve bina çatıları dekoratif SVG
+  ögeleridir. Yol bağlantıları ve şerit konumları gerçek ağ geometrisinden
+  gelir. Araçlar metre ölçeğinde çizilir. Otobüsün üzerindeki sayı, yakın
+  görünümde WebSocket karesindeki yolcu sayısını gösterir.
 - **Işıklar:** Her `traffic_lights[].signals[]` bağlantısı için durma
   çizgisinin hemen önüne, kavşak ağzına bir ışık konur. Böylece kuyruktaki
   araçlar ışıkları örtmez.
@@ -287,25 +293,24 @@ Amaç, insan merkezli yaklaşım, teknolojiler, dört algoritma, varsayımlar ve
 sınırlamalar anlatılır. Algoritmaların kullanılabilirliği
 `GET /api/controllers`'tan canlı okunur.
 
-## DQN modellerinin etkinleşmesi
+## DQN ve karar paneli
 
-Frontend'de DQN durumu sabit yazılmamıştır:
+Dört algoritma seçimi ve beş senaryo canlı katalogdan gelir. Backend
+`available` ve `unavailable_reason` alanları seçimi yönetir. Kurulu paketlerde
+DQN seçilince ambulans önceliği açık başlar. Kullanıcı koşu başlamadan ayarı
+değiştirebilir. Model bilgisi kartı, ajan seed’i ve seçilen checkpoint ile
+eğitim bütçesini ayrı gösterir.
 
-- **Kaynak:** Algoritma kartları, About sayfası ve başlatma doğrulaması
-  yalnızca `GET /api/controllers` cevabındaki `available` ve
-  `unavailable_reason` alanlarını kullanır.
-- **Etkinleştirme:** Sude DQN controller'ını ve modelini kaydettiğinde
-  (`docs/ai_integration.md`) backend
-  `TRAFFICMIND_CONTROLLER_MODULES=reinforcement_learning.agents.registration`
-  ile başlatılır.
-- **Sonuç:** `available: true` döndüğü anda kart seçilebilir olur ve
-  "Başlat" çalışır. Frontend'de değişiklik gerekmez; sayfanın yenilenmesi
-  yeterlidir.
-- **Ek controller'lar:** Kayıtta olup bu dört algoritmadan farklı olanlar da
-  listede ve About sayfasında görünür.
-- **Ret durumu:** Backend kullanılamayan bir controller'ı yine de reddederse
-  (409 `controller_unavailable`) kullanıcıya Türkçe mesaj gösterilir ve
-  başka algoritmaya geçilmez.
+Model karar paneli son gerçek WebSocket olayını gösterir. Önerilen aksiyon,
+öncelik ve adalet sonrası sinyale iletilen aksiyon, güvenlik katmanının
+durumu ve gerçek sinyal fazı ayrı alanlardır. Kavşak gerçek SUMO kareleriyle
+çizilir. Kişi beklemesi öncelikli KPI, giriş gecikmesi ve P95 üst şerittedir.
+Diğer ölçümler ayrıntılı KPI grubunda yer alır. Boş ölçüm “—” olarak görünür.
+
+Deney ekranındaki toplu grafikler ve tablolar eşit seed, talep, rota, süre
+ve öncelik kümelerini birlikte gösterir. Yüzde farklarını backend eşleşmiş
+koşulardan hesaplar. Tüm koşular kayıt tablosunda erişilebilir.
+[Canlı demo](demo_guide.md)
 
 ## Bilinen sınırlamalar
 

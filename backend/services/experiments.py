@@ -14,8 +14,10 @@ from typing import Any
 
 from backend.core.errors import InvalidRequestError, NotFoundError
 from backend.schemas.experiments import ExperimentGroupInfo, ExperimentRecord
+from experiments.final_evaluation import GROUP as FINAL_GROUP, PANEL as FINAL_PANEL
+from experiments.v2_release import GROUP as V2_GROUP, PANEL as V2_PANEL
 from experiments.statistics import summarize
-from experiments.store import ResultStore
+from experiments.store import RESULTS_ROOT, ResultStore
 
 GROUP_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$")
 
@@ -24,6 +26,10 @@ def _group_dir(root: Path, group_id: str) -> Path:
     if not GROUP_ID.fullmatch(group_id) or ".." in group_id:
         raise InvalidRequestError(f"invalid experiment group id {group_id!r}")
     root = root.resolve()
+    if root == RESULTS_ROOT and group_id == FINAL_GROUP and (FINAL_PANEL / "summary.json").is_file():
+        return FINAL_PANEL
+    if root == RESULTS_ROOT and group_id == V2_GROUP and (V2_PANEL / "summary.json").is_file():
+        return V2_PANEL
     directory = (root / group_id).resolve()
     if directory.parent != root:
         raise InvalidRequestError(f"invalid experiment group id {group_id!r}")
@@ -33,10 +39,13 @@ def _group_dir(root: Path, group_id: str) -> Path:
 
 
 def list_groups(root: Path) -> list[ExperimentGroupInfo]:
-    if not root.is_dir():
-        return []
     groups = []
-    for directory in sorted(p for p in root.iterdir() if p.is_dir() and (p / "runs.jsonl").is_file()):
+    directories = list(root.iterdir()) if root.is_dir() else []
+    if root.resolve() == RESULTS_ROOT and (FINAL_PANEL / "summary.json").is_file():
+        directories = [p for p in directories if p.name != FINAL_GROUP] + [FINAL_PANEL]
+    if root.resolve() == RESULTS_ROOT and (V2_PANEL / "summary.json").is_file():
+        directories = [p for p in directories if p.name != V2_GROUP] + [V2_PANEL]
+    for directory in sorted(p for p in directories if p.is_dir() and (p / "runs.jsonl").is_file()):
         if not GROUP_ID.fullmatch(directory.name):
             continue
         records = ResultStore(directory).latest()

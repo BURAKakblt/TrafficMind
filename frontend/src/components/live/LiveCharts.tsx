@@ -70,7 +70,7 @@ export const LiveCharts = memo(function LiveCharts({ series, means, frame }: Pro
         className="chart-span-3"
         title="Ortalama bekleme süresi"
         subtitle="Araç başına ve kişi başına birikimli ortalama (s) · 2 sn'de bir güncellenir"
-        height={240}
+        height={205}
         chart={() =>
           means.length === 0 ? (
             <LineChart data={[]} />
@@ -92,7 +92,7 @@ export const LiveCharts = memo(function LiveCharts({ series, means, frame }: Pro
         className="chart-span-3"
         title="Kavşaktan geçişler"
         subtitle="Birikimli geçen araç (sol eksen) ve yolcu (sağ eksen)"
-        height={240}
+        height={205}
         chart={() => (
           <LineChart data={series} margin={MARGIN}>
             <CartesianGrid {...gridProps} />

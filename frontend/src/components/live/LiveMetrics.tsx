@@ -67,6 +67,8 @@ export function LiveMetrics({ frame, report, reportFinal }: Props) {
             <Stat label="Ortalama insan beklemesi" value={fmtNumber(report?.waiting.mean_person_waiting_s, 1)} unit="s/kişi" tone="accent"
               hint="Yolcu sayısıyla ağırlıklı ortalama" />
             <Stat label="Ortalama araç beklemesi" value={fmtNumber(report?.waiting.mean_vehicle_waiting_s, 1)} unit="s/araç" />
+            <Stat label="Giriş dahil kişi gecikmesi" value={fmtNumber(report?.demand.mean_demand_delay_person_s, 1)} unit="s/kişi" />
+            <Stat label="Adalet müdahalesi" value={fmtInt(frame?.fairness_interventions)} />
             <Stat label="Maksimum bekleme" value={fmtNumber(cumulative?.max_vehicle_waiting_s, 0)} unit="s"
               hint="Bir aracın birikimli beklemesinin en büyük değeri" />
             <Stat label="P95 araç beklemesi" value={fmtNumber(report?.fairness.p95_vehicle_waiting_s, 1)} unit="s"

@@ -22,12 +22,14 @@ the controller registry, the experiment runner and (later) the API:
 from __future__ import annotations
 
 import json
-from dataclasses import asdict, dataclass, field, fields
+from dataclasses import asdict, dataclass, field, fields, replace
 from pathlib import Path
 from typing import Any, ClassVar, Protocol, Sequence
 
-from simulation.controllers.base import ControlDecision, StepContext, TrafficController
+from simulation.adapters.models import IntersectionState
+from simulation.controllers.base import ControlContext, ControlDecision, StepContext, TrafficController
 from simulation.environment.actions import ACTION_SPACE_ID, Action, ActionSpace, InvalidActionError
+from simulation.environment.fairness import FairnessConfig, FairnessGuard
 from simulation.environment.observation import ObservationSchema, build_observation, get_schema
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
@@ -139,45 +141,87 @@ class LearnedPolicyController(TrafficController):
     controller_id = "learned_policy"
     # Subclasses pin the profile they were trained with (e.g. "standard_v1").
     expected_profile: ClassVar[str | None] = None
+    model_version: str | None = None
 
-    def __init__(self, model: PolicyModel, card: ModelCard, decision_interval_s: float | None = None) -> None:
+    def __init__(self, model: PolicyModel, card: ModelCard, decision_interval_s: float | None = None,
+                 *, fairness: FairnessConfig | None = None) -> None:
         super().__init__()
         self.schema = card.validate(self.expected_profile, decision_interval_s)
         self.model = model
         self.card = card
         self.decision_interval_s = card.decision_interval_s
         self.action_space = ActionSpace()
+        self.fairness = FairnessGuard(fairness or FairnessConfig())
         self.reset()
 
     @classmethod
     def from_directory(cls, model_dir: Path | str, loader: ModelLoader,
-                       decision_interval_s: float | None = None) -> LearnedPolicyController:
+                       decision_interval_s: float | None = None, *,
+                       fairness: FairnessConfig | None = None) -> LearnedPolicyController:
         model_dir = Path(model_dir)
         card = ModelCard.load(model_dir)
         card.validate(cls.expected_profile, decision_interval_s)
         model_path = model_dir / card.model_file
         if not model_path.is_file():
             raise ModelNotFoundError(f"model file not found: {model_path}")
-        return cls(loader.load(card, model_path), card, decision_interval_s)
+        model = loader.load(card, model_path)
+        if fairness is None:
+            return cls(model, card, decision_interval_s)
+        return cls(model, card, decision_interval_s, fairness=fairness)
 
     def reset(self) -> None:
         self._context: StepContext | None = None
         self._last_decision: float | None = None
+        self.fairness.reset()
+
+    def attach(self, context: ControlContext) -> None:
+        self.fairness.attach(context)
 
     def on_step(self, context: StepContext) -> None:
         self._context = context
 
-    def decide(self, observation, now: float) -> ControlDecision:
+    def _consume_decision_slot(self, now: float) -> bool:
+        if self._last_decision is not None and now - self._last_decision < self.decision_interval_s - 1e-9:
+            return False
+        self._last_decision = now
+        return True
+
+    def observe(self, observation: IntersectionState, now: float) -> None:
+        # Ambulance priority skips policy inference, but the training decision
+        # interval still elapses. Resume on the same schedule as the environment.
+        self.fairness.observe(observation, now)
+        self._consume_decision_slot(now)
+
+    def decide(self, observation: IntersectionState, now: float) -> ControlDecision:
         if self._context is None:
             raise RuntimeError(f"{self.controller_id} needs on_step() context before decide()")
-        if self._last_decision is not None and now - self._last_decision < self.decision_interval_s - 1e-9:
+        self.fairness.observe(observation, now)
+        if not self._consume_decision_slot(now):
             return ControlDecision.keep("between decision points")
-        self._last_decision = now
         vector = build_observation(self.schema, self._context).normalized
         action = self.model.predict(vector)
         if not self.action_space.is_valid(action):
             raise InvalidActionError(f"model returned invalid action {action!r}")
-        return self.action_space.to_decision(Action(action), observation.signal)
+        return replace(self.fairness.decide(Action(action), observation, now), proposed_action=action)
+
+    def public_model_details(self) -> dict:
+        training = self.card.training
+        hyper = training.get("hyperparameters", {})
+        return {
+            "algorithm": self.card.algorithm, "version": self.model_version,
+            "observation_profile": self.schema.profile, "observation_size": self.schema.size,
+            "action_schema": self.card.action_space_id, "decision_interval_s": self.decision_interval_s,
+            "device": training.get("device"), "network": hyper.get("net_arch"),
+            "training_seed": training.get("training_seed"), "checkpoint": training.get("steps"),
+            "training_budget": hyper.get("total_steps", hyper.get("steps")), "reward": training.get("reward"),
+            "fairness": asdict(self.fairness.config),
+            "soft_threshold_s": hyper.get("waiting_threshold_s", 90 if (training.get("reward") or {}).get("mode") else None),
+        }
 
     def parameters(self) -> dict[str, Any]:
-        return {"model_card": asdict(self.card), "decision_interval_s": self.decision_interval_s}
+        # Keep API/run provenance compact. Full validation traces stay in the package.
+        training = {key: value for key, value in self.card.training.items()
+                    if key not in ("validation", "independent_validation")}
+        card = asdict(replace(self.card, training=training))
+        return {"model_card": card, "decision_interval_s": self.decision_interval_s,
+                "fairness": asdict(self.fairness.config)}

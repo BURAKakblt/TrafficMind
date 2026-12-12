@@ -1,0 +1,1682 @@
+{
+  "group": "v2-final-v1",
+  "pilot_trials": {
+    "v2_learned_person_v1_s7_t10080": {
+      "metrics": {
+        "waiting.mean_person_waiting_s": 18.074066666666667,
+        "demand.mean_demand_delay_person_s": 21.015333333333334,
+        "waiting.mean_vehicle_waiting_s": 21.311866666666667,
+        "fairness.p95_vehicle_waiting_s": 60.58,
+        "fairness.max_vehicle_waiting_s": 83.4,
+        "fairness.share_over_threshold": 1.7026666666666666,
+        "throughput.crossed_vehicles": 147.53333333333333,
+        "throughput.crossed_passengers": 748.1999999999999,
+        "emergency.total_ambulance_waiting_s": 0.0,
+        "scientific.signal_safety_violations": 0,
+        "scientific.fairness_interventions": 0,
+        "scientific.approach_wait_gap_s": 21.27253333333333,
+        "scientific.unfinished_due_vehicles": 51.800000000000004,
+        "scientific.green_switches": 17.0,
+        "scientific.sumo_emergency_braking_warnings": 0,
+        "run.wall_clock_s": 0.6073333333333334
+      },
+      "person_score": 19.5447,
+      "eligible": false,
+      "excluded_for": [
+        "vehicle_throughput",
+        "vehicle_p95",
+        "person_score"
+      ],
+      "complete_pairs": 15
+    },
+    "v2_learned_mixed_v1_s7_t10080": {
+      "metrics": {
+        "waiting.mean_person_waiting_s": 18.5902,
+        "demand.mean_demand_delay_person_s": 20.660133333333334,
+        "waiting.mean_vehicle_waiting_s": 20.972133333333332,
+        "fairness.p95_vehicle_waiting_s": 55.88333333333333,
+        "fairness.max_vehicle_waiting_s": 82.33333333333333,
+        "fairness.share_over_threshold": 1.7939999999999998,
+        "throughput.crossed_vehicles": 150.33333333333334,
+        "throughput.crossed_passengers": 751.0,
+        "emergency.total_ambulance_waiting_s": 3.3333333333333335,
+        "scientific.signal_safety_violations": 0,
+        "scientific.fairness_interventions": 0,
+        "scientific.approach_wait_gap_s": 18.444066666666668,
+        "scientific.unfinished_due_vehicles": 48.93333333333334,
+        "scientific.green_switches": 16.6,
+        "scientific.sumo_emergency_braking_warnings": 0,
+        "run.wall_clock_s": 0.6123333333333333
+      },
+      "person_score": 19.625166666666665,
+      "eligible": false,
+      "excluded_for": [
+        "person_score"
+      ],
+      "complete_pairs": 15
+    },
+    "v2_learned_mixed_v3_s7_t10080": {
+      "metrics": {
+        "waiting.mean_person_waiting_s": 14.401466666666666,
+        "demand.mean_demand_delay_person_s": 15.990466666666666,
+        "waiting.mean_vehicle_waiting_s": 18.790666666666667,
+        "fairness.p95_vehicle_waiting_s": 50.70666666666667,
+        "fairness.max_vehicle_waiting_s": 77.8,
+        "fairness.share_over_threshold": 0.9106666666666666,
+        "throughput.crossed_vehicles": 152.66666666666666,
+        "throughput.crossed_passengers": 775.5333333333333,
+        "emergency.total_ambulance_waiting_s": 6.0,
+        "scientific.signal_safety_violations": 0,
+        "scientific.fairness_interventions": 0,
+        "scientific.approach_wait_gap_s": 14.170599999999999,
+        "scientific.unfinished_due_vehicles": 47.266666666666666,
+        "scientific.green_switches": 14.933333333333334,
+        "scientific.sumo_emergency_braking_warnings": 0,
+        "run.wall_clock_s": 0.6266666666666667
+      },
+      "person_score": 15.195966666666667,
+      "eligible": true,
+      "excluded_for": [],
+      "complete_pairs": 15
+    },
+    "v2_learned_double_s7_t10080": {
+      "metrics": {
+        "waiting.mean_person_waiting_s": 15.403599999999999,
+        "demand.mean_demand_delay_person_s": 16.926000000000002,
+        "waiting.mean_vehicle_waiting_s": 18.484933333333334,
+        "fairness.p95_vehicle_waiting_s": 49.07,
+        "fairness.max_vehicle_waiting_s": 75.06666666666666,
+        "fairness.share_over_threshold": 0.9446666666666667,
+        "throughput.crossed_vehicles": 153.46666666666667,
+        "throughput.crossed_passengers": 758.0666666666666,
+        "emergency.total_ambulance_waiting_s": 5.0,
+        "scientific.signal_safety_violations": 0,
+        "scientific.fairness_interventions": 0,
+        "scientific.approach_wait_gap_s": 12.337266666666666,
+        "scientific.unfinished_due_vehicles": 45.4,
+        "scientific.green_switches": 15.200000000000001,
+        "scientific.sumo_emergency_braking_warnings": 0,
+        "run.wall_clock_s": 0.6189333333333333
+      },
+      "person_score": 16.1648,
+      "eligible": true,
+      "excluded_for": [],
+      "complete_pairs": 15
+    },
+    "v2_learned_dueling_s7_t10080": {
+      "metrics": {
+        "waiting.mean_person_waiting_s": 15.307933333333335,
+        "demand.mean_demand_delay_person_s": 16.6854,
+        "waiting.mean_vehicle_waiting_s": 19.053533333333334,
+        "fairness.p95_vehicle_waiting_s": 52.89,
+        "fairness.max_vehicle_waiting_s": 79.6,
+        "fairness.share_over_threshold": 1.7713333333333332,
+        "throughput.crossed_vehicles": 153.46666666666667,
+        "throughput.crossed_passengers": 764.6,
+        "emergency.total_ambulance_waiting_s": 7.666666666666667,
+        "scientific.signal_safety_violations": 0,
+        "scientific.fairness_interventions": 0.06666666666666667,
+        "scientific.approach_wait_gap_s": 16.168599999999998,
+        "scientific.unfinished_due_vehicles": 46.333333333333336,
+        "scientific.green_switches": 14.466666666666667,
+        "scientific.sumo_emergency_braking_warnings": 0,
+        "run.wall_clock_s": 0.5903333333333334
+      },
+      "person_score": 15.996666666666668,
+      "eligible": true,
+      "excluded_for": [],
+      "complete_pairs": 15
+    },
+    "v2_learned_double_dueling_s7_t10080": {
+      "metrics": {
+        "waiting.mean_person_waiting_s": 13.960533333333334,
+        "demand.mean_demand_delay_person_s": 15.335999999999999,
+        "waiting.mean_vehicle_waiting_s": 19.2884,
+        "fairness.p95_vehicle_waiting_s": 53.333333333333336,
+        "fairness.max_vehicle_waiting_s": 82.0,
+        "fairness.share_over_threshold": 1.6293333333333335,
+        "throughput.crossed_vehicles": 153.46666666666667,
+        "throughput.crossed_passengers": 797.1333333333333,
+        "emergency.total_ambulance_waiting_s": 1.6666666666666667,
+        "scientific.signal_safety_violations": 0,
+        "scientific.fairness_interventions": 0,
+        "scientific.approach_wait_gap_s": 18.699066666666667,
+        "scientific.unfinished_due_vehicles": 45.6,
+        "scientific.green_switches": 14.733333333333334,
+        "scientific.sumo_emergency_braking_warnings": 0,
+        "run.wall_clock_s": 0.595
+      },
+      "person_score": 14.648266666666666,
+      "eligible": true,
+      "excluded_for": [],
+      "complete_pairs": 15
+    },
+    "v2_learned_ppo_s7_t10080": {
+      "metrics": {
+        "waiting.mean_person_waiting_s": 14.262799999999999,
+        "demand.mean_demand_delay_person_s": 15.867066666666666,
+        "waiting.mean_vehicle_waiting_s": 19.925,
+        "fairness.p95_vehicle_waiting_s": 58.916666666666664,
+        "fairness.max_vehicle_waiting_s": 84.60000000000001,
+        "fairness.share_over_threshold": 1.9346666666666665,
+        "throughput.crossed_vehicles": 151.06666666666666,
+        "throughput.crossed_passengers": 791.4666666666667,
+        "emergency.total_ambulance_waiting_s": 0.0,
+        "scientific.signal_safety_violations": 0,
+        "scientific.fairness_interventions": 0.06666666666666667,
+        "scientific.approach_wait_gap_s": 20.093466666666668,
+        "scientific.unfinished_due_vehicles": 48.4,
+        "scientific.green_switches": 14.6,
+        "scientific.sumo_emergency_braking_warnings": 0,
+        "run.wall_clock_s": 0.6394
+      },
+      "person_score": 15.064933333333332,
+      "eligible": false,
+      "excluded_for": [
+        "vehicle_p95"
+      ],
+      "complete_pairs": 15
+    },
+    "v2_learned_dynamic_s7_t10080": {
+      "metrics": {
+        "waiting.mean_person_waiting_s": 14.812,
+        "demand.mean_demand_delay_person_s": 16.405933333333333,
+        "waiting.mean_vehicle_waiting_s": 18.634533333333334,
+        "fairness.p95_vehicle_waiting_s": 48.596666666666664,
+        "fairness.max_vehicle_waiting_s": 73.6,
+        "fairness.share_over_threshold": 0.7013333333333333,
+        "throughput.crossed_vehicles": 152.66666666666666,
+        "throughput.crossed_passengers": 771.6,
+        "emergency.total_ambulance_waiting_s": 5.666666666666667,
+        "scientific.signal_safety_violations": 0,
+        "scientific.fairness_interventions": 0,
+        "scientific.approach_wait_gap_s": 13.513399999999999,
+        "scientific.unfinished_due_vehicles": 46.8,
+        "scientific.green_switches": 15.2,
+        "scientific.sumo_emergency_braking_warnings": 0,
+        "run.wall_clock_s": 0.6096
+      },
+      "person_score": 15.608966666666667,
+      "eligible": true,
+      "excluded_for": [],
+      "complete_pairs": 15
+    },
+    "v2_learned_tail_s7_t10080": {
+      "metrics": {
+        "waiting.mean_person_waiting_s": 14.796466666666667,
+        "demand.mean_demand_delay_person_s": 16.381466666666665,
+        "waiting.mean_vehicle_waiting_s": 18.72586666666667,
+        "fairness.p95_vehicle_waiting_s": 51.06333333333333,
+        "fairness.max_vehicle_waiting_s": 74.66666666666667,
+        "fairness.share_over_threshold": 0.8426666666666668,
+        "throughput.crossed_vehicles": 151.93333333333334,
+        "throughput.crossed_passengers": 787.1333333333333,
+        "emergency.total_ambulance_waiting_s": 6.333333333333333,
+        "scientific.signal_safety_violations": 0,
+        "scientific.fairness_interventions": 0,
+        "scientific.approach_wait_gap_s": 14.781333333333333,
+        "scientific.unfinished_due_vehicles": 47.0,
+        "scientific.green_switches": 15.466666666666667,
+        "scientific.sumo_emergency_braking_warnings": 0,
+        "run.wall_clock_s": 0.6088666666666667
+      },
+      "person_score": 15.588966666666666,
+      "eligible": true,
+      "excluded_for": [],
+      "complete_pairs": 15
+    },
+    "v2_learned_constrained_s7_t10080": {
+      "metrics": {
+        "waiting.mean_person_waiting_s": 15.644666666666668,
+        "demand.mean_demand_delay_person_s": 17.359733333333335,
+        "waiting.mean_vehicle_waiting_s": 18.5476,
+        "fairness.p95_vehicle_waiting_s": 49.29,
+        "fairness.max_vehicle_waiting_s": 73.4,
+        "fairness.share_over_threshold": 1.1226666666666667,
+        "throughput.crossed_vehicles": 152.2,
+        "throughput.crossed_passengers": 767.8666666666667,
+        "emergency.total_ambulance_waiting_s": 4.0,
+        "scientific.signal_safety_violations": 0,
+        "scientific.fairness_interventions": 0,
+        "scientific.approach_wait_gap_s": 13.697,
+        "scientific.unfinished_due_vehicles": 46.86666666666667,
+        "scientific.green_switches": 15.733333333333333,
+        "scientific.sumo_emergency_braking_warnings": 0,
+        "run.wall_clock_s": 0.6178
+      },
+      "person_score": 16.502200000000002,
+      "eligible": false,
+      "excluded_for": [
+        "person_score"
+      ],
+      "complete_pairs": 15
+    },
+    "v2_learned_curriculum_s7_t10080": {
+      "metrics": {
+        "waiting.mean_person_waiting_s": 13.585999999999999,
+        "demand.mean_demand_delay_person_s": 15.0506,
+        "waiting.mean_vehicle_waiting_s": 19.056066666666666,
+        "fairness.p95_vehicle_waiting_s": 55.21666666666666,
+        "fairness.max_vehicle_waiting_s": 88.53333333333333,
+        "fairness.share_over_threshold": 1.1980000000000002,
+        "throughput.crossed_vehicles": 152.93333333333334,
+        "throughput.crossed_passengers": 781.0,
+        "emergency.total_ambulance_waiting_s": 2.6666666666666665,
+        "scientific.signal_safety_violations": 0,
+        "scientific.fairness_interventions": 0,
+        "scientific.approach_wait_gap_s": 18.4776,
+        "scientific.unfinished_due_vehicles": 46.4,
+        "scientific.green_switches": 13.333333333333334,
+        "scientific.sumo_emergency_braking_warnings": 0,
+        "run.wall_clock_s": 0.6114666666666667
+      },
+      "person_score": 14.318299999999999,
+      "eligible": true,
+      "excluded_for": [],
+      "complete_pairs": 15
+    },
+    "v2_learned_randomized_s7_t10080": {
+      "metrics": {
+        "waiting.mean_person_waiting_s": 15.352,
+        "demand.mean_demand_delay_person_s": 16.815,
+        "waiting.mean_vehicle_waiting_s": 18.418533333333333,
+        "fairness.p95_vehicle_waiting_s": 49.24666666666667,
+        "fairness.max_vehicle_waiting_s": 80.93333333333334,
+        "fairness.share_over_threshold": 1.342,
+        "throughput.crossed_vehicles": 154.4,
+        "throughput.crossed_passengers": 762.2666666666667,
+        "emergency.total_ambulance_waiting_s": 3.0,
+        "scientific.signal_safety_violations": 0,
+        "scientific.fairness_interventions": 0,
+        "scientific.approach_wait_gap_s": 13.679,
+        "scientific.unfinished_due_vehicles": 44.666666666666664,
+        "scientific.green_switches": 14.666666666666666,
+        "scientific.sumo_emergency_braking_warnings": 0,
+        "run.wall_clock_s": 0.6232
+      },
+      "person_score": 16.0835,
+      "eligible": true,
+      "excluded_for": [],
+      "complete_pairs": 15
+    },
+    "v2_learned_per_s7_t10080": {
+      "metrics": {
+        "waiting.mean_person_waiting_s": 19.144333333333336,
+        "demand.mean_demand_delay_person_s": 21.079133333333335,
+        "waiting.mean_vehicle_waiting_s": 20.65866666666667,
+        "fairness.p95_vehicle_waiting_s": 57.00333333333334,
+        "fairness.max_vehicle_waiting_s": 85.8,
+        "fairness.share_over_threshold": 1.903333333333333,
+        "throughput.crossed_vehicles": 150.86666666666667,
+        "throughput.crossed_passengers": 728.1333333333333,
+        "emergency.total_ambulance_waiting_s": 8.333333333333334,
+        "scientific.signal_safety_violations": 0,
+        "scientific.fairness_interventions": 0.06666666666666667,
+        "scientific.approach_wait_gap_s": 16.4956,
+        "scientific.unfinished_due_vehicles": 48.666666666666664,
+        "scientific.green_switches": 16.066666666666666,
+        "scientific.sumo_emergency_braking_warnings": 0,
+        "run.wall_clock_s": 0.621
+      },
+      "person_score": 20.111733333333333,
+      "eligible": false,
+      "excluded_for": [
+        "vehicle_p95",
+        "person_score"
+      ],
+      "complete_pairs": 15
+    },
+    "v2_learned_pressure_warm_s7_t10080": {
+      "metrics": {
+        "waiting.mean_person_waiting_s": 15.648,
+        "demand.mean_demand_delay_person_s": 17.020400000000002,
+        "waiting.mean_vehicle_waiting_s": 18.7034,
+        "fairness.p95_vehicle_waiting_s": 59.053333333333335,
+        "fairness.max_vehicle_waiting_s": 92.8,
+        "fairness.share_over_threshold": 2.808666666666667,
+        "throughput.crossed_vehicles": 152.86666666666665,
+        "throughput.crossed_passengers": 769.2,
+        "emergency.total_ambulance_waiting_s": 6.666666666666667,
+        "scientific.signal_safety_violations": 0,
+        "scientific.fairness_interventions": 0.13333333333333333,
+        "scientific.approach_wait_gap_s": 23.453599999999998,
+        "scientific.unfinished_due_vehicles": 46.266666666666666,
+        "scientific.green_switches": 12.4,
+        "scientific.sumo_emergency_braking_warnings": 0,
+        "run.wall_clock_s": 0.5992
+      },
+      "person_score": 16.334200000000003,
+      "eligible": false,
+      "excluded_for": [
+        "vehicle_p95"
+      ],
+      "complete_pairs": 15
+    },
+    "v2_learned_compact_s7_t10080": {
+      "metrics": {
+        "waiting.mean_person_waiting_s": 14.602066666666667,
+        "demand.mean_demand_delay_person_s": 16.203466666666667,
+        "waiting.mean_vehicle_waiting_s": 19.31,
+        "fairness.p95_vehicle_waiting_s": 54.05,
+        "fairness.max_vehicle_waiting_s": 83.4,
+        "fairness.share_over_threshold": 1.831333333333333,
+        "throughput.crossed_vehicles": 151.79999999999998,
+        "throughput.crossed_passengers": 783.7333333333333,
+        "emergency.total_ambulance_waiting_s": 0.0,
+        "scientific.signal_safety_violations": 0,
+        "scientific.fairness_interventions": 0,
+        "scientific.approach_wait_gap_s": 18.29093333333333,
+        "scientific.unfinished_due_vehicles": 47.06666666666666,
+        "scientific.green_switches": 14.533333333333333,
+        "scientific.sumo_emergency_braking_warnings": 0,
+        "run.wall_clock_s": 0.6102666666666666
+      },
+      "person_score": 15.402766666666668,
+      "eligible": true,
+      "excluded_for": [],
+      "complete_pairs": 15
+    }
+  },
+  "pilot_family": "curriculum",
+  "training_budget": 50400,
+  "replica_trials": {
+    "v2_learned_curriculum_s7_t50400": {
+      "metrics": {
+        "waiting.mean_person_waiting_s": 11.98175,
+        "demand.mean_demand_delay_person_s": 12.981100000000001,
+        "waiting.mean_vehicle_waiting_s": 17.48655,
+        "fairness.p95_vehicle_waiting_s": 58.19,
+        "fairness.max_vehicle_waiting_s": 100.2,
+        "fairness.share_over_threshold": 1.5665,
+        "throughput.crossed_vehicles": 151.8,
+        "throughput.crossed_passengers": 678.7,
+        "emergency.total_ambulance_waiting_s": 1.0,
+        "scientific.signal_safety_violations": 0,
+        "scientific.fairness_interventions": 0,
+        "scientific.approach_wait_gap_s": 18.15455,
+        "scientific.unfinished_due_vehicles": 40.25,
+        "scientific.green_switches": 9.85,
+        "scientific.sumo_emergency_braking_warnings": 0,
+        "run.wall_clock_s": 0.5899
+      },
+      "person_score": 12.481425000000002,
+      "eligible": false,
+      "excluded_for": [
+        "vehicle_p95"
+      ],
+      "complete_pairs": 20
+    },
+    "v2_learned_curriculum_s21_t50400": {
+      "metrics": {
+        "waiting.mean_person_waiting_s": 11.110949999999999,
+        "demand.mean_demand_delay_person_s": 11.93975,
+        "waiting.mean_vehicle_waiting_s": 15.9921,
+        "fairness.p95_vehicle_waiting_s": 52.19,
+        "fairness.max_vehicle_waiting_s": 82.19999999999999,
+        "fairness.share_over_threshold": 1.0335,
+        "throughput.crossed_vehicles": 153.65,
+        "throughput.crossed_passengers": 677.6,
+        "emergency.total_ambulance_waiting_s": 0.5,
+        "scientific.signal_safety_violations": 0,
+        "scientific.fairness_interventions": 0.05,
+        "scientific.approach_wait_gap_s": 14.979000000000001,
+        "scientific.unfinished_due_vehicles": 38.9,
+        "scientific.green_switches": 10.5,
+        "scientific.sumo_emergency_braking_warnings": 0,
+        "run.wall_clock_s": 0.58275
+      },
+      "person_score": 11.52535,
+      "eligible": false,
+      "excluded_for": [
+        "vehicle_p95"
+      ],
+      "complete_pairs": 20
+    },
+    "v2_learned_curriculum_s42_t50400": {
+      "metrics": {
+        "waiting.mean_person_waiting_s": 12.0556,
+        "demand.mean_demand_delay_person_s": 12.7931,
+        "waiting.mean_vehicle_waiting_s": 17.61275,
+        "fairness.p95_vehicle_waiting_s": 58.394999999999996,
+        "fairness.max_vehicle_waiting_s": 100.5,
+        "fairness.share_over_threshold": 1.473,
+        "throughput.crossed_vehicles": 152.1,
+        "throughput.crossed_passengers": 685.35,
+        "emergency.total_ambulance_waiting_s": 0.25,
+        "scientific.signal_safety_violations": 0,
+        "scientific.fairness_interventions": 0,
+        "scientific.approach_wait_gap_s": 17.61005,
+        "scientific.unfinished_due_vehicles": 39.4,
+        "scientific.green_switches": 9.3,
+        "scientific.sumo_emergency_braking_warnings": 0,
+        "run.wall_clock_s": 0.58735
+      },
+      "person_score": 12.42435,
+      "eligible": false,
+      "excluded_for": [
+        "vehicle_p95"
+      ],
+      "complete_pairs": 20
+    }
+  },
+  "single_family_representative": "v2_learned_curriculum_s42_t50400",
+  "screen": {
+    "v2_pressure_vehicle": {
+      "metrics": {
+        "waiting.mean_person_waiting_s": 16.38805,
+        "demand.mean_demand_delay_person_s": 17.6764,
+        "waiting.mean_vehicle_waiting_s": 14.9785,
+        "fairness.p95_vehicle_waiting_s": 42.74,
+        "fairness.max_vehicle_waiting_s": 71.2,
+        "fairness.share_over_threshold": 0.47150000000000003,
+        "throughput.crossed_vehicles": 147.3,
+        "throughput.crossed_passengers": 582.35,
+        "emergency.total_ambulance_waiting_s": 2.5,
+        "scientific.signal_safety_violations": 0,
+        "scientific.fairness_interventions": 0,
+        "scientific.approach_wait_gap_s": 10.875,
+        "scientific.unfinished_due_vehicles": 40.0,
+        "scientific.green_switches": 15.05,
+        "scientific.sumo_emergency_braking_warnings": 0,
+        "run.wall_clock_s": 0.5565
+      },
+      "person_score": 17.032225,
+      "eligible": false,
+      "excluded_for": [
+        "person_score"
+      ],
+      "complete_pairs": 20
+    },
+    "v2_pressure_passenger": {
+      "metrics": {
+        "waiting.mean_person_waiting_s": 15.6597,
+        "demand.mean_demand_delay_person_s": 16.9064,
+        "waiting.mean_vehicle_waiting_s": 15.5983,
+        "fairness.p95_vehicle_waiting_s": 44.2125,
+        "fairness.max_vehicle_waiting_s": 74.1,
+        "fairness.share_over_threshold": 0.4405,
+        "throughput.crossed_vehicles": 146.95,
+        "throughput.crossed_passengers": 583.95,
+        "emergency.total_ambulance_waiting_s": 0.75,
+        "scientific.signal_safety_violations": 0,
+        "scientific.fairness_interventions": 0,
+        "scientific.approach_wait_gap_s": 11.11215,
+        "scientific.unfinished_due_vehicles": 41.05,
+        "scientific.green_switches": 14.95,
+        "scientific.sumo_emergency_braking_warnings": 0,
+        "run.wall_clock_s": 0.56265
+      },
+      "person_score": 16.283050000000003,
+      "eligible": false,
+      "excluded_for": [
+        "person_score"
+      ],
+      "complete_pairs": 20
+    },
+    "v2_pressure_age": {
+      "metrics": {
+        "waiting.mean_person_waiting_s": 16.96965,
+        "demand.mean_demand_delay_person_s": 18.3308,
+        "waiting.mean_vehicle_waiting_s": 15.0388,
+        "fairness.p95_vehicle_waiting_s": 42.1475,
+        "fairness.max_vehicle_waiting_s": 70.8,
+        "fairness.share_over_threshold": 0.48050000000000004,
+        "throughput.crossed_vehicles": 146.75,
+        "throughput.crossed_passengers": 585.7,
+        "emergency.total_ambulance_waiting_s": 1.25,
+        "scientific.signal_safety_violations": 0,
+        "scientific.fairness_interventions": 0,
+        "scientific.approach_wait_gap_s": 10.68845,
+        "scientific.unfinished_due_vehicles": 41.1,
+        "scientific.green_switches": 15.2,
+        "scientific.sumo_emergency_braking_warnings": 0,
+        "run.wall_clock_s": 0.5608
+      },
+      "person_score": 17.650225,
+      "eligible": false,
+      "excluded_for": [
+        "person_score"
+      ],
+      "complete_pairs": 20
+    },
+    "v2_pressure_passenger_age": {
+      "metrics": {
+        "waiting.mean_person_waiting_s": 16.51305,
+        "demand.mean_demand_delay_person_s": 17.76495,
+        "waiting.mean_vehicle_waiting_s": 15.7567,
+        "fairness.p95_vehicle_waiting_s": 43.165,
+        "fairness.max_vehicle_waiting_s": 75.55,
+        "fairness.share_over_threshold": 0.514,
+        "throughput.crossed_vehicles": 146.65,
+        "throughput.crossed_passengers": 577.8,
+        "emergency.total_ambulance_waiting_s": 0.75,
+        "scientific.signal_safety_violations": 0,
+        "scientific.fairness_interventions": 0,
+        "scientific.approach_wait_gap_s": 10.6997,
+        "scientific.unfinished_due_vehicles": 40.95,
+        "scientific.green_switches": 15.4,
+        "scientific.sumo_emergency_braking_warnings": 0,
+        "run.wall_clock_s": 0.5650499999999999
+      },
+      "person_score": 17.139,
+      "eligible": false,
+      "excluded_for": [
+        "person_score"
+      ],
+      "complete_pairs": 20
+    },
+    "v2_shield_60": {
+      "metrics": {
+        "waiting.mean_person_waiting_s": 16.0847,
+        "demand.mean_demand_delay_person_s": 17.4056,
+        "waiting.mean_vehicle_waiting_s": 17.3191,
+        "fairness.p95_vehicle_waiting_s": 50.53,
+        "fairness.max_vehicle_waiting_s": 90.6,
+        "fairness.share_over_threshold": 0.7885,
+        "throughput.crossed_vehicles": 145.9,
+        "throughput.crossed_passengers": 598.5,
+        "emergency.total_ambulance_waiting_s": 0.75,
+        "scientific.signal_safety_violations": 0,
+        "scientific.fairness_interventions": 0.7000000000000001,
+        "scientific.approach_wait_gap_s": 13.872,
+        "scientific.unfinished_due_vehicles": 42.0,
+        "scientific.green_switches": 12.2,
+        "scientific.sumo_emergency_braking_warnings": 0,
+        "run.wall_clock_s": 0.5872999999999999
+      },
+      "person_score": 16.745150000000002,
+      "eligible": false,
+      "excluded_for": [
+        "person_score"
+      ],
+      "complete_pairs": 20
+    },
+    "v2_shield_75": {
+      "metrics": {
+        "waiting.mean_person_waiting_s": 15.87045,
+        "demand.mean_demand_delay_person_s": 17.1826,
+        "waiting.mean_vehicle_waiting_s": 17.38995,
+        "fairness.p95_vehicle_waiting_s": 50.765,
+        "fairness.max_vehicle_waiting_s": 89.05,
+        "fairness.share_over_threshold": 0.7695000000000001,
+        "throughput.crossed_vehicles": 145.85,
+        "throughput.crossed_passengers": 598.45,
+        "emergency.total_ambulance_waiting_s": 0.75,
+        "scientific.signal_safety_violations": 0,
+        "scientific.fairness_interventions": 0.65,
+        "scientific.approach_wait_gap_s": 13.8202,
+        "scientific.unfinished_due_vehicles": 41.95,
+        "scientific.green_switches": 12.299999999999999,
+        "scientific.sumo_emergency_braking_warnings": 0,
+        "run.wall_clock_s": 0.5781
+      },
+      "person_score": 16.526525,
+      "eligible": false,
+      "excluded_for": [
+        "person_score"
+      ],
+      "complete_pairs": 20
+    },
+    "v2_shield_90": {
+      "metrics": {
+        "waiting.mean_person_waiting_s": 15.70795,
+        "demand.mean_demand_delay_person_s": 16.9941,
+        "waiting.mean_vehicle_waiting_s": 17.32395,
+        "fairness.p95_vehicle_waiting_s": 51.120000000000005,
+        "fairness.max_vehicle_waiting_s": 90.35,
+        "fairness.share_over_threshold": 0.898,
+        "throughput.crossed_vehicles": 146.25,
+        "throughput.crossed_passengers": 598.85,
+        "emergency.total_ambulance_waiting_s": 0.75,
+        "scientific.signal_safety_violations": 0,
+        "scientific.fairness_interventions": 0.25,
+        "scientific.approach_wait_gap_s": 13.8691,
+        "scientific.unfinished_due_vehicles": 41.599999999999994,
+        "scientific.green_switches": 12.2,
+        "scientific.sumo_emergency_braking_warnings": 0,
+        "run.wall_clock_s": 0.58495
+      },
+      "person_score": 16.351025,
+      "eligible": false,
+      "excluded_for": [
+        "person_score"
+      ],
+      "complete_pairs": 20
+    },
+    "v2_selector": {
+      "metrics": {
+        "waiting.mean_person_waiting_s": 16.67765,
+        "demand.mean_demand_delay_person_s": 17.81825,
+        "waiting.mean_vehicle_waiting_s": 17.0273,
+        "fairness.p95_vehicle_waiting_s": 48.7275,
+        "fairness.max_vehicle_waiting_s": 86.45,
+        "fairness.share_over_threshold": 0.9065000000000001,
+        "throughput.crossed_vehicles": 146.9,
+        "throughput.crossed_passengers": 591.7,
+        "emergency.total_ambulance_waiting_s": 0.5,
+        "scientific.signal_safety_violations": 0,
+        "scientific.fairness_interventions": 0,
+        "scientific.approach_wait_gap_s": 12.577300000000001,
+        "scientific.unfinished_due_vehicles": 40.75,
+        "scientific.green_switches": 12.2,
+        "scientific.sumo_emergency_braking_warnings": 0,
+        "run.wall_clock_s": 0.57405
+      },
+      "person_score": 17.24795,
+      "eligible": false,
+      "excluded_for": [
+        "person_score"
+      ],
+      "complete_pairs": 20
+    },
+    "v2_selector_shield": {
+      "metrics": {
+        "waiting.mean_person_waiting_s": 16.9165,
+        "demand.mean_demand_delay_person_s": 18.04685,
+        "waiting.mean_vehicle_waiting_s": 16.9942,
+        "fairness.p95_vehicle_waiting_s": 48.18,
+        "fairness.max_vehicle_waiting_s": 81.85,
+        "fairness.share_over_threshold": 0.645,
+        "throughput.crossed_vehicles": 146.45,
+        "throughput.crossed_passengers": 591.25,
+        "emergency.total_ambulance_waiting_s": 0.5,
+        "scientific.signal_safety_violations": 0,
+        "scientific.fairness_interventions": 0.5,
+        "scientific.approach_wait_gap_s": 12.4642,
+        "scientific.unfinished_due_vehicles": 41.75,
+        "scientific.green_switches": 12.45,
+        "scientific.sumo_emergency_braking_warnings": 0,
+        "run.wall_clock_s": 0.5857
+      },
+      "person_score": 17.481675,
+      "eligible": false,
+      "excluded_for": [
+        "person_score"
+      ],
+      "complete_pairs": 20
+    },
+    "v2_arbitration": {
+      "metrics": {
+        "waiting.mean_person_waiting_s": 16.5569,
+        "demand.mean_demand_delay_person_s": 17.825,
+        "waiting.mean_vehicle_waiting_s": 16.9296,
+        "fairness.p95_vehicle_waiting_s": 48.26,
+        "fairness.max_vehicle_waiting_s": 82.75,
+        "fairness.share_over_threshold": 0.7090000000000001,
+        "throughput.crossed_vehicles": 145.9,
+        "throughput.crossed_passengers": 582.9,
+        "emergency.total_ambulance_waiting_s": 0.25,
+        "scientific.signal_safety_violations": 0,
+        "scientific.fairness_interventions": 0,
+        "scientific.approach_wait_gap_s": 12.14095,
+        "scientific.unfinished_due_vehicles": 41.45,
+        "scientific.green_switches": 13.25,
+        "scientific.sumo_emergency_braking_warnings": 0,
+        "run.wall_clock_s": 0.5846
+      },
+      "person_score": 17.19095,
+      "eligible": false,
+      "excluded_for": [
+        "person_score"
+      ],
+      "complete_pairs": 20
+    },
+    "v2_residual": {
+      "metrics": {
+        "waiting.mean_person_waiting_s": 15.627500000000001,
+        "demand.mean_demand_delay_person_s": 16.8649,
+        "waiting.mean_vehicle_waiting_s": 16.494,
+        "fairness.p95_vehicle_waiting_s": 46.7975,
+        "fairness.max_vehicle_waiting_s": 80.75,
+        "fairness.share_over_threshold": 0.7685000000000001,
+        "throughput.crossed_vehicles": 146.3,
+        "throughput.crossed_passengers": 593.05,
+        "emergency.total_ambulance_waiting_s": 0.5,
+        "scientific.signal_safety_violations": 0,
+        "scientific.fairness_interventions": 0,
+        "scientific.approach_wait_gap_s": 12.7401,
+        "scientific.unfinished_due_vehicles": 40.8,
+        "scientific.green_switches": 12.75,
+        "scientific.sumo_emergency_braking_warnings": 0,
+        "run.wall_clock_s": 0.5783
+      },
+      "person_score": 16.2462,
+      "eligible": true,
+      "excluded_for": [],
+      "complete_pairs": 20
+    }
+  },
+  "tuning": {
+    "v2_pressure_passenger": {
+      "metrics": {
+        "waiting.mean_person_waiting_s": 13.8794,
+        "demand.mean_demand_delay_person_s": 15.588349999999998,
+        "waiting.mean_vehicle_waiting_s": 14.98565,
+        "fairness.p95_vehicle_waiting_s": 40.5175,
+        "fairness.max_vehicle_waiting_s": 66.6,
+        "fairness.share_over_threshold": 0.40049999999999997,
+        "throughput.crossed_vehicles": 147.8,
+        "throughput.crossed_passengers": 517.6,
+        "emergency.total_ambulance_waiting_s": 0.0,
+        "scientific.signal_safety_violations": 0,
+        "scientific.fairness_interventions": 0,
+        "scientific.approach_wait_gap_s": 9.53825,
+        "scientific.unfinished_due_vehicles": 41.65,
+        "scientific.green_switches": 14.9,
+        "scientific.sumo_emergency_braking_warnings": 0,
+        "run.wall_clock_s": 0.5517000000000001
+      },
+      "person_score": 14.733875,
+      "eligible": false,
+      "excluded_for": [
+        "person_score"
+      ],
+      "complete_pairs": 20
+    },
+    "v2_pressure_passenger_age": {
+      "metrics": {
+        "waiting.mean_person_waiting_s": 14.15995,
+        "demand.mean_demand_delay_person_s": 15.84725,
+        "waiting.mean_vehicle_waiting_s": 14.9672,
+        "fairness.p95_vehicle_waiting_s": 40.045,
+        "fairness.max_vehicle_waiting_s": 67.6,
+        "fairness.share_over_threshold": 0.39599999999999996,
+        "throughput.crossed_vehicles": 147.3,
+        "throughput.crossed_passengers": 517.1,
+        "emergency.total_ambulance_waiting_s": 0.0,
+        "scientific.signal_safety_violations": 0,
+        "scientific.fairness_interventions": 0,
+        "scientific.approach_wait_gap_s": 9.38,
+        "scientific.unfinished_due_vehicles": 42.05,
+        "scientific.green_switches": 15.1,
+        "scientific.sumo_emergency_braking_warnings": 0,
+        "run.wall_clock_s": 0.5556
+      },
+      "person_score": 15.0036,
+      "eligible": false,
+      "excluded_for": [
+        "person_score"
+      ],
+      "complete_pairs": 20
+    },
+    "v2_residual": {
+      "metrics": {
+        "waiting.mean_person_waiting_s": 13.4772,
+        "demand.mean_demand_delay_person_s": 15.15315,
+        "waiting.mean_vehicle_waiting_s": 16.465,
+        "fairness.p95_vehicle_waiting_s": 45.58,
+        "fairness.max_vehicle_waiting_s": 81.2,
+        "fairness.share_over_threshold": 0.5895,
+        "throughput.crossed_vehicles": 146.15,
+        "throughput.crossed_passengers": 519.85,
+        "emergency.total_ambulance_waiting_s": 0.0,
+        "scientific.signal_safety_violations": 0,
+        "scientific.fairness_interventions": 0,
+        "scientific.approach_wait_gap_s": 13.18285,
+        "scientific.unfinished_due_vehicles": 42.65,
+        "scientific.green_switches": 12.95,
+        "scientific.sumo_emergency_braking_warnings": 0,
+        "run.wall_clock_s": 0.57945
+      },
+      "person_score": 14.315175,
+      "eligible": true,
+      "excluded_for": [],
+      "complete_pairs": 20
+    },
+    "v2_pressure_person_low": {
+      "metrics": {
+        "waiting.mean_person_waiting_s": 14.420449999999999,
+        "demand.mean_demand_delay_person_s": 16.0192,
+        "waiting.mean_vehicle_waiting_s": 14.5481,
+        "fairness.p95_vehicle_waiting_s": 38.9525,
+        "fairness.max_vehicle_waiting_s": 72.2,
+        "fairness.share_over_threshold": 0.473,
+        "throughput.crossed_vehicles": 148.0,
+        "throughput.crossed_passengers": 513.4,
+        "emergency.total_ambulance_waiting_s": 0.0,
+        "scientific.signal_safety_violations": 0,
+        "scientific.fairness_interventions": 0,
+        "scientific.approach_wait_gap_s": 9.176,
+        "scientific.unfinished_due_vehicles": 41.599999999999994,
+        "scientific.green_switches": 15.05,
+        "scientific.sumo_emergency_braking_warnings": 0,
+        "run.wall_clock_s": 0.54755
+      },
+      "person_score": 15.219825,
+      "eligible": false,
+      "excluded_for": [
+        "person_score"
+      ],
+      "complete_pairs": 20
+    },
+    "v2_pressure_person_high": {
+      "metrics": {
+        "waiting.mean_person_waiting_s": 13.0071,
+        "demand.mean_demand_delay_person_s": 14.669,
+        "waiting.mean_vehicle_waiting_s": 14.8995,
+        "fairness.p95_vehicle_waiting_s": 42.16,
+        "fairness.max_vehicle_waiting_s": 69.5,
+        "fairness.share_over_threshold": 0.5619999999999999,
+        "throughput.crossed_vehicles": 147.95,
+        "throughput.crossed_passengers": 525.55,
+        "emergency.total_ambulance_waiting_s": 1.25,
+        "scientific.signal_safety_violations": 0,
+        "scientific.fairness_interventions": 0,
+        "scientific.approach_wait_gap_s": 9.7956,
+        "scientific.unfinished_due_vehicles": 41.55,
+        "scientific.green_switches": 14.5,
+        "scientific.sumo_emergency_braking_warnings": 0,
+        "run.wall_clock_s": 0.55335
+      },
+      "person_score": 13.838049999999999,
+      "eligible": true,
+      "excluded_for": [],
+      "complete_pairs": 20
+    },
+    "v2_pressure_person_flow": {
+      "metrics": {
+        "waiting.mean_person_waiting_s": 13.07545,
+        "demand.mean_demand_delay_person_s": 14.45045,
+        "waiting.mean_vehicle_waiting_s": 14.313699999999999,
+        "fairness.p95_vehicle_waiting_s": 39.64,
+        "fairness.max_vehicle_waiting_s": 74.65,
+        "fairness.share_over_threshold": 0.58,
+        "throughput.crossed_vehicles": 148.8,
+        "throughput.crossed_passengers": 529.85,
+        "emergency.total_ambulance_waiting_s": 0.25,
+        "scientific.signal_safety_violations": 0,
+        "scientific.fairness_interventions": 0,
+        "scientific.approach_wait_gap_s": 9.577300000000001,
+        "scientific.unfinished_due_vehicles": 40.95,
+        "scientific.green_switches": 14.35,
+        "scientific.sumo_emergency_braking_warnings": 0,
+        "run.wall_clock_s": 0.5511
+      },
+      "person_score": 13.76295,
+      "eligible": true,
+      "excluded_for": [],
+      "complete_pairs": 20
+    },
+    "v2_hybrid_person_low": {
+      "metrics": {
+        "waiting.mean_person_waiting_s": 13.91175,
+        "demand.mean_demand_delay_person_s": 15.456050000000001,
+        "waiting.mean_vehicle_waiting_s": 15.7235,
+        "fairness.p95_vehicle_waiting_s": 44.25,
+        "fairness.max_vehicle_waiting_s": 80.2,
+        "fairness.share_over_threshold": 0.615,
+        "throughput.crossed_vehicles": 149.2,
+        "throughput.crossed_passengers": 535.6,
+        "emergency.total_ambulance_waiting_s": 0.0,
+        "scientific.signal_safety_violations": 0,
+        "scientific.fairness_interventions": 0,
+        "scientific.approach_wait_gap_s": 11.41425,
+        "scientific.unfinished_due_vehicles": 40.4,
+        "scientific.green_switches": 11.95,
+        "scientific.sumo_emergency_braking_warnings": 0,
+        "run.wall_clock_s": 0.5749
+      },
+      "person_score": 14.683900000000001,
+      "eligible": false,
+      "excluded_for": [
+        "person_score"
+      ],
+      "complete_pairs": 20
+    },
+    "v2_hybrid_person_high": {
+      "metrics": {
+        "waiting.mean_person_waiting_s": 13.828299999999999,
+        "demand.mean_demand_delay_person_s": 15.13105,
+        "waiting.mean_vehicle_waiting_s": 15.461200000000002,
+        "fairness.p95_vehicle_waiting_s": 43.5725,
+        "fairness.max_vehicle_waiting_s": 80.25,
+        "fairness.share_over_threshold": 0.614,
+        "throughput.crossed_vehicles": 149.9,
+        "throughput.crossed_passengers": 531.9,
+        "emergency.total_ambulance_waiting_s": 1.0,
+        "scientific.signal_safety_violations": 0,
+        "scientific.fairness_interventions": 0,
+        "scientific.approach_wait_gap_s": 11.105699999999999,
+        "scientific.unfinished_due_vehicles": 39.35,
+        "scientific.green_switches": 11.95,
+        "scientific.sumo_emergency_braking_warnings": 0,
+        "run.wall_clock_s": 0.5661
+      },
+      "person_score": 14.479675,
+      "eligible": false,
+      "excluded_for": [
+        "person_score"
+      ],
+      "complete_pairs": 20
+    },
+    "v2_hybrid_person_flow": {
+      "metrics": {
+        "waiting.mean_person_waiting_s": 14.22145,
+        "demand.mean_demand_delay_person_s": 15.744,
+        "waiting.mean_vehicle_waiting_s": 15.67765,
+        "fairness.p95_vehicle_waiting_s": 44.83,
+        "fairness.max_vehicle_waiting_s": 76.35,
+        "fairness.share_over_threshold": 0.534,
+        "throughput.crossed_vehicles": 148.0,
+        "throughput.crossed_passengers": 528.55,
+        "emergency.total_ambulance_waiting_s": 0.0,
+        "scientific.signal_safety_violations": 0,
+        "scientific.fairness_interventions": 0,
+        "scientific.approach_wait_gap_s": 12.08275,
+        "scientific.unfinished_due_vehicles": 40.95,
+        "scientific.green_switches": 12.75,
+        "scientific.sumo_emergency_braking_warnings": 0,
+        "run.wall_clock_s": 0.5675
+      },
+      "person_score": 14.982725,
+      "eligible": false,
+      "excluded_for": [
+        "person_score"
+      ],
+      "complete_pairs": 20
+    },
+    "v2_hybrid_guard": {
+      "metrics": {
+        "waiting.mean_person_waiting_s": 14.1223,
+        "demand.mean_demand_delay_person_s": 15.631,
+        "waiting.mean_vehicle_waiting_s": 15.5752,
+        "fairness.p95_vehicle_waiting_s": 44.235,
+        "fairness.max_vehicle_waiting_s": 78.6,
+        "fairness.share_over_threshold": 0.5795000000000001,
+        "throughput.crossed_vehicles": 149.7,
+        "throughput.crossed_passengers": 534.15,
+        "emergency.total_ambulance_waiting_s": 0.0,
+        "scientific.signal_safety_violations": 0,
+        "scientific.fairness_interventions": 0.1,
+        "scientific.approach_wait_gap_s": 10.988499999999998,
+        "scientific.unfinished_due_vehicles": 40.2,
+        "scientific.green_switches": 12.0,
+        "scientific.sumo_emergency_braking_warnings": 0,
+        "run.wall_clock_s": 0.56545
+      },
+      "person_score": 14.87665,
+      "eligible": false,
+      "excluded_for": [
+        "person_score"
+      ],
+      "complete_pairs": 20
+    },
+    "v2_residual_passenger": {
+      "metrics": {
+        "waiting.mean_person_waiting_s": 13.8421,
+        "demand.mean_demand_delay_person_s": 15.45785,
+        "waiting.mean_vehicle_waiting_s": 16.6717,
+        "fairness.p95_vehicle_waiting_s": 47.81,
+        "fairness.max_vehicle_waiting_s": 81.65,
+        "fairness.share_over_threshold": 0.6925,
+        "throughput.crossed_vehicles": 146.55,
+        "throughput.crossed_passengers": 522.2,
+        "emergency.total_ambulance_waiting_s": 0.0,
+        "scientific.signal_safety_violations": 0,
+        "scientific.fairness_interventions": 0,
+        "scientific.approach_wait_gap_s": 13.8754,
+        "scientific.unfinished_due_vehicles": 43.15,
+        "scientific.green_switches": 12.65,
+        "scientific.sumo_emergency_braking_warnings": 0,
+        "run.wall_clock_s": 0.58305
+      },
+      "person_score": 14.649975000000001,
+      "eligible": false,
+      "excluded_for": [
+        "person_score"
+      ],
+      "complete_pairs": 20
+    }
+  },
+  "shared_development": {
+    "v2_residual": {
+      "metrics": {
+        "waiting.mean_person_waiting_s": 13.680150000000001,
+        "demand.mean_demand_delay_person_s": 15.09695,
+        "waiting.mean_vehicle_waiting_s": 16.397,
+        "fairness.p95_vehicle_waiting_s": 44.019999999999996,
+        "fairness.max_vehicle_waiting_s": 77.65,
+        "fairness.share_over_threshold": 0.4425,
+        "throughput.crossed_vehicles": 149.65,
+        "throughput.crossed_passengers": 666.3,
+        "emergency.total_ambulance_waiting_s": 2.25,
+        "scientific.signal_safety_violations": 0,
+        "scientific.fairness_interventions": 0,
+        "scientific.approach_wait_gap_s": 12.91945,
+        "scientific.unfinished_due_vehicles": 42.0,
+        "scientific.green_switches": 12.95,
+        "scientific.sumo_emergency_braking_warnings": 0,
+        "run.wall_clock_s": 0.59555
+      },
+      "person_score": 14.38855,
+      "eligible": true,
+      "excluded_for": [],
+      "complete_pairs": 20
+    },
+    "v2_pressure_person_flow": {
+      "metrics": {
+        "waiting.mean_person_waiting_s": 14.7003,
+        "demand.mean_demand_delay_person_s": 16.19155,
+        "waiting.mean_vehicle_waiting_s": 14.72165,
+        "fairness.p95_vehicle_waiting_s": 38.805,
+        "fairness.max_vehicle_waiting_s": 69.8,
+        "fairness.share_over_threshold": 0.2835,
+        "throughput.crossed_vehicles": 151.35,
+        "throughput.crossed_passengers": 671.4,
+        "emergency.total_ambulance_waiting_s": 4.0,
+        "scientific.signal_safety_violations": 0,
+        "scientific.fairness_interventions": 0,
+        "scientific.approach_wait_gap_s": 11.49885,
+        "scientific.unfinished_due_vehicles": 40.4,
+        "scientific.green_switches": 14.7,
+        "scientific.sumo_emergency_braking_warnings": 0,
+        "run.wall_clock_s": 0.56435
+      },
+      "person_score": 15.445924999999999,
+      "eligible": false,
+      "excluded_for": [
+        "person_score"
+      ],
+      "complete_pairs": 20
+    },
+    "v2_pressure_person_high": {
+      "metrics": {
+        "waiting.mean_person_waiting_s": 14.6802,
+        "demand.mean_demand_delay_person_s": 16.2309,
+        "waiting.mean_vehicle_waiting_s": 15.06005,
+        "fairness.p95_vehicle_waiting_s": 39.3425,
+        "fairness.max_vehicle_waiting_s": 66.55,
+        "fairness.share_over_threshold": 0.23099999999999998,
+        "throughput.crossed_vehicles": 151.05,
+        "throughput.crossed_passengers": 672.1,
+        "emergency.total_ambulance_waiting_s": 2.25,
+        "scientific.signal_safety_violations": 0,
+        "scientific.fairness_interventions": 0,
+        "scientific.approach_wait_gap_s": 11.160699999999999,
+        "scientific.unfinished_due_vehicles": 41.05,
+        "scientific.green_switches": 14.95,
+        "scientific.sumo_emergency_braking_warnings": 0,
+        "run.wall_clock_s": 0.55945
+      },
+      "person_score": 15.455549999999999,
+      "eligible": false,
+      "excluded_for": [
+        "person_score"
+      ],
+      "complete_pairs": 20
+    },
+    "v2_pressure_passenger": {
+      "metrics": {
+        "waiting.mean_person_waiting_s": 14.77365,
+        "demand.mean_demand_delay_person_s": 16.24675,
+        "waiting.mean_vehicle_waiting_s": 14.7328,
+        "fairness.p95_vehicle_waiting_s": 37.3775,
+        "fairness.max_vehicle_waiting_s": 65.95,
+        "fairness.share_over_threshold": 0.2655,
+        "throughput.crossed_vehicles": 151.45,
+        "throughput.crossed_passengers": 664.7,
+        "emergency.total_ambulance_waiting_s": 1.75,
+        "scientific.signal_safety_violations": 0,
+        "scientific.fairness_interventions": 0,
+        "scientific.approach_wait_gap_s": 10.9132,
+        "scientific.unfinished_due_vehicles": 40.25,
+        "scientific.green_switches": 15.35,
+        "scientific.sumo_emergency_braking_warnings": 0,
+        "run.wall_clock_s": 0.5597
+      },
+      "person_score": 15.5102,
+      "eligible": false,
+      "excluded_for": [
+        "person_score"
+      ],
+      "complete_pairs": 20
+    },
+    "v2_hybrid_person_high": {
+      "metrics": {
+        "waiting.mean_person_waiting_s": 14.4028,
+        "demand.mean_demand_delay_person_s": 15.441,
+        "waiting.mean_vehicle_waiting_s": 15.979600000000001,
+        "fairness.p95_vehicle_waiting_s": 42.2625,
+        "fairness.max_vehicle_waiting_s": 79.95,
+        "fairness.share_over_threshold": 0.585,
+        "throughput.crossed_vehicles": 151.25,
+        "throughput.crossed_passengers": 661.55,
+        "emergency.total_ambulance_waiting_s": 0.0,
+        "scientific.signal_safety_violations": 0,
+        "scientific.fairness_interventions": 0,
+        "scientific.approach_wait_gap_s": 11.3934,
+        "scientific.unfinished_due_vehicles": 39.45,
+        "scientific.green_switches": 12.4,
+        "scientific.sumo_emergency_braking_warnings": 0,
+        "run.wall_clock_s": 0.58735
+      },
+      "person_score": 14.9219,
+      "eligible": true,
+      "excluded_for": [],
+      "complete_pairs": 20
+    },
+    "v2_learned_curriculum_s42_t50400": {
+      "metrics": {
+        "waiting.mean_person_waiting_s": 12.0556,
+        "demand.mean_demand_delay_person_s": 12.7931,
+        "waiting.mean_vehicle_waiting_s": 17.61275,
+        "fairness.p95_vehicle_waiting_s": 58.394999999999996,
+        "fairness.max_vehicle_waiting_s": 100.5,
+        "fairness.share_over_threshold": 1.473,
+        "throughput.crossed_vehicles": 152.1,
+        "throughput.crossed_passengers": 685.35,
+        "emergency.total_ambulance_waiting_s": 0.25,
+        "scientific.signal_safety_violations": 0,
+        "scientific.fairness_interventions": 0,
+        "scientific.approach_wait_gap_s": 17.61005,
+        "scientific.unfinished_due_vehicles": 39.4,
+        "scientific.green_switches": 9.3,
+        "scientific.sumo_emergency_braking_warnings": 0,
+        "run.wall_clock_s": 0.58735
+      },
+      "person_score": 12.42435,
+      "eligible": false,
+      "excluded_for": [
+        "vehicle_p95"
+      ],
+      "complete_pairs": 20
+    }
+  },
+  "validation": {
+    "fixed_time": {
+      "metrics": {
+        "waiting.mean_person_waiting_s": 19.122675,
+        "demand.mean_demand_delay_person_s": 20.0379,
+        "waiting.mean_vehicle_waiting_s": 20.514225,
+        "fairness.p95_vehicle_waiting_s": 64.18125,
+        "fairness.max_vehicle_waiting_s": 106.675,
+        "fairness.share_over_threshold": 2.26,
+        "throughput.crossed_vehicles": 143.95,
+        "throughput.crossed_passengers": 520.625,
+        "emergency.total_ambulance_waiting_s": 1.375,
+        "scientific.signal_safety_violations": 0,
+        "scientific.fairness_interventions": 0,
+        "scientific.approach_wait_gap_s": 13.332825,
+        "scientific.unfinished_due_vehicles": 42.025,
+        "scientific.green_switches": 8,
+        "scientific.sumo_emergency_braking_warnings": 0,
+        "run.wall_clock_s": 0.555875
+      },
+      "person_score": 19.5802875,
+      "eligible": false,
+      "excluded_for": [
+        "vehicle_p95",
+        "person_score"
+      ],
+      "complete_pairs": 40
+    },
+    "density_based": {
+      "metrics": {
+        "waiting.mean_person_waiting_s": 14.765575,
+        "demand.mean_demand_delay_person_s": 15.806750000000001,
+        "waiting.mean_vehicle_waiting_s": 14.461625,
+        "fairness.p95_vehicle_waiting_s": 44.125,
+        "fairness.max_vehicle_waiting_s": 74.975,
+        "fairness.share_over_threshold": 0.72075,
+        "throughput.crossed_vehicles": 146.825,
+        "throughput.crossed_passengers": 519.875,
+        "emergency.total_ambulance_waiting_s": 1.25,
+        "scientific.signal_safety_violations": 0,
+        "scientific.fairness_interventions": 0,
+        "scientific.approach_wait_gap_s": 9.61805,
+        "scientific.unfinished_due_vehicles": 37.875,
+        "scientific.green_switches": 13.375,
+        "scientific.sumo_emergency_braking_warnings": 0,
+        "run.wall_clock_s": 0.54245
+      },
+      "person_score": 15.2861625,
+      "eligible": false,
+      "excluded_for": [
+        "person_score"
+      ],
+      "complete_pairs": 40
+    },
+    "standard_dqn": {
+      "metrics": {
+        "waiting.mean_person_waiting_s": 15.502925,
+        "demand.mean_demand_delay_person_s": 16.354025,
+        "waiting.mean_vehicle_waiting_s": 14.951925,
+        "fairness.p95_vehicle_waiting_s": 44.84375,
+        "fairness.max_vehicle_waiting_s": 81.075,
+        "fairness.share_over_threshold": 0.9845,
+        "throughput.crossed_vehicles": 147.25,
+        "throughput.crossed_passengers": 523.45,
+        "emergency.total_ambulance_waiting_s": 0.625,
+        "scientific.signal_safety_violations": 0,
+        "scientific.fairness_interventions": 0,
+        "scientific.approach_wait_gap_s": 8.438675,
+        "scientific.unfinished_due_vehicles": 37.125,
+        "scientific.green_switches": 12.625,
+        "scientific.sumo_emergency_braking_warnings": 0,
+        "run.wall_clock_s": 0.55715
+      },
+      "person_score": 15.928474999999999,
+      "eligible": false,
+      "excluded_for": [
+        "person_score"
+      ],
+      "complete_pairs": 40
+    },
+    "human_centric_dqn": {
+      "metrics": {
+        "waiting.mean_person_waiting_s": 13.480025,
+        "demand.mean_demand_delay_person_s": 14.431025,
+        "waiting.mean_vehicle_waiting_s": 16.735375,
+        "fairness.p95_vehicle_waiting_s": 49.4275,
+        "fairness.max_vehicle_waiting_s": 85.025,
+        "fairness.share_over_threshold": 0.87525,
+        "throughput.crossed_vehicles": 145.875,
+        "throughput.crossed_passengers": 528.175,
+        "emergency.total_ambulance_waiting_s": 3.375,
+        "scientific.signal_safety_violations": 0,
+        "scientific.fairness_interventions": 0,
+        "scientific.approach_wait_gap_s": 13.183399999999999,
+        "scientific.unfinished_due_vehicles": 39.375,
+        "scientific.green_switches": 12.35,
+        "scientific.sumo_emergency_braking_warnings": 0,
+        "run.wall_clock_s": 0.567
+      },
+      "person_score": 13.955525,
+      "eligible": false,
+      "excluded_for": [
+        "person_score"
+      ],
+      "complete_pairs": 40
+    },
+    "v2_pressure_passenger": {
+      "metrics": {
+        "waiting.mean_person_waiting_s": 13.700325,
+        "demand.mean_demand_delay_person_s": 14.720975,
+        "waiting.mean_vehicle_waiting_s": 14.96495,
+        "fairness.p95_vehicle_waiting_s": 42.88875,
+        "fairness.max_vehicle_waiting_s": 73.0,
+        "fairness.share_over_threshold": 0.727,
+        "throughput.crossed_vehicles": 146.425,
+        "throughput.crossed_passengers": 521.65,
+        "emergency.total_ambulance_waiting_s": 1.875,
+        "scientific.signal_safety_violations": 0,
+        "scientific.fairness_interventions": 0,
+        "scientific.approach_wait_gap_s": 8.96075,
+        "scientific.unfinished_due_vehicles": 38.7,
+        "scientific.green_switches": 15.15,
+        "scientific.sumo_emergency_braking_warnings": 0,
+        "run.wall_clock_s": 0.549625
+      },
+      "person_score": 14.21065,
+      "eligible": false,
+      "excluded_for": [
+        "person_score"
+      ],
+      "complete_pairs": 40
+    },
+    "v2_pressure_vehicle": {
+      "metrics": {
+        "waiting.mean_person_waiting_s": 15.0748,
+        "demand.mean_demand_delay_person_s": 16.216275,
+        "waiting.mean_vehicle_waiting_s": 14.72645,
+        "fairness.p95_vehicle_waiting_s": 42.20375,
+        "fairness.max_vehicle_waiting_s": 73.725,
+        "fairness.share_over_threshold": 0.651,
+        "throughput.crossed_vehicles": 146.475,
+        "throughput.crossed_passengers": 514.625,
+        "emergency.total_ambulance_waiting_s": 3.125,
+        "scientific.signal_safety_violations": 0,
+        "scientific.fairness_interventions": 0,
+        "scientific.approach_wait_gap_s": 9.143175,
+        "scientific.unfinished_due_vehicles": 38.225,
+        "scientific.green_switches": 15.25,
+        "scientific.sumo_emergency_braking_warnings": 0,
+        "run.wall_clock_s": 0.552625
+      },
+      "person_score": 15.6455375,
+      "eligible": false,
+      "excluded_for": [
+        "person_score"
+      ],
+      "complete_pairs": 40
+    },
+    "v2_pressure_passenger_age": {
+      "metrics": {
+        "waiting.mean_person_waiting_s": 14.11715,
+        "demand.mean_demand_delay_person_s": 15.1511,
+        "waiting.mean_vehicle_waiting_s": 15.082125,
+        "fairness.p95_vehicle_waiting_s": 42.18875,
+        "fairness.max_vehicle_waiting_s": 71.025,
+        "fairness.share_over_threshold": 0.7135,
+        "throughput.crossed_vehicles": 146.2,
+        "throughput.crossed_passengers": 521.4250000000001,
+        "emergency.total_ambulance_waiting_s": 2.125,
+        "scientific.signal_safety_violations": 0,
+        "scientific.fairness_interventions": 0,
+        "scientific.approach_wait_gap_s": 9.081925,
+        "scientific.unfinished_due_vehicles": 38.85,
+        "scientific.green_switches": 15.4,
+        "scientific.sumo_emergency_braking_warnings": 0,
+        "run.wall_clock_s": 0.551575
+      },
+      "person_score": 14.634125000000001,
+      "eligible": false,
+      "excluded_for": [
+        "person_score"
+      ],
+      "complete_pairs": 40
+    },
+    "v2_pressure_age": {
+      "metrics": {
+        "waiting.mean_person_waiting_s": 14.900125,
+        "demand.mean_demand_delay_person_s": 16.0886,
+        "waiting.mean_vehicle_waiting_s": 14.776925,
+        "fairness.p95_vehicle_waiting_s": 41.81,
+        "fairness.max_vehicle_waiting_s": 71.55,
+        "fairness.share_over_threshold": 0.64225,
+        "throughput.crossed_vehicles": 146.375,
+        "throughput.crossed_passengers": 517.45,
+        "emergency.total_ambulance_waiting_s": 3.0,
+        "scientific.signal_safety_violations": 0,
+        "scientific.fairness_interventions": 0,
+        "scientific.approach_wait_gap_s": 8.5975,
+        "scientific.unfinished_due_vehicles": 38.625,
+        "scientific.green_switches": 15.424999999999999,
+        "scientific.sumo_emergency_braking_warnings": 0,
+        "run.wall_clock_s": 0.552175
+      },
+      "person_score": 15.4943625,
+      "eligible": false,
+      "excluded_for": [
+        "person_score"
+      ],
+      "complete_pairs": 40
+    },
+    "v2_pressure_person_flow": {
+      "metrics": {
+        "waiting.mean_person_waiting_s": 13.89495,
+        "demand.mean_demand_delay_person_s": 14.83705,
+        "waiting.mean_vehicle_waiting_s": 14.642525,
+        "fairness.p95_vehicle_waiting_s": 42.94125,
+        "fairness.max_vehicle_waiting_s": 77.425,
+        "fairness.share_over_threshold": 0.82525,
+        "throughput.crossed_vehicles": 147.6,
+        "throughput.crossed_passengers": 523.075,
+        "emergency.total_ambulance_waiting_s": 3.125,
+        "scientific.signal_safety_violations": 0,
+        "scientific.fairness_interventions": 0,
+        "scientific.approach_wait_gap_s": 9.488625,
+        "scientific.unfinished_due_vehicles": 38.075,
+        "scientific.green_switches": 14.625,
+        "scientific.sumo_emergency_braking_warnings": 0,
+        "run.wall_clock_s": 0.5489999999999999
+      },
+      "person_score": 14.366,
+      "eligible": false,
+      "excluded_for": [
+        "person_score"
+      ],
+      "complete_pairs": 40
+    },
+    "v2_pressure_person_high": {
+      "metrics": {
+        "waiting.mean_person_waiting_s": 12.824525,
+        "demand.mean_demand_delay_person_s": 13.899775,
+        "waiting.mean_vehicle_waiting_s": 14.857949999999999,
+        "fairness.p95_vehicle_waiting_s": 43.08375,
+        "fairness.max_vehicle_waiting_s": 74.025,
+        "fairness.share_over_threshold": 0.74575,
+        "throughput.crossed_vehicles": 147.025,
+        "throughput.crossed_passengers": 521.775,
+        "emergency.total_ambulance_waiting_s": 1.375,
+        "scientific.signal_safety_violations": 0,
+        "scientific.fairness_interventions": 0,
+        "scientific.approach_wait_gap_s": 9.597075,
+        "scientific.unfinished_due_vehicles": 38.425,
+        "scientific.green_switches": 14.85,
+        "scientific.sumo_emergency_braking_warnings": 0,
+        "run.wall_clock_s": 0.5488
+      },
+      "person_score": 13.36215,
+      "eligible": true,
+      "excluded_for": [],
+      "complete_pairs": 40
+    },
+    "v2_pressure_person_low": {
+      "metrics": {
+        "waiting.mean_person_waiting_s": 14.541,
+        "demand.mean_demand_delay_person_s": 15.632275,
+        "waiting.mean_vehicle_waiting_s": 14.853625,
+        "fairness.p95_vehicle_waiting_s": 41.97125,
+        "fairness.max_vehicle_waiting_s": 72.425,
+        "fairness.share_over_threshold": 0.6855,
+        "throughput.crossed_vehicles": 146.35,
+        "throughput.crossed_passengers": 519.875,
+        "emergency.total_ambulance_waiting_s": 2.25,
+        "scientific.signal_safety_violations": 0,
+        "scientific.fairness_interventions": 0,
+        "scientific.approach_wait_gap_s": 8.831,
+        "scientific.unfinished_due_vehicles": 38.725,
+        "scientific.green_switches": 15.55,
+        "scientific.sumo_emergency_braking_warnings": 0,
+        "run.wall_clock_s": 0.548925
+      },
+      "person_score": 15.0866375,
+      "eligible": false,
+      "excluded_for": [
+        "person_score"
+      ],
+      "complete_pairs": 40
+    },
+    "v2_residual": {
+      "metrics": {
+        "waiting.mean_person_waiting_s": 14.059675,
+        "demand.mean_demand_delay_person_s": 15.0979,
+        "waiting.mean_vehicle_waiting_s": 16.289225,
+        "fairness.p95_vehicle_waiting_s": 47.13125,
+        "fairness.max_vehicle_waiting_s": 77.75,
+        "fairness.share_over_threshold": 0.654,
+        "throughput.crossed_vehicles": 146.075,
+        "throughput.crossed_passengers": 519.1,
+        "emergency.total_ambulance_waiting_s": 2.0,
+        "scientific.signal_safety_violations": 0,
+        "scientific.fairness_interventions": 0,
+        "scientific.approach_wait_gap_s": 12.599250000000001,
+        "scientific.unfinished_due_vehicles": 38.975,
+        "scientific.green_switches": 13.174999999999999,
+        "scientific.sumo_emergency_braking_warnings": 0,
+        "run.wall_clock_s": 0.568575
+      },
+      "person_score": 14.5787875,
+      "eligible": false,
+      "excluded_for": [
+        "person_score"
+      ],
+      "complete_pairs": 40
+    },
+    "v2_shield_90": {
+      "metrics": {
+        "waiting.mean_person_waiting_s": 13.45935,
+        "demand.mean_demand_delay_person_s": 14.401125,
+        "waiting.mean_vehicle_waiting_s": 16.711975,
+        "fairness.p95_vehicle_waiting_s": 48.603750000000005,
+        "fairness.max_vehicle_waiting_s": 83.85,
+        "fairness.share_over_threshold": 0.8615,
+        "throughput.crossed_vehicles": 145.825,
+        "throughput.crossed_passengers": 527.15,
+        "emergency.total_ambulance_waiting_s": 3.375,
+        "scientific.signal_safety_violations": 0,
+        "scientific.fairness_interventions": 0.1,
+        "scientific.approach_wait_gap_s": 13.01455,
+        "scientific.unfinished_due_vehicles": 39.4,
+        "scientific.green_switches": 12.425,
+        "scientific.sumo_emergency_braking_warnings": 0,
+        "run.wall_clock_s": 0.5690500000000001
+      },
+      "person_score": 13.9302375,
+      "eligible": true,
+      "excluded_for": [],
+      "complete_pairs": 40
+    },
+    "v2_shield_75": {
+      "metrics": {
+        "waiting.mean_person_waiting_s": 13.5592,
+        "demand.mean_demand_delay_person_s": 14.513349999999999,
+        "waiting.mean_vehicle_waiting_s": 16.7864,
+        "fairness.p95_vehicle_waiting_s": 48.965,
+        "fairness.max_vehicle_waiting_s": 83.15,
+        "fairness.share_over_threshold": 0.83575,
+        "throughput.crossed_vehicles": 145.2,
+        "throughput.crossed_passengers": 525.3,
+        "emergency.total_ambulance_waiting_s": 3.375,
+        "scientific.signal_safety_violations": 0,
+        "scientific.fairness_interventions": 0.225,
+        "scientific.approach_wait_gap_s": 13.000225,
+        "scientific.unfinished_due_vehicles": 39.725,
+        "scientific.green_switches": 12.525,
+        "scientific.sumo_emergency_braking_warnings": 0,
+        "run.wall_clock_s": 0.573025
+      },
+      "person_score": 14.036275,
+      "eligible": false,
+      "excluded_for": [
+        "person_score"
+      ],
+      "complete_pairs": 40
+    },
+    "v2_hybrid_person_high": {
+      "metrics": {
+        "waiting.mean_person_waiting_s": 13.896825,
+        "demand.mean_demand_delay_person_s": 14.88795,
+        "waiting.mean_vehicle_waiting_s": 15.2723,
+        "fairness.p95_vehicle_waiting_s": 46.011250000000004,
+        "fairness.max_vehicle_waiting_s": 80.85,
+        "fairness.share_over_threshold": 0.81225,
+        "throughput.crossed_vehicles": 147.75,
+        "throughput.crossed_passengers": 533.225,
+        "emergency.total_ambulance_waiting_s": 1.5,
+        "scientific.signal_safety_violations": 0,
+        "scientific.fairness_interventions": 0,
+        "scientific.approach_wait_gap_s": 9.0315,
+        "scientific.unfinished_due_vehicles": 36.75,
+        "scientific.green_switches": 12.45,
+        "scientific.sumo_emergency_braking_warnings": 0,
+        "run.wall_clock_s": 0.566775
+      },
+      "person_score": 14.3923875,
+      "eligible": false,
+      "excluded_for": [
+        "person_score"
+      ],
+      "complete_pairs": 40
+    },
+    "v2_residual_passenger": {
+      "metrics": {
+        "waiting.mean_person_waiting_s": 13.684975,
+        "demand.mean_demand_delay_person_s": 14.66905,
+        "waiting.mean_vehicle_waiting_s": 16.212600000000002,
+        "fairness.p95_vehicle_waiting_s": 47.67625,
+        "fairness.max_vehicle_waiting_s": 79.575,
+        "fairness.share_over_threshold": 0.73075,
+        "throughput.crossed_vehicles": 145.925,
+        "throughput.crossed_passengers": 520.9,
+        "emergency.total_ambulance_waiting_s": 2.625,
+        "scientific.signal_safety_violations": 0,
+        "scientific.fairness_interventions": 0,
+        "scientific.approach_wait_gap_s": 12.079975000000001,
+        "scientific.unfinished_due_vehicles": 38.95,
+        "scientific.green_switches": 13.05,
+        "scientific.sumo_emergency_braking_warnings": 0,
+        "run.wall_clock_s": 0.570975
+      },
+      "person_score": 14.1770125,
+      "eligible": false,
+      "excluded_for": [
+        "person_score"
+      ],
+      "complete_pairs": 40
+    },
+    "v2_learned_curriculum_s7_t50400": {
+      "metrics": {
+        "waiting.mean_person_waiting_s": 11.393749999999999,
+        "demand.mean_demand_delay_person_s": 12.5938,
+        "waiting.mean_vehicle_waiting_s": 17.200925,
+        "fairness.p95_vehicle_waiting_s": 58.3525,
+        "fairness.max_vehicle_waiting_s": 96.725,
+        "fairness.share_over_threshold": 2.0165,
+        "throughput.crossed_vehicles": 144.8,
+        "throughput.crossed_passengers": 535.4,
+        "emergency.total_ambulance_waiting_s": 0.125,
+        "scientific.signal_safety_violations": 0,
+        "scientific.fairness_interventions": 0.1,
+        "scientific.approach_wait_gap_s": 20.507575,
+        "scientific.unfinished_due_vehicles": 40.65,
+        "scientific.green_switches": 10.4,
+        "scientific.sumo_emergency_braking_warnings": 0,
+        "run.wall_clock_s": 0.577525
+      },
+      "person_score": 11.993775,
+      "eligible": false,
+      "excluded_for": [
+        "vehicle_p95"
+      ],
+      "complete_pairs": 40
+    },
+    "v2_learned_curriculum_s21_t50400": {
+      "metrics": {
+        "waiting.mean_person_waiting_s": 11.25025,
+        "demand.mean_demand_delay_person_s": 12.196175,
+        "waiting.mean_vehicle_waiting_s": 15.4906,
+        "fairness.p95_vehicle_waiting_s": 50.77375,
+        "fairness.max_vehicle_waiting_s": 92.175,
+        "fairness.share_over_threshold": 1.24425,
+        "throughput.crossed_vehicles": 147.575,
+        "throughput.crossed_passengers": 535.725,
+        "emergency.total_ambulance_waiting_s": 0.625,
+        "scientific.signal_safety_violations": 0,
+        "scientific.fairness_interventions": 0.05,
+        "scientific.approach_wait_gap_s": 14.220175,
+        "scientific.unfinished_due_vehicles": 37.75,
+        "scientific.green_switches": 11.3,
+        "scientific.sumo_emergency_braking_warnings": 0,
+        "run.wall_clock_s": 0.5779
+      },
+      "person_score": 11.723212499999999,
+      "eligible": false,
+      "excluded_for": [
+        "vehicle_p95"
+      ],
+      "complete_pairs": 40
+    },
+    "v2_learned_curriculum_s42_t50400": {
+      "metrics": {
+        "waiting.mean_person_waiting_s": 11.668625,
+        "demand.mean_demand_delay_person_s": 12.687925,
+        "waiting.mean_vehicle_waiting_s": 17.216625,
+        "fairness.p95_vehicle_waiting_s": 56.51125,
+        "fairness.max_vehicle_waiting_s": 94.45,
+        "fairness.share_over_threshold": 1.673,
+        "throughput.crossed_vehicles": 146.375,
+        "throughput.crossed_passengers": 536.725,
+        "emergency.total_ambulance_waiting_s": 1.125,
+        "scientific.signal_safety_violations": 0,
+        "scientific.fairness_interventions": 0.025,
+        "scientific.approach_wait_gap_s": 19.453725,
+        "scientific.unfinished_due_vehicles": 39.1,
+        "scientific.green_switches": 9.625,
+        "scientific.sumo_emergency_braking_warnings": 0,
+        "run.wall_clock_s": 0.573825
+      },
+      "person_score": 12.178275,
+      "eligible": false,
+      "excluded_for": [
+        "vehicle_p95"
+      ],
+      "complete_pairs": 40
+    }
+  },
+  "candidate": "v2_residual",
+  "pressure_reference": "v2_pressure_person_flow",
+  "candidate_validation_passed": false,
+  "pilot_v1_score": 16.427166666666665
+}

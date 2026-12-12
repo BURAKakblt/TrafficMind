@@ -3,8 +3,8 @@
 Bütün komutlar proje kökünde ve sanal ortam etkinken çalıştırılır.
 
 ```bash
-python -m pytest -q                       # backend + simülasyon: 92 passed, 1 skipped (~1 dk)
-cd frontend && npm test                   # frontend birim testleri: 23 test (<1 s)
+python -m pytest -q                       # backend + simülasyon
+cd frontend && npm test                   # frontend birim testleri
 cd frontend && npm run build              # TypeScript kontrolü + üretim derlemesi
 ```
 
@@ -87,3 +87,36 @@ otomatik test olarak depoda yoktur.
 Headless tarayıcıda tam ekran ve pano erişimi tarayıcı tarafından
 engellendiği için bu iki özelliğin yalnızca hata yolları doğrulanabildi.
 Başarılı yolları normal bir tarayıcıda bir kez denenmelidir.
+## S08–S09 doğrulaması
+
+Tam Python regresyonunda 175 test ve 95 alt test geçti. İsteğe bağlı
+XQuartz GUI testi atlandı. Starlette’in mevcut `httpx` uyarısı kaldı.
+Frontend’de 24 test, TypeScript denetimi ve production build geçti.
+Vite minify edilmiş ana JavaScript parçası için boyut uyarısı verdi.
+`pip check` ve `git diff --check` uyumsuzluk bildirmedi.
+
+`tests/test_s08_integration.py`, iki nihai paketin CPU yüklemesini, sabit
+SHA-256 kontrolünü, bozuk ve eksik dosyayı, şema ve controller uyumsuzluğunu,
+geçersiz yolu ve eksik SB3 davranışını sınar. Dört mod, gerçek headless
+SUMO ile REST ve WebSocket üzerinden başlatılır. Duraklatma, devam, hız,
+durdurma ve sıfırlama testleri çalışır. İki nihai ağırlık için 619 trafik
+seed’li ambulans koşusunda Gymnasium ve canlı kontrolcü metrikleri eşleşir.
+Eski eklenti ve model yokluğu senaryoları, nihai modellerin çalışma
+dizininde bulunmasına bağlı kalmadan test edilir.
+
+Chrome’da 620–627 trafik seed’leriyle sekiz adet 300 s oturum tamamlandı.
+Fixed-Time, Density-Based ve Standard dengeli trafikte, Human-Centric
+beş senaryonun tamamında çalıştırıldı. Duraklatıldığında WebSocket’ten
+çizilen araç kimlikleri ve 12 sinyal bağlantısının durumu REST karesiyle,
+kişi bekleme KPI’ı ise B07 raporuyla eşleştirildi. Backend yeniden
+başlatılarak Chrome WebSocket yeniden bağlantısı denendi. 1.520 px ve
+768 px genişlikte yatay taşma kontrol edildi. Ayrı CLI kontrolünde dört
+controller aynı seed 650 ve 45 s talebiyle başarılı sonuç kaydetti.
+[Tarayıcı görüntüleri](demo_guide.md#gerçek-uygulama-görüntüleri)
+
+```bash
+.venv/bin/python -m pytest -q
+cd frontend
+npm test
+npm run build
+```

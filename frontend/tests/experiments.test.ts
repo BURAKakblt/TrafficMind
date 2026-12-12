@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import type { ExperimentRecord } from "../src/types/api.ts";
+import type { ExperimentRecord, SummaryGroupRow } from "../src/types/api.ts";
 import {
   RUN_COMMAND,
   RUN_COMMAND_ONE_LINE,
@@ -8,6 +8,7 @@ import {
   comparedControllers,
   comparisonLabel,
   hasMixedDurations,
+  matchedComparisonGroups,
   metricValue,
   recordMean,
 } from "../src/utils/experiments.ts";
@@ -18,6 +19,23 @@ test("change % matches experiments/statistics.change_pct", () => {
   assert.equal(changePct(-5, -10), 50); // divided by |reference|
   assert.equal(changePct(5, 0), null); // undefined against a zero reference
   assert.equal(changePct(null, 10), null);
+});
+
+test("aggregate comparisons keep distinct traffic demand and priority cohorts separate", () => {
+  const make = (id: string, seed: number, demand: string, priority = true) => ({
+    controller_id: id, scenario_id: "balanced_traffic", duration_s: 45, ambulance_priority: priority,
+    seed, demand_fingerprint: demand, route_file_sha256: `routes-${demand}`,
+  }) as ExperimentRecord;
+  const rows = [
+    make("fixed_time", 610, "a"), make("density_based", 610, "a"),
+    make("standard_dqn", 610, "b"), make("human_centric_dqn", 610, "b"),
+  ];
+  const summaries = rows.map((r) => ({ ...r, n_success: 1 })) as unknown as SummaryGroupRow[];
+  assert.deepEqual(matchedComparisonGroups(summaries, rows).map((g) => g.map((r) => r.controller_id)),
+    [["fixed_time", "density_based"], ["standard_dqn", "human_centric_dqn"]]);
+  rows[1].route_file_sha256 = null;
+  rows[3].ambulance_priority = false;
+  assert.deepEqual(matchedComparisonGroups(summaries, rows), []);
 });
 
 test("metric paths and record means ignore missing values", () => {

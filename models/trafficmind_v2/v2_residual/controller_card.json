@@ -1,0 +1,30 @@
+{
+  "controller_id": "v2_residual",
+  "controller_version": "trafficmind-v2-hybrid-r1",
+  "publication": "research",
+  "pretest_validation_passed": false,
+  "device": "cpu",
+  "weights_release": "final-20261210-v1",
+  "weights": "../../human_centric_dqn/final/final-20261210-v1/model.zip",
+  "weights_sha256": "9294569e8759ac4628d9da1d0c51991439c847b9619e854b9ba50fb5cf5af54d",
+  "configuration_sha256": "ff807520f4bf9dfafddac9491cb0a3f6d60ad9cd82fff0f30c8bcd2770a1fb0a",
+  "observation_profile": "human_centric_v1",
+  "observation_schema_id": "human_centric_v1:afb8dc31d8f7",
+  "action_space_id": "two_phase_v1",
+  "decision_interval_s": 5,
+  "adaptive_mode": "residual",
+  "pressure": {
+    "passenger_weight": 0.7,
+    "age_weight": 0.75,
+    "hysteresis": 1.0,
+    "minimum_service_s": 10,
+    "max_red_s": 55,
+    "moving_weight": 0.65
+  },
+  "phase_fairness": {
+    "enabled": true,
+    "max_unserved_s": 90
+  },
+  "vehicle_fairness": null,
+  "experiment_group": "v2-final-v1"
+}

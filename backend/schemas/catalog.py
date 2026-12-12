@@ -61,6 +61,7 @@ class ControllerInfo(BaseModel):
     available: bool
     unavailable_reason: str | None
     parameters: dict[str, Any] = Field(description="parameter names with default values")
+    model: dict[str, Any] | None = None
 
 
 class ControllerList(BaseModel):

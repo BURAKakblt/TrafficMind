@@ -25,16 +25,18 @@ departed and left the network and nobody waits for insertion.
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import asdict, dataclass, field
+from math import isfinite
 from pathlib import Path
 from typing import Any, Mapping
 
 from simulation.adapters.models import PhaseKind, SerializableMixin, SimulationSnapshot
 from simulation.adapters.traci_adapter import SumoSimulation
-from simulation.controllers.base import ControlContext, ControlDecision, StepContext, TrafficController
+from simulation.controllers.base import ControlContext, ControlDecision, FairnessIntervention, StepContext, TrafficController
 from simulation.controllers.emergency import EmergencyPriority, EmergencyPriorityConfig, PriorityAwareController
 from simulation.controllers.safety import SafetyTimings
 from simulation.environment.actions import Action, ActionSpace, InvalidActionPolicy
+from simulation.environment.fairness import FairnessConfig, FairnessGuard
 from simulation.environment.observation import Observation, build_observation, get_schema
 from simulation.environment.signals import RewardSignals, reward_signals
 from simulation.metrics.collector import MetricsCollector, MetricsConfig
@@ -64,10 +66,14 @@ class EnvConfig:
     scenario_overrides: Mapping[str, Any] = field(default_factory=dict)
     # Where generated route files go; None uses simulation/scenarios/generated.
     output_dir: Path | None = None
+    fairness: FairnessConfig = field(default_factory=FairnessConfig)
+    connect_retry_interval_s: float | None = None
 
     def __post_init__(self) -> None:
-        if not self.decision_interval_s > 0:
-            raise ValueError("decision_interval_s must be > 0")
+        if not isfinite(self.decision_interval_s) or self.decision_interval_s <= 0:
+            raise ValueError("decision_interval_s must be finite and > 0")
+        if self.connect_retry_interval_s is not None and not 0.01 <= self.connect_retry_interval_s <= 1:
+            raise ValueError("connect_retry_interval_s must be within [0.01, 1]")
         object.__setattr__(self, "invalid_action", InvalidActionPolicy(self.invalid_action))
         get_schema(self.observation_profile)  # validates the profile
 
@@ -91,6 +97,7 @@ class StepMetadata(SerializableMixin):
     emergency_vehicle: str | None
     signal_before: dict[str, Any]
     signal_after: dict[str, Any]
+    fairness_intervention: FairnessIntervention | None = None
 
 
 @dataclass(frozen=True)
@@ -107,13 +114,23 @@ class _AgentController(TrafficController):
 
     controller_id = "external_agent"
 
-    def __init__(self) -> None:
+    def __init__(self, fairness: FairnessConfig) -> None:
         super().__init__()
-        self.pending: ControlDecision | None = None
+        self.fairness = FairnessGuard(fairness)
+        self.pending: Action | None = None
+
+    def attach(self, context: ControlContext) -> None:
+        self.fairness.attach(context)
+
+    def observe(self, observation, now: float) -> None:
+        self.fairness.observe(observation, now)
 
     def decide(self, observation, now: float) -> ControlDecision:
-        decision, self.pending = self.pending, None
-        return decision or ControlDecision.keep("no agent decision this step")
+        self.observe(observation, now)
+        action, self.pending = self.pending, None
+        if action is None:
+            return ControlDecision.keep("no agent decision this step")
+        return self.fairness.decide(action, observation, now)
 
 
 def _signal_dict(snapshot: SimulationSnapshot) -> dict[str, Any]:
@@ -148,7 +165,10 @@ class TrafficSignalEnv:
             overrides["duration_s"] = config.duration_s
         scenario = get_scenario(config.scenario_id).with_overrides(**overrides)
         files = materialize(scenario, config.output_dir)
-        settings = build_settings(scenario, config.output_dir, timings=config.timings)
+        settings = build_settings(
+            scenario, config.output_dir, timings=config.timings,
+            connect_retry_interval_s=config.connect_retry_interval_s,
+        )
 
         sim = SumoSimulation(settings)
         try:
@@ -159,12 +179,12 @@ class TrafficSignalEnv:
             )
             self._collector.observe(snapshot, 0.0)
             self._tracker = EmergencyPriority(config.ambulance_priority or EmergencyPriorityConfig(enabled=False))
-            self._agent = _AgentController()
+            self._agent = _AgentController(config.fairness)
             self._controller = PriorityAwareController(self._agent, self._tracker)
             self._controller.reset()
             self._controller.attach(ControlContext.from_signals(sim.signals, settings.layout))
             sim.signals.take_control(snapshot.time_s)
-        except Exception:
+        except BaseException:
             sim.close()
             raise
         self._sim, self._snapshot, self._done = sim, snapshot, False
@@ -182,6 +202,7 @@ class TrafficSignalEnv:
             "action_space_id": self.action_space.space_id,
             "decision_interval_s": config.decision_interval_s,
             "ambulance_priority": config.ambulance_priority is not None and config.ambulance_priority.enabled,
+            "fairness": asdict(config.fairness),
         }
         return self.get_observation(), info
 
@@ -199,12 +220,13 @@ class TrafficSignalEnv:
         signal_before = _signal_dict(self._snapshot)
         last_green = self._snapshot.intersection.signal.phase_name.split(":")[0]
 
-        self._agent.pending = self.action_space.to_decision(parsed, self._snapshot.intersection.signal)
+        self._agent.pending = parsed
         end_time = min(self._snapshot.time_s + self.config.decision_interval_s, self._duration)
         first = True
         sent_phase: str | None = None
         status: str | None = None
         override = override_at_decision = False
+        fairness_intervention = None
         switches = steps = 0
         terminated = False
 
@@ -215,6 +237,7 @@ class TrafficSignalEnv:
             override = override or active
             if first:
                 override_at_decision = active
+                fairness_intervention = decision.fairness_intervention
             if decision.phase is not None:
                 result = sim.request_phase(decision.phase)
                 if first:
@@ -237,9 +260,11 @@ class TrafficSignalEnv:
 
         truncated = not terminated and self._snapshot.time_s >= self._duration - _EPS
         self._done = terminated or truncated
-        # At the decision point either the agent's (parsed) action or the
-        # ambulance priority's phase was sent to the safety layer.
-        applied = self.action_space.action_for_phase(sent_phase) if override_at_decision else parsed
+        applied = parsed
+        if override_at_decision:
+            applied = self.action_space.action_for_phase(sent_phase)
+        elif fairness_intervention is not None:
+            applied = Action(fairness_intervention.applied_action)
         info = StepMetadata(
             time_s=self._snapshot.time_s,
             steps_advanced=steps,
@@ -254,10 +279,12 @@ class TrafficSignalEnv:
             emergency_vehicle=self._tracker.active_vehicle,
             signal_before=signal_before,
             signal_after=_signal_dict(self._snapshot),
+            fairness_intervention=fairness_intervention,
         )
         signals = reward_signals(
             before, collector.totals(), crossed_before, self._snapshot,
             green_switches=switches, emergency_vehicle=self._tracker.active_vehicle, emergency_override=override,
+            waiting_threshold_s=collector.config.waiting_threshold_s,
         )
         return StepResult(self.get_observation(), signals, terminated, truncated, info)
 

@@ -104,7 +104,32 @@ class ObservationSchema:
 
 STANDARD_V1 = ObservationSchema("standard_v1", 1, BASE_FEATURES)
 HUMAN_CENTRIC_V1 = ObservationSchema("human_centric_v1", 1, BASE_FEATURES + HUMAN_FEATURES)
-PROFILES = {schema.profile: schema for schema in (STANDARD_V1, HUMAN_CENTRIC_V1)}
+NETWORK_FEATURES = (
+    *(FeatureSpec(f"signal.target_{group}", "flag", 1.0, "queued or clearance target green group")
+      for group, _ in PHASE_GROUPS),
+    FeatureSpec("network.pending_vehicles", "vehicles", 100.0, "currently blocked from entering the network"),
+)
+BASE_V2 = tuple(
+    FeatureSpec(f.name, f.unit, 6000.0, f.description) if f.name.endswith(".vehicle_waiting_s") else f
+    for f in BASE_FEATURES
+)
+STANDARD_V2 = ObservationSchema("standard_v2", 2, BASE_V2 + NETWORK_FEATURES)
+HUMAN_CENTRIC_V2 = ObservationSchema("human_centric_v2", 2, BASE_V2 + NETWORK_FEATURES + HUMAN_FEATURES)
+TRAFFICMIND_V3 = ObservationSchema(
+    "trafficmind_v3", 3, HUMAN_CENTRIC_V2.features + tuple(
+        FeatureSpec(f"group.{group}.{name}", unit, scale, description)
+        for group, _ in PHASE_GROUPS
+        for name, unit, scale, description in (
+            ("queue_share", "ratio", 1, "share of the two groups' stopped vehicles"),
+            ("person_share", "ratio", 1, "share of the two groups' approaching passengers"),
+            ("over60_share", "ratio", 1, "fraction of stopped vehicles with over 60 s cumulative waiting"),
+            ("p95_wait", "s", 300, "stopped vehicles' p95 cumulative waiting"),
+            ("ready", "veh", 40, "approaching vehicles at or beyond 70 m along the entry lane"),
+        )
+    ),
+)
+PROFILES = {schema.profile: schema for schema in
+            (STANDARD_V1, HUMAN_CENTRIC_V1, STANDARD_V2, HUMAN_CENTRIC_V2, TRAFFICMIND_V3)}
 
 
 def get_schema(profile: str) -> ObservationSchema:
@@ -161,6 +186,30 @@ def build_observation(schema: ObservationSchema, context: StepContext) -> Observ
     raw["signal.switch_pending"] = float(
         signal.pending_phase_index is not None or signal.target_phase_index is not None
     )
+    if schema.version >= 2:
+        target_index = signal.target_phase_index if signal.target_phase_index is not None else signal.pending_phase_index
+        for group, phase in PHASE_GROUPS:
+            same_group = phase == group_phase
+            raw[f"signal.target_{group}"] = float(
+                target_index is not None and same_group == (target_index == signal.phase_index)
+            )
+        raw["network.pending_vehicles"] = float(len(snapshot.pending_vehicle_ids))
+
+    if schema.profile == TRAFFICMIND_V3.profile:
+        from simulation.controllers.base import DEFAULT_PHASE_GROUPS
+        from simulation.controllers.research_v2 import queue_risks
+
+        risks = queue_risks(context, DEFAULT_PHASE_GROUPS)
+        stopped = max(1, sum(r.stopped for r in risks))
+        people = max(1, sum(r.people for r in risks))
+        for (group, _), risk in zip(PHASE_GROUPS, risks):
+            raw.update({
+                f"group.{group}.queue_share": risk.stopped / stopped,
+                f"group.{group}.person_share": risk.people / people,
+                f"group.{group}.over60_share": risk.over60 / max(1, risk.stopped),
+                f"group.{group}.p95_wait": risk.p95_wait,
+                f"group.{group}.ready": risk.ready,
+            })
 
     approaching = sorted(
         (amb for amb in intersection.ambulances if amb.approach is not None and amb.distance_to_stop_line_m is not None),

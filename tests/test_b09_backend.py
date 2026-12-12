@@ -3,8 +3,10 @@ import tempfile
 import time
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from fastapi.testclient import TestClient
+from starlette.websockets import WebSocketDisconnect
 
 from backend.core.config import Settings
 from backend.main import create_app
@@ -46,7 +48,8 @@ class CatalogTests(BackendTestCase):
         self.assertEqual(detail["demand"]["north"]["vehicles_per_hour"], 850)
         self.assertEqual(self.client.get("/api/scenarios/nope").status_code, 404)
 
-        controllers = {c["controller_id"]: c for c in self.client.get("/api/controllers").json()["controllers"]}
+        with patch("reinforcement_learning.agents.inference.MODELS_ROOT", Path(self.tmp.name) / "missing"):
+            controllers = {c["controller_id"]: c for c in self.client.get("/api/controllers").json()["controllers"]}
         self.assertEqual({cid: c["available"] for cid, c in controllers.items()}, {
             "fixed_time": True, "density_based": True, "standard_dqn": False, "human_centric_dqn": False,
         })
@@ -123,13 +126,29 @@ class SimulationControlTests(BackendTestCase):
 
     def test_unavailable_dqn_is_rejected(self) -> None:
         for cid in ("standard_dqn", "human_centric_dqn"):
-            response = self.client.post("/api/simulation/start", json={**FAST, "controller_id": cid})
+            with patch("reinforcement_learning.agents.inference.MODELS_ROOT", Path(self.tmp.name) / "missing"):
+                response = self.client.post("/api/simulation/start", json={**FAST, "controller_id": cid})
             self.assertEqual(response.status_code, 409)
             self.assertEqual(response.json()["error"]["code"], "controller_unavailable")
         self.assertEqual(self.client.get("/api/simulation/status").json()["state"], "idle")
 
 
 class WebSocketTests(BackendTestCase):
+    def test_browser_origin_restricts_control_and_live_stream(self) -> None:
+        unknown = {"Origin": "https://example.invalid"}
+        response = self.client.post("/api/simulation/reset", headers=unknown)
+        self.assertEqual(response.status_code, 403)
+        self.assertEqual(response.json()["error"]["code"], "origin_not_allowed")
+        with self.assertRaises(WebSocketDisconnect) as rejected:
+            with self.client.websocket_connect("/ws/simulation", headers=unknown):
+                self.fail("The unknown browser origin was accepted")
+        self.assertEqual(rejected.exception.code, 1008)
+
+        trusted = {"Origin": "http://127.0.0.1:5173"}
+        self.assertEqual(self.client.post("/api/simulation/reset", headers=trusted).status_code, 200)
+        with self.client.websocket_connect("/ws/simulation", headers=trusted) as websocket:
+            self.assertEqual(websocket.receive_json()["type"], "hello")
+
     def test_live_frames_from_the_simulation(self) -> None:
         with self.client.websocket_connect("/ws/simulation") as ws:
             hello = ws.receive_json()

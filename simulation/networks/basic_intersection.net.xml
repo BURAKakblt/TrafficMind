@@ -10,7 +10,7 @@
     </input>
 
     <output>
-        <output-file value="/Users/burakakbulut/Desktop/TrafficMind/simulation/networks/basic_intersection.net.xml"/>
+        <output-file value="basic_intersection.net.xml"/>
     </output>
 
     <tls_building>

@@ -94,10 +94,22 @@ class StepContext:
 
 
 @dataclass(frozen=True)
+class FairnessIntervention(SerializableMixin):
+    time_s: float
+    reason: str
+    target_phase: str
+    unserved_s: float
+    proposed_action: int
+    applied_action: int
+
+
+@dataclass(frozen=True)
 class ControlDecision(SerializableMixin):
     # Green phase name to request; None keeps the current signal unchanged.
     phase: str | None
     reason: str
+    fairness_intervention: FairnessIntervention | None = None
+    proposed_action: int | None = None
 
     @classmethod
     def keep(cls, reason: str) -> ControlDecision:

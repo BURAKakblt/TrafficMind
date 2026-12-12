@@ -159,7 +159,10 @@ class LearnedControllerIntegrationTests(ApiCase):
         register_controller(self.original, replace=True)
 
     def test_registered_controller_becomes_available_and_runs(self) -> None:
-        controllers = {c["controller_id"]: c for c in self.client.get("/api/controllers").json()["controllers"]}
+        # The explicit plugin remains usable on an installation without the release bundles.
+        from unittest.mock import patch
+        with patch("reinforcement_learning.agents.inference.MODELS_ROOT", Path(self.tmp.name) / "missing"):
+            controllers = {c["controller_id"]: c for c in self.client.get("/api/controllers").json()["controllers"]}
         dqn = controllers["standard_dqn"]
         self.assertTrue(dqn["available"])
         self.assertIsNone(dqn["unavailable_reason"])

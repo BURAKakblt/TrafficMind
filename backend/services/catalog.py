@@ -19,6 +19,7 @@ from simulation.controllers.registry import (
     ControllerUnavailableError,
     create_controller,
     describe_controllers,
+    get_spec,
 )
 from simulation.scenarios import DEFAULT_REGISTRY, ScenarioDefinition, ScenarioNotFoundError, get_scenario
 
@@ -94,4 +95,7 @@ def build_plan(request: SimulationStartRequest) -> RunPlan:
         raise ControllerUnavailableApiError(f"controller {request.controller_id!r} cannot load its model: {exc}") from None
     except (TypeError, ValueError) as exc:
         raise InvalidRequestError(f"invalid controller parameters: {exc}") from None
-    return RunPlan(scenario, request.controller_id, params, request.ambulance_priority, request.speed)
+    priority = request.ambulance_priority
+    if "ambulance_priority" not in request.model_fields_set and get_spec(request.controller_id).probe_model is not None:
+        priority = True
+    return RunPlan(scenario, request.controller_id, params, priority, request.speed)

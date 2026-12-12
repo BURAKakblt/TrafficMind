@@ -20,6 +20,7 @@ import contextlib
 import io
 import itertools
 import os
+import subprocess
 from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any, Sequence
@@ -53,6 +54,7 @@ class SimulationSettings:
     passengers: PassengerAssumptions = field(default_factory=PassengerAssumptions)
     timings: SafetyTimings = field(default_factory=SafetyTimings)
     extra_args: tuple[str, ...] = ()
+    connect_retry_interval_s: float | None = None
 
 
 class TraciSignalBackend:
@@ -143,8 +145,11 @@ class SumoSimulation:
         self._label = f"trafficmind-{os.getpid()}-{next(_labels)}"
         # Hide TraCI's transient "could not connect" retry notice.
         with contextlib.redirect_stdout(io.StringIO()):
-            self._traci.start(command, label=self._label)
-        self._conn = self._traci.getConnection(self._label)
+            if settings.connect_retry_interval_s is None:
+                self._traci.start(command, label=self._label)
+                self._conn = self._traci.getConnection(self._label)
+            else:
+                self._conn = self._start_with_short_retries(command, settings.connect_retry_interval_s)
 
         try:
             self._step = self._departed = self._arrived = 0
@@ -160,6 +165,24 @@ class SumoSimulation:
             self.close()
             raise
         return self.get_state()
+
+    def _start_with_short_retries(self, command: list[str], interval_s: float) -> Any:
+        """Start the same SUMO binary, polling its local TraCI port more often."""
+        traci = self._traci
+        port = traci.getFreeSocketPort()
+        process = subprocess.Popen([*command, "--remote-port", str(port)])
+        try:
+            return traci.connect(port=port, proc=process, label=self._label,
+                                 numRetries=max(1, int(5 / interval_s)), waitBetweenRetries=interval_s)
+        except BaseException:
+            if process.poll() is None:
+                process.terminate()
+                try:
+                    process.wait(timeout=2)
+                except subprocess.TimeoutExpired:
+                    process.kill()
+                    process.wait()
+            raise
 
     def step(self, steps: int = 1) -> SimulationSnapshot:
         """Advance ``steps`` simulation steps and return the new state."""

@@ -22,7 +22,7 @@ interface Head {
 }
 
 /** Target on-screen radius; clamped so lights never leave their lane slot. */
-const RADIUS_PX = 5;
+const RADIUS_PX = 6;
 const MIN_RADIUS_M = 0.55;
 const MAX_RADIUS_M = 1.45;
 
@@ -52,7 +52,7 @@ export const SignalLayer = memo(function SignalLayer({ network, t, state, mpp }:
       const px = Math.cos(heading);
       const py = -Math.sin(heading);
       const slot = (lane?.width_m ?? 3.2) / signals.length;
-      const r = Math.min(wanted, slot * 0.42);
+      const r = Math.min(wanted, slot * 0.46);
       signals.forEach((s, k) => {
         // (px, py) points to the driver's right; links come ordered r, s, l.
         const across = ((signals.length - 1) / 2 - k) * slot;
@@ -75,7 +75,8 @@ export const SignalLayer = memo(function SignalLayer({ network, t, state, mpp }:
       {heads.map((h) => {
         const color = lightColor(state?.[h.linkIndex]);
         return (
-          <circle key={h.key} cx={t.x(h.x)} cy={t.y(h.y)} r={h.r} className={`light light--${color}`} strokeWidth={h.r * 0.28}>
+          <circle key={h.key} data-link-index={h.linkIndex} data-signal-state={state?.[h.linkIndex]}
+            cx={t.x(h.x)} cy={t.y(h.y)} r={h.r} className={`light light--${color}`} strokeWidth={h.r * 0.27}>
             <title>{`${h.title}: ${state ? LIGHT_LABEL[color] : "veri yok"}`}</title>
           </circle>
         );

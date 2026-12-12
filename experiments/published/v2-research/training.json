@@ -1,0 +1,452 @@
+[
+  {
+    "identity": "v2_learned_compact_s7_t10080",
+    "wall_seconds": 103.1360237079789,
+    "peak_rss_native": 389775360,
+    "steps": 10080,
+    "recipe": {
+      "name": "compact",
+      "algorithm": "dqn",
+      "reward": "mixed",
+      "profile": "trafficmind_v3",
+      "scheduling": "mixed",
+      "randomize": false,
+      "seed": 7,
+      "steps": 10080,
+      "learning_rate": 0.0005,
+      "gamma": 0.95,
+      "architecture": [
+        32,
+        32
+      ],
+      "interval": 5
+    },
+    "model_sha256": "07e71c36b4c32eefb491c972df2b88c273ea8b96207845cc07d7e217bf3e3528",
+    "episode_count": 168
+  },
+  {
+    "identity": "v2_learned_constrained_s7_t10080",
+    "wall_seconds": 105.13431666698307,
+    "peak_rss_native": 450134016,
+    "steps": 10080,
+    "recipe": {
+      "name": "constrained",
+      "algorithm": "dqn",
+      "reward": "constrained",
+      "profile": "trafficmind_v3",
+      "scheduling": "mixed",
+      "randomize": false,
+      "seed": 7,
+      "steps": 10080,
+      "learning_rate": 0.0003,
+      "gamma": 0.97,
+      "architecture": [
+        64,
+        64
+      ],
+      "interval": 5
+    },
+    "model_sha256": "60dd0cb6f941d2d2239d7a7f23df2be3ae29347a22a2bbabb87bd987aad600e1",
+    "episode_count": 168
+  },
+  {
+    "identity": "v2_learned_curriculum_s21_t50400",
+    "wall_seconds": 532.7534850419906,
+    "peak_rss_native": 437846016,
+    "steps": 50400,
+    "recipe": {
+      "name": "curriculum",
+      "algorithm": "dqn",
+      "reward": "mixed",
+      "profile": "trafficmind_v3",
+      "scheduling": "curriculum",
+      "randomize": true,
+      "seed": 21,
+      "steps": 50400,
+      "learning_rate": 0.0003,
+      "gamma": 0.97,
+      "architecture": [
+        64,
+        64
+      ],
+      "interval": 5
+    },
+    "model_sha256": "c248ffc9faf18cc910d8e06b7fa37300c6d7475343da6d666ca23300653ba6cd",
+    "episode_count": 840
+  },
+  {
+    "identity": "v2_learned_curriculum_s42_t50400",
+    "wall_seconds": 529.4363381250005,
+    "peak_rss_native": 437846016,
+    "steps": 50400,
+    "recipe": {
+      "name": "curriculum",
+      "algorithm": "dqn",
+      "reward": "mixed",
+      "profile": "trafficmind_v3",
+      "scheduling": "curriculum",
+      "randomize": true,
+      "seed": 42,
+      "steps": 50400,
+      "learning_rate": 0.0003,
+      "gamma": 0.97,
+      "architecture": [
+        64,
+        64
+      ],
+      "interval": 5
+    },
+    "model_sha256": "81399654d5bcf6f89d4be5feda68b22d651fbe8843bdda6d31a54799d04a40f6",
+    "episode_count": 840
+  },
+  {
+    "identity": "v2_learned_curriculum_s7_t10080",
+    "wall_seconds": 99.28679483299493,
+    "peak_rss_native": 469204992,
+    "steps": 10080,
+    "recipe": {
+      "name": "curriculum",
+      "algorithm": "dqn",
+      "reward": "mixed",
+      "profile": "trafficmind_v3",
+      "scheduling": "curriculum",
+      "randomize": true,
+      "seed": 7,
+      "steps": 10080,
+      "learning_rate": 0.0003,
+      "gamma": 0.97,
+      "architecture": [
+        64,
+        64
+      ],
+      "interval": 5
+    },
+    "model_sha256": "5e8e4cf85b5eff3c525dcecffed1d910a2520278b1b995e65842f591a75cdec1",
+    "episode_count": 168
+  },
+  {
+    "identity": "v2_learned_curriculum_s7_t50400",
+    "wall_seconds": 532.8628471250122,
+    "peak_rss_native": 426524672,
+    "steps": 50400,
+    "recipe": {
+      "name": "curriculum",
+      "algorithm": "dqn",
+      "reward": "mixed",
+      "profile": "trafficmind_v3",
+      "scheduling": "curriculum",
+      "randomize": true,
+      "seed": 7,
+      "steps": 50400,
+      "learning_rate": 0.0003,
+      "gamma": 0.97,
+      "architecture": [
+        64,
+        64
+      ],
+      "interval": 5
+    },
+    "model_sha256": "c9aab39acc99e5934e7e5db59b1c1a52826fb85b17be096db69027d64b6c129a",
+    "episode_count": 840
+  },
+  {
+    "identity": "v2_learned_double_dueling_s7_t10080",
+    "wall_seconds": 100.33666145801544,
+    "peak_rss_native": 414384128,
+    "steps": 10080,
+    "recipe": {
+      "name": "double_dueling",
+      "algorithm": "double_dueling",
+      "reward": "mixed",
+      "profile": "trafficmind_v3",
+      "scheduling": "mixed",
+      "randomize": false,
+      "seed": 7,
+      "steps": 10080,
+      "learning_rate": 0.0003,
+      "gamma": 0.97,
+      "architecture": [
+        64,
+        64
+      ],
+      "interval": 5
+    },
+    "model_sha256": "40731cc8fda4091ade288f66aedbc6acd185fb3f32287aae3bf2a80485ce6c52",
+    "episode_count": 168
+  },
+  {
+    "identity": "v2_learned_double_s7_t10080",
+    "wall_seconds": 110.39481233301922,
+    "peak_rss_native": 408961024,
+    "steps": 10080,
+    "recipe": {
+      "name": "double",
+      "algorithm": "double",
+      "reward": "mixed",
+      "profile": "trafficmind_v3",
+      "scheduling": "mixed",
+      "randomize": false,
+      "seed": 7,
+      "steps": 10080,
+      "learning_rate": 0.0003,
+      "gamma": 0.97,
+      "architecture": [
+        64,
+        64
+      ],
+      "interval": 5
+    },
+    "model_sha256": "c12fc636956085bb059c5ec1328dfcaeb2332568f13557a1776a0b2834eea755",
+    "episode_count": 168
+  },
+  {
+    "identity": "v2_learned_dueling_s7_t10080",
+    "wall_seconds": 104.84404166598688,
+    "peak_rss_native": 414384128,
+    "steps": 10080,
+    "recipe": {
+      "name": "dueling",
+      "algorithm": "dueling",
+      "reward": "mixed",
+      "profile": "trafficmind_v3",
+      "scheduling": "mixed",
+      "randomize": false,
+      "seed": 7,
+      "steps": 10080,
+      "learning_rate": 0.0003,
+      "gamma": 0.97,
+      "architecture": [
+        64,
+        64
+      ],
+      "interval": 5
+    },
+    "model_sha256": "4ca96f40ea48431e49d267e843ee145aa8305600d82bc222dfd8fcb30764fa5c",
+    "episode_count": 168
+  },
+  {
+    "identity": "v2_learned_dynamic_s7_t10080",
+    "wall_seconds": 104.52619987502112,
+    "peak_rss_native": 450134016,
+    "steps": 10080,
+    "recipe": {
+      "name": "dynamic",
+      "algorithm": "dqn",
+      "reward": "dynamic",
+      "profile": "trafficmind_v3",
+      "scheduling": "mixed",
+      "randomize": false,
+      "seed": 7,
+      "steps": 10080,
+      "learning_rate": 0.0003,
+      "gamma": 0.97,
+      "architecture": [
+        64,
+        64
+      ],
+      "interval": 5
+    },
+    "model_sha256": "91263314fb87c15c9bddd768429c22b371aa3906f1a582c2c2ff1c27f348c571",
+    "episode_count": 168
+  },
+  {
+    "identity": "v2_learned_mixed_v1_s7_t10080",
+    "wall_seconds": 104.37413320899941,
+    "peak_rss_native": 355745792,
+    "steps": 10080,
+    "recipe": {
+      "name": "mixed_v1",
+      "algorithm": "dqn",
+      "reward": "mixed",
+      "profile": "human_centric_v1",
+      "scheduling": "mixed",
+      "randomize": false,
+      "seed": 7,
+      "steps": 10080,
+      "learning_rate": 0.0003,
+      "gamma": 0.97,
+      "architecture": [
+        64,
+        64
+      ],
+      "interval": 5
+    },
+    "model_sha256": "b64a7bb42adf7dc540df661d37e2b5373e88092dcce5532e84270e8cbd075020",
+    "episode_count": 168
+  },
+  {
+    "identity": "v2_learned_mixed_v3_s7_t10080",
+    "wall_seconds": 109.72794595800224,
+    "peak_rss_native": 381190144,
+    "steps": 10080,
+    "recipe": {
+      "name": "mixed_v3",
+      "algorithm": "dqn",
+      "reward": "mixed",
+      "profile": "trafficmind_v3",
+      "scheduling": "mixed",
+      "randomize": false,
+      "seed": 7,
+      "steps": 10080,
+      "learning_rate": 0.0003,
+      "gamma": 0.97,
+      "architecture": [
+        64,
+        64
+      ],
+      "interval": 5
+    },
+    "model_sha256": "9e3b74b1ee5f91388b792197467ead59e1e42c1f68b73c4b6ea5027bb7c1740f",
+    "episode_count": 168
+  },
+  {
+    "identity": "v2_learned_per_s7_t10080",
+    "wall_seconds": 107.41845308299526,
+    "peak_rss_native": 339492864,
+    "steps": 10080,
+    "recipe": {
+      "name": "per",
+      "algorithm": "per",
+      "reward": "mixed",
+      "profile": "trafficmind_v3",
+      "scheduling": "mixed",
+      "randomize": false,
+      "seed": 7,
+      "steps": 10080,
+      "learning_rate": 0.0003,
+      "gamma": 0.97,
+      "architecture": [
+        64,
+        64
+      ],
+      "interval": 5
+    },
+    "model_sha256": "c88e4ae56bcfd2b162af7372ecba25be77e141a1a6b966c823d9e133542ddba9",
+    "episode_count": 168
+  },
+  {
+    "identity": "v2_learned_person_v1_s7_t10080",
+    "wall_seconds": 104.75841204199241,
+    "peak_rss_native": 332201984,
+    "steps": 10080,
+    "recipe": {
+      "name": "person_v1",
+      "algorithm": "dqn",
+      "reward": "person",
+      "profile": "human_centric_v1",
+      "scheduling": "mixed",
+      "randomize": false,
+      "seed": 7,
+      "steps": 10080,
+      "learning_rate": 0.0003,
+      "gamma": 0.97,
+      "architecture": [
+        64,
+        64
+      ],
+      "interval": 5
+    },
+    "model_sha256": "3c7664764f71e32cc6ce0d5394fa6d74aec38dcbc6b2f5a14232d02a86f0241b",
+    "episode_count": 168
+  },
+  {
+    "identity": "v2_learned_ppo_s7_t10080",
+    "wall_seconds": 105.04118845899939,
+    "peak_rss_native": 450019328,
+    "steps": 10080,
+    "recipe": {
+      "name": "ppo",
+      "algorithm": "ppo",
+      "reward": "mixed",
+      "profile": "trafficmind_v3",
+      "scheduling": "mixed",
+      "randomize": false,
+      "seed": 7,
+      "steps": 10080,
+      "learning_rate": 0.0003,
+      "gamma": 0.97,
+      "architecture": [
+        64,
+        64
+      ],
+      "interval": 5
+    },
+    "model_sha256": "916df25399b091c2bee684a564afbdf5595b844d820078eede45b71c944f5e78",
+    "episode_count": 168
+  },
+  {
+    "identity": "v2_learned_pressure_warm_s7_t10080",
+    "wall_seconds": 128.6710738329857,
+    "peak_rss_native": 363544576,
+    "steps": 10080,
+    "recipe": {
+      "name": "pressure_warm",
+      "algorithm": "dqn",
+      "reward": "mixed",
+      "profile": "trafficmind_v3",
+      "scheduling": "warm",
+      "randomize": false,
+      "seed": 7,
+      "steps": 10080,
+      "learning_rate": 0.0003,
+      "gamma": 0.97,
+      "architecture": [
+        64,
+        64
+      ],
+      "interval": 5
+    },
+    "model_sha256": "8fcff1a198e25782d0cbc86bca93245d50b945e7d42c40d363ef1d812d8df922",
+    "episode_count": 168
+  },
+  {
+    "identity": "v2_learned_randomized_s7_t10080",
+    "wall_seconds": 109.09844633398461,
+    "peak_rss_native": 472121344,
+    "steps": 10080,
+    "recipe": {
+      "name": "randomized",
+      "algorithm": "dqn",
+      "reward": "mixed",
+      "profile": "trafficmind_v3",
+      "scheduling": "mixed",
+      "randomize": true,
+      "seed": 7,
+      "steps": 10080,
+      "learning_rate": 0.0003,
+      "gamma": 0.97,
+      "architecture": [
+        64,
+        64
+      ],
+      "interval": 5
+    },
+    "model_sha256": "f89d5352f8bc2c6ae2af73d3a093bf5b7db1e5993d079721f46b433b905e32cb",
+    "episode_count": 168
+  },
+  {
+    "identity": "v2_learned_tail_s7_t10080",
+    "wall_seconds": 106.00432208401617,
+    "peak_rss_native": 450134016,
+    "steps": 10080,
+    "recipe": {
+      "name": "tail",
+      "algorithm": "dqn",
+      "reward": "tail",
+      "profile": "trafficmind_v3",
+      "scheduling": "mixed",
+      "randomize": false,
+      "seed": 7,
+      "steps": 10080,
+      "learning_rate": 0.0003,
+      "gamma": 0.97,
+      "architecture": [
+        64,
+        64
+      ],
+      "interval": 5
+    },
+    "model_sha256": "a65e6c07385e5afa0c96240e397192708534ab44fb1d9307c14aa5377f2bfd1a",
+    "episode_count": 168
+  }
+]

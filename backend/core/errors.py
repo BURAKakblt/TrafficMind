@@ -31,6 +31,10 @@ class InvalidRequestError(ApiError):
     status_code, code = 422, "invalid_request"
 
 
+class OriginNotAllowedError(ApiError):
+    status_code, code = 403, "origin_not_allowed"
+
+
 class ConflictError(ApiError):
     status_code, code = 409, "conflict"
 

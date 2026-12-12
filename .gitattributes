@@ -1,0 +1,8 @@
+# Preserve the CSV exports' original record endings across platforms.
+experiments/published/**/*.csv -text whitespace=cr-at-eol
+docs/final_experiment_protocol.md -text
+docs/v2_final_experiment_protocol.md -text
+
+# Scientific SVGs retain the generator's formatting.
+docs/assets/s10-*.svg whitespace=-blank-at-eol
+docs/assets/v2-*.svg whitespace=-blank-at-eol

@@ -1,8 +1,7 @@
 """Select signal control algorithms by id.
 
-Four modes are known.  ``fixed_time`` and ``density_based`` run today;
-``standard_dqn`` and ``human_centric_dqn`` are registered as *unavailable*
-until a trained model and its controller are plugged in.  Selecting an
+Four modes are known. Learned modes use the reviewed CPU model packages.
+Selecting an
 unavailable mode raises :class:`ControllerUnavailableError`; nothing ever
 falls back to another algorithm silently.
 
@@ -29,7 +28,7 @@ from typing import Any, Callable, Mapping
 from simulation.controllers.base import TrafficController
 from simulation.controllers.density_based import DensityBasedConfig, DensityBasedController
 from simulation.controllers.fixed_time import FixedTimeConfig, FixedTimeController
-from simulation.controllers.learned import LearnedControllerConfig
+from simulation.controllers.learned import LearnedControllerConfig, ModelLoaderUnavailableError, ModelNotFoundError
 
 
 class ControllerNotFoundError(KeyError):
@@ -49,6 +48,7 @@ class ControllerSpec:
     factory: Callable[[Any], TrafficController]
     available: bool = True
     unavailable_reason: str | None = None
+    probe_model: Callable[[], dict] | None = None
 
     def parameters(self) -> dict[str, Any]:
         """Parameter names with their defaults (from the config dataclass)."""
@@ -59,7 +59,7 @@ class ControllerSpec:
         }
 
     def describe(self) -> dict[str, Any]:
-        return {
+        result = {
             "controller_id": self.controller_id,
             "display_name": self.display_name,
             "description": self.description,
@@ -67,18 +67,25 @@ class ControllerSpec:
             "unavailable_reason": self.unavailable_reason,
             "parameters": self.parameters(),
         }
+        if self.probe_model is not None:
+            try:
+                result["model"] = self.probe_model()
+            except ControllerUnavailableError as exc:
+                result.update(available=False, unavailable_reason=str(exc))
+        return result
 
 
-def _not_available(controller_id: str) -> Callable[[Any], TrafficController]:
-    def factory(config: Any) -> TrafficController:
-        raise ControllerUnavailableError(f"controller {controller_id!r} is not available")
-    return factory
+def _release_spec(controller_id: str, name: str, description: str) -> ControllerSpec:
+    def factory(config: LearnedControllerConfig):
+        from reinforcement_learning.agents.inference import create_release_controller
 
+        try:
+            return create_release_controller(controller_id, config.model_dir, config.decision_interval_s)
+        except (ModelLoaderUnavailableError, ModelNotFoundError, OSError) as exc:
+            raise ControllerUnavailableError(f"{name}: {exc}") from exc
 
-_DQN_REASON = (
-    "not implemented yet: the DQN controller and a trained model must be registered "
-    "(see docs/ai_integration.md)"
-)
+    return ControllerSpec(controller_id, name, description, LearnedControllerConfig, factory,
+                          probe_model=lambda: factory(LearnedControllerConfig()).public_model_details())
 
 CONTROLLERS: dict[str, ControllerSpec] = {}
 
@@ -96,12 +103,8 @@ for _spec in (
     ControllerSpec("density_based", "Density-Based",
                    "Araç yoğunluğu tabanlı: kuyruk ve araç sayısı yüksek gruba öncelik.",
                    DensityBasedConfig, DensityBasedController),
-    ControllerSpec("standard_dqn", "Standard DQN",
-                   "Araç odaklı DQN (gözlem profili standard_v1).",
-                   LearnedControllerConfig, _not_available("standard_dqn"), False, _DQN_REASON),
-    ControllerSpec("human_centric_dqn", "Human-Centric DQN",
-                   "İnsan odaklı DQN (gözlem profili human_centric_v1).",
-                   LearnedControllerConfig, _not_available("human_centric_dqn"), False, _DQN_REASON),
+    _release_spec("standard_dqn", "Standard DQN", "Araç beklemesini azaltmak için eğitilmiş DQN."),
+    _release_spec("human_centric_dqn", "Human-Centric DQN", "Kişi beklemesini azaltmak için eğitilmiş DQN."),
 ):
     register_controller(_spec)
 
@@ -122,7 +125,7 @@ def load_plugins(modules: str | None = None) -> list[str]:
 
 
 def controller_ids(include_unavailable: bool = False) -> tuple[str, ...]:
-    return tuple(cid for cid, spec in CONTROLLERS.items() if include_unavailable or spec.available)
+    return tuple(cid for cid, spec in CONTROLLERS.items() if include_unavailable or spec.describe()["available"])
 
 
 def describe_controllers() -> list[dict[str, Any]]:

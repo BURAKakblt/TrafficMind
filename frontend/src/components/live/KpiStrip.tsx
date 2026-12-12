@@ -14,16 +14,17 @@ interface Props {
 export function KpiStrip({ frame, report }: Props) {
   return (
     <section className="kpi-strip" aria-label="Temel metrikler">
+      <Kpi icon="person" label="Ort. kişi beklemesi" value={fmtNumber(report?.waiting.mean_person_waiting_s, 1)}
+        unit="s/kişi" scope="Koşu boyunca · yolcu ağırlıklı" human />
+      <Kpi icon="clock" label="Giriş dahil kişi gecikmesi" value={fmtNumber(report?.demand.mean_demand_delay_person_s, 1)}
+        unit="s/kişi" scope="Koşu boyunca · talep bazlı" />
+      <Kpi icon="hourglass" label="P95 araç beklemesi" value={fmtNumber(report?.fairness.p95_vehicle_waiting_s, 1)}
+        unit="s" scope="Koşu boyunca · 95. yüzdelik" />
+      <Kpi icon="clock" label="Ort. araç beklemesi" value={fmtNumber(report?.waiting.mean_vehicle_waiting_s, 1)}
+        unit="s/araç" scope="Koşu boyunca" />
       <Kpi icon="car" label="Aktif araç" value={fmtInt(frame?.instant.active_vehicles)} scope="Anlık · ağdaki araçlar" />
-      <Kpi icon="users" label="Aktif yolcu" value={fmtInt(frame?.instant.active_passengers)} unit="kişi" scope="Anlık · araçlardaki kişiler" human />
       <Kpi icon="crossing" label="Kavşaktan geçen yolcu" value={fmtInt(frame?.throughput.crossed_passengers)} unit="kişi"
         scope="Birikimli · koşu başından beri" human />
-      <Kpi icon="clock" label="Ort. araç beklemesi" value={fmtNumber(report?.waiting.mean_vehicle_waiting_s, 1)} unit="s/araç"
-        scope="Birikimli · ağa giren araçlar" hint="Ağa giren araç başına birikimli bekleme; 2 sn'de bir güncellenir" />
-      <Kpi icon="person" label="Ort. insan beklemesi" value={fmtNumber(report?.waiting.mean_person_waiting_s, 1)} unit="s/kişi"
-        scope="Birikimli · yolcu ağırlıklı" human hint="Kişi başına birikimli bekleme (yolcu sayısıyla ağırlıklı); 2 sn'de bir güncellenir" />
-      <Kpi icon="hourglass" label="Maks. araç beklemesi" value={fmtNumber(frame?.cumulative.max_vehicle_waiting_s, 0)} unit="s"
-        scope="Birikimli · tek araçta en yüksek" />
     </section>
   );
 }

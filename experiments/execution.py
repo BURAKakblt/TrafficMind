@@ -47,15 +47,22 @@ def execute(spec: ExperimentSpec) -> dict[str, Any]:
     scenario = get_scenario(spec.scenario_id).with_overrides(duration_s=spec.duration_s, seed=spec.seed)
     files = materialize(scenario)
     priority = EmergencyPriorityConfig(**(spec.priority_config or {})) if spec.ambulance_priority else None
+    controller = create_controller(spec.controller_id, spec.controller_params)
+    card = getattr(controller, "card", None)
+    training_seed = card.training.get("training_seed") if card is not None else None
+    if training_seed is not None and spec.training_seed is not None and spec.training_seed != training_seed:
+        raise ValueError("Belirtilen eğitim seed’i model kartıyla uyuşmuyor.")
     metrics = run_controlled(
         build_settings(scenario),
         spec.duration_s,
-        create_controller(spec.controller_id, spec.controller_params),
+        controller,
         emergency=priority,
         planned=planned_demand(scenario),
         metrics_config=MetricsConfig(spec.waiting_threshold_s),
     )
     return {
+        "training_seed": training_seed if training_seed is not None else spec.training_seed,
+        "model_sha256": card.training.get("model_sha256") if card is not None else None,
         "scenario_parameters": scenario.to_dict(),
         "controller_parameters": metrics.controller_parameters,
         "priority_settings": None if priority is None else {**asdict(priority), "policy": priority.policy.value},
@@ -63,7 +70,11 @@ def execute(spec: ExperimentSpec) -> dict[str, Any]:
         "metrics_config": {"waiting_threshold_s": spec.waiting_threshold_s},
         "demand_fingerprint": files.fingerprint,
         "route_file_sha256": _sha256(files.route_path),
-        "control": {"green_switches": metrics.green_switches, "request_statuses": metrics.request_statuses},
+        "control": {
+            "green_switches": metrics.green_switches,
+            "request_statuses": metrics.request_statuses,
+            "fairness_interventions": metrics.fairness_interventions,
+        },
         "metrics": metrics.report,
     }
 
